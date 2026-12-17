@@ -1,0 +1,53 @@
+(() => {
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#main-nav");
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menu");
+    }));
+  }
+
+  const workSearch = document.querySelector("#work-search");
+  const workCards = [...document.querySelectorAll(".work-card")];
+  const workEmpty = document.querySelector("#work-empty");
+  let activeFilter = "todos";
+  function filterWorks() {
+    const query = (workSearch?.value || "").trim().toLocaleLowerCase("pt-BR");
+    let visible = 0;
+    workCards.forEach(card => {
+      const categoryMatch = activeFilter === "todos" || card.dataset.category === activeFilter;
+      const textMatch = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("pt-BR").includes(query);
+      const show = categoryMatch && textMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (workEmpty) workEmpty.hidden = visible !== 0;
+  }
+  workSearch?.addEventListener("input", filterWorks);
+  document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(item => item.classList.toggle("active", item === button));
+    filterWorks();
+  }));
+
+  const dictionarySearch = document.querySelector("#dictionary-search");
+  const dictionaryCards = [...document.querySelectorAll(".dictionary-card")];
+  const dictionaryEmpty = document.querySelector("#dictionary-empty");
+  dictionarySearch?.addEventListener("input", () => {
+    const query = dictionarySearch.value.trim().toLocaleLowerCase("pt-BR");
+    let visible = 0;
+    dictionaryCards.forEach(card => {
+      const show = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("pt-BR").includes(query);
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
+  });
+})();
