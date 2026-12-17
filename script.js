@@ -67,46 +67,118 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
-  // BoonBoem: 13 poses originais fornecidas no repositório.
+  // BoonBoem: poses, arrastar e posição lembrada neste navegador.
+  const boonWidget = document.querySelector(".boon-widget");
   const boonButton = document.querySelector("#boon-button");
   const boonImage = document.querySelector("#boon-image");
-  if (boonButton && boonImage) {
+  if (boonWidget && boonButton && boonImage) {
     const poses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    const positionKey = "babe-brazil-boonboem-position";
     let poseIndex = 0;
     let holdTimer = null;
     let isHolding = false;
+    let isDragging = false;
     let suppressClick = false;
+    let pointerStart = null;
+    let widgetStart = null;
+
     const showNextPose = () => {
       poseIndex = (poseIndex + 1) % poses.length;
       boonImage.src = poses[poseIndex];
     };
-    const stopHold = () => {
-      clearTimeout(holdTimer);
-      holdTimer = null;
-      if (isHolding) {
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const placeWidget = (left, top, save = false) => {
+      const maxLeft = Math.max(0, window.innerWidth - boonWidget.offsetWidth);
+      const maxTop = Math.max(0, window.innerHeight - boonWidget.offsetHeight);
+      left = clamp(left, 0, maxLeft);
+      top = clamp(top, 0, maxTop);
+      boonWidget.style.left = `${left}px`;
+      boonWidget.style.top = `${top}px`;
+      boonWidget.style.right = "auto";
+      boonWidget.style.bottom = "auto";
+      if (save) {
+        try {
+          localStorage.setItem(positionKey, JSON.stringify({
+            x: maxLeft ? left / maxLeft : 1,
+            y: maxTop ? top / maxTop : 1
+          }));
+        } catch (_) {}
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(positionKey) || "null");
+      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+        requestAnimationFrame(() => {
+          const maxLeft = Math.max(0, window.innerWidth - boonWidget.offsetWidth);
+          const maxTop = Math.max(0, window.innerHeight - boonWidget.offsetHeight);
+          placeWidget(saved.x * maxLeft, saved.y * maxTop);
+        });
+      }
+    } catch (_) {}
+
+    boonButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointerStart = {x:event.clientX, y:event.clientY};
+      const rect = boonWidget.getBoundingClientRect();
+      widgetStart = {x:rect.left, y:rect.top};
+      isDragging = false;
+      isHolding = false;
+      boonButton.setPointerCapture?.(event.pointerId);
+      holdTimer = window.setTimeout(() => {
+        if (!isDragging) {
+          isHolding = true;
+          boonButton.classList.add("is-held");
+        }
+      }, 260);
+    });
+
+    boonButton.addEventListener("pointermove", event => {
+      if (!pointerStart || !widgetStart) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      if (!isDragging && Math.hypot(dx,dy) > 7) {
+        isDragging = true;
+        clearTimeout(holdTimer);
+        if (isHolding) boonButton.classList.remove("is-held");
         isHolding = false;
-        boonButton.classList.remove("is-held");
+      }
+      if (isDragging) {
+        event.preventDefault();
+        placeWidget(widgetStart.x + dx, widgetStart.y + dy);
+      }
+    });
+
+    const finishPointer = () => {
+      clearTimeout(holdTimer);
+      if (isDragging) {
+        const rect = boonWidget.getBoundingClientRect();
+        placeWidget(rect.left, rect.top, true);
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 350);
+      } else if (isHolding) {
         suppressClick = true;
         window.setTimeout(() => { suppressClick = false; }, 350);
       }
-    };
-    boonButton.addEventListener("pointerdown", event => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
       isHolding = false;
-      holdTimer = window.setTimeout(() => {
-        isHolding = true;
-        boonButton.classList.add("is-held");
-      }, 260);
-    });
-    ["pointerup","pointercancel","pointerleave"].forEach(name => boonButton.addEventListener(name, stopHold));
+      isDragging = false;
+      pointerStart = null;
+      widgetStart = null;
+      boonButton.classList.remove("is-held");
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name => boonButton.addEventListener(name, finishPointer));
     boonButton.addEventListener("click", event => {
       if (suppressClick) { event.preventDefault(); return; }
       showNextPose();
     });
     boonButton.addEventListener("contextmenu", event => event.preventDefault());
     boonButton.addEventListener("dragstart", event => event.preventDefault());
+    window.addEventListener("resize", () => {
+      const rect = boonWidget.getBoundingClientRect();
+      placeWidget(rect.left, rect.top, true);
+    });
     window.setInterval(() => {
-      if (!isHolding) showNextPose();
+      if (!isHolding && !isDragging) showNextPose();
     }, 4500);
   }
 })();
