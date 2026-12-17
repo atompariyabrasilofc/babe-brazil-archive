@@ -56,3 +56,9 @@ body.page-mode main>section{display:none}
 body.page-mode main>section.page-active{display:block}
 body.page-mode main>section#home-projetos.page-active{display:block}
 @media(max-width:700px){.home-project-grid{grid-template-columns:1fr}.home-project-card{min-height:140px}}
+
+
+/* BoonBoem arrastável: o toque pode reposicionar o mascote em qualquer canto. */
+.boon-button{touch-action:none;cursor:grab;}
+.boon-button:active{cursor:grabbing;}
+.boon-widget{user-select:none;-webkit-user-select:none;}
