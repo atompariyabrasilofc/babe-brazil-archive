@@ -3,7 +3,7 @@
   const main = document.querySelector("main");
   const pageIds = ["inicio","trajetoria","trabalhos","projetos","reboonbabe","eventos","atualizacoes","arquivo","dicionario"];
   const pageSections = pageIds.map(id => document.getElementById(id)).filter(Boolean);
-  const homeSections = ["inicio","perfil-aoom","home-projetos"].map(id => document.getElementById(id)).filter(Boolean);
+  const homeSections = ["inicio","perfil-aoom"].map(id => document.getElementById(id)).filter(Boolean);
   function showPage(hash) {
     const id = (hash || "#inicio").replace(/^#/, "");
     const isHome = !id || id === "inicio" || !document.getElementById(id);
