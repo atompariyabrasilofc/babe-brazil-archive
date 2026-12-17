@@ -13,3 +13,26 @@
 @keyframes boon-shake{0%{transform:translate(0,0) rotate(-3deg) scale(1.23)}25%{transform:translate(2px,-1px) rotate(3deg) scale(1.25)}50%{transform:translate(-2px,1px) rotate(-3deg) scale(1.23)}75%{transform:translate(1px,2px) rotate(2deg) scale(1.25)}100%{transform:translate(0,0) rotate(-3deg) scale(1.23)}}
 @media(max-width:560px){.boon-widget{width:112px;right:9px;bottom:12px}.boon-caption{font-size:10px}.boon-hint{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.boon-button img,.boon-button.is-held img{animation:none;transition:none}}
+
+/* Página inicial — apresentação e redes sociais no padrão do arquivo Atom */
+.aoom-hero-art{width:min(350px,82%)}
+.aoom-hero-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 24%}
+.aoom-profile-section{padding-top:58px;padding-bottom:80px}
+.aoom-profile-card{display:grid;grid-template-columns:minmax(220px,.72fr) 1.28fr;max-width:900px;margin:0 auto;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 70px #0004}
+.aoom-profile-portrait{min-height:480px;background:#1c171b;overflow:hidden}
+.aoom-profile-portrait img{display:block;width:100%;height:100%;min-height:480px;object-fit:cover;object-position:center 22%}
+.aoom-profile-content{padding:clamp(28px,5vw,54px);align-self:center}
+.aoom-profile-content h2{font:500 clamp(28px,4vw,42px)/1.1 var(--serif);letter-spacing:.04em;margin:12px 0;color:#f3e9e4}
+.aoom-profile-subtitle{font:italic 17px var(--serif);color:var(--gold-light);margin:0 0 8px}
+.aoom-profile-copy{font-size:12px;color:var(--muted);margin:0 0 25px}
+.aoom-social-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.aoom-social-links a{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;background:#211b20;border:1px solid rgba(201,155,136,.17);transition:border-color .2s,transform .2s}
+.aoom-social-links a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.aoom-social-icon{width:32px;height:32px;flex:0 0 32px;border:1px solid var(--line);display:grid;place-items:center}
+.aoom-social-icon img{width:15px;height:15px;display:block}
+.aoom-social-links a>span:nth-child(2){display:grid;min-width:0}
+.aoom-social-links strong{font:500 14px var(--serif);color:var(--text)}
+.aoom-social-links small{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aoom-social-links b{margin-left:auto;color:var(--gold-light);font-weight:400}
+@media(max-width:700px){.aoom-profile-card{grid-template-columns:1fr;max-width:480px}.aoom-profile-portrait,.aoom-profile-portrait img{min-height:0;height:auto;aspect-ratio:4/3}.aoom-profile-portrait img{object-position:center 28%}.aoom-profile-content{padding:28px 22px}.aoom-social-links{grid-template-columns:1fr 1fr}.aoom-profile-section{padding-top:35px;padding-bottom:60px}}
+@media(max-width:420px){.aoom-social-links{grid-template-columns:1fr}.aoom-hero-art{width:72%}}
