@@ -50,4 +50,47 @@
     });
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
+
+  // BoonBoem: 13 poses originais fornecidas no repositório.
+  const boonButton = document.querySelector("#boon-button");
+  const boonImage = document.querySelector("#boon-image");
+  if (boonButton && boonImage) {
+    const poses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    let poseIndex = 0;
+    let holdTimer = null;
+    let isHolding = false;
+    let suppressClick = false;
+    const showNextPose = () => {
+      poseIndex = (poseIndex + 1) % poses.length;
+      boonImage.src = poses[poseIndex];
+    };
+    const stopHold = () => {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (isHolding) {
+        isHolding = false;
+        boonButton.classList.remove("is-held");
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 350);
+      }
+    };
+    boonButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      isHolding = false;
+      holdTimer = window.setTimeout(() => {
+        isHolding = true;
+        boonButton.classList.add("is-held");
+      }, 260);
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(name => boonButton.addEventListener(name, stopHold));
+    boonButton.addEventListener("click", event => {
+      if (suppressClick) { event.preventDefault(); return; }
+      showNextPose();
+    });
+    boonButton.addEventListener("contextmenu", event => event.preventDefault());
+    boonButton.addEventListener("dragstart", event => event.preventDefault());
+    window.setInterval(() => {
+      if (!isHolding) showNextPose();
+    }, 4500);
+  }
 })();
