@@ -1,7 +1,7 @@
 (() => {
   // Cada item do menu funciona como uma página; a HOME permanece enxuta.
   const main = document.querySelector("main");
-  const pageIds = ["inicio","trajetoria","trabalhos","projetos","eventos","atualizacoes","arquivo","dicionario"];
+  const pageIds = ["inicio","trajetoria","trabalhos","projetos","reboonbabe","eventos","atualizacoes","arquivo","dicionario"];
   const pageSections = pageIds.map(id => document.getElementById(id)).filter(Boolean);
   const homeSections = ["inicio","perfil-aoom","home-projetos"].map(id => document.getElementById(id)).filter(Boolean);
   function showPage(hash) {
