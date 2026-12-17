@@ -43,3 +43,16 @@
 .hero-description{margin-left:auto;margin-right:auto}
 .hero-bottom{left:clamp(28px,12vw,180px);right:clamp(28px,12vw,180px)}
 @media(max-width:560px){.hero{display:flex;align-items:center;min-height:470px;padding:70px 7vw 90px}.hero-content{text-align:center}.hero-bottom{position:absolute;left:7vw;right:7vw;bottom:28px;width:auto;margin:0}}
+
+/* Navegação por páginas: a HOME mostra apenas apresentação, cards de projetos e mascote. */
+.home-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-project-card{position:relative;display:flex;flex-direction:column;gap:9px;min-height:170px;padding:24px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.home-project-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.home-project-symbol{font-size:27px;color:var(--gold)}
+.home-project-card strong{font:500 20px var(--serif);color:var(--text)}
+.home-project-card small{font-size:11px;color:var(--muted)}
+.home-project-card>b{position:absolute;right:20px;bottom:17px;color:var(--gold-light);font-weight:400}
+body.page-mode main>section{display:none}
+body.page-mode main>section.page-active{display:block}
+body.page-mode main>section#home-projetos.page-active{display:block}
+@media(max-width:700px){.home-project-grid{grid-template-columns:1fr}.home-project-card{min-height:140px}}
