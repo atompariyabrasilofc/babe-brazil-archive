@@ -62,3 +62,14 @@ body.page-mode main>section#home-projetos.page-active{display:block}
 .boon-button{touch-action:none;cursor:grab;}
 .boon-button:active{cursor:grabbing;}
 .boon-widget{user-select:none;-webkit-user-select:none;}
+
+
+/* ReBoonBabe — apresentação do projeto no Arquivo */
+.reboonbabe-intro{margin:0 0 22px;padding:30px clamp(22px,4vw,38px);background:linear-gradient(135deg,#1b171b,#241a20);border:1px solid var(--line);border-left:2px solid var(--gold)}
+.reboonbabe-intro h3{font:500 clamp(27px,3vw,36px)/1.2 var(--serif);color:var(--gold-light);margin:8px 0 16px}
+.reboonbabe-intro p{max-width:850px;color:var(--muted);font-size:12px;margin:0 0 13px}
+.reboonbabe-intro ul{list-style:none;padding:0;margin:16px 0;color:var(--muted);font-size:12px}
+.reboonbabe-intro li{padding:5px 0 5px 17px;position:relative}
+.reboonbabe-intro li:before{content:"✧";position:absolute;left:0;color:var(--gold)}
+.reboonbabe-intro li strong{color:var(--gold-light)}
+.reboonbabe-intro p:last-child{margin-bottom:0;color:#e1cbc2}
