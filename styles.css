@@ -104,3 +104,9 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 @media(max-width:700px){.hero-boon-mascot{top:36px;right:clamp(28px,7vw,48px);width:clamp(86px,25vw,112px)}.hero{padding-top:155px}.hero-content{max-width:620px}}
 @media(max-width:420px){.hero-boon-mascot{top:31px;right:30px;width:88px}.hero{padding-top:142px}.hero-boon-mascot small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.hero-boon-button img,.hero-boon-button.is-held img{animation:none;transition:none}}
+
+
+/* Identidade visual exclusiva da seção ReBoonBabe */
+.reboonbabe-identity-art{width:clamp(104px,15vw,176px);height:clamp(82px,11vw,126px);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.reboonbabe-identity-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #0007)}
+@media(max-width:560px){.reboonbabe-identity-art{width:92px;height:78px}.reboonbabe-section .section-heading{gap:14px}}
