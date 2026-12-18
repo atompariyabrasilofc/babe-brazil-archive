@@ -79,12 +79,11 @@ body.page-mode main>section#home-projetos.page-active{display:block}
 .aoom-profile-section{position:relative;padding-bottom:clamp(150px,18vw,210px)}
 .home-boon-mascot{position:absolute;right:clamp(12px,7vw,100px);bottom:12px;width:clamp(118px,16vw,190px);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .home-boon-mascot img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);user-select:none;-webkit-user-drag:none}
-.home-boon-mascot span{font:500 11px var(--serif);letter-spacing:.08em;color:var(--gold-light);text-shadow:0 2px 7px #000}
 body.page-mode .home-boon-mascot{display:none}
 body.page-mode.home-active .home-boon-mascot{display:flex}
 body.page-mode.home-active .boon-widget{display:none}
 body.page-mode:not(.home-active) .boon-widget{display:flex}
-@media(max-width:560px){.aoom-profile-section{padding-bottom:145px}.home-boon-mascot{width:112px;right:12px;bottom:8px}.home-boon-mascot span{font-size:10px}}
+@media(max-width:560px){.aoom-profile-section{padding-bottom:145px}.home-boon-mascot{width:112px;right:12px;bottom:8px}}
 
 /* Galerias automáticas dos trabalhos: troca a cada seis segundos. */
 .work-gallery{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#171313;border:1px solid rgba(190,151,105,.28);border-radius:12px;margin-bottom:14px}
@@ -94,15 +93,13 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 
 
 /* BoonBoem interativo integrado ao topo da página inicial */
-.hero-boon-mascot{position:absolute;z-index:2;top:54px;right:clamp(34px,10vw,150px);width:clamp(112px,14vw,172px);display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero-boon-mascot{position:absolute;z-index:2;top:64px;right:clamp(38px,11vw,160px);width:clamp(82px,9vw,118px);display:flex;flex-direction:column;align-items:center;gap:0}
 .hero-boon-button{display:block;width:100%;aspect-ratio:1;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .hero-boon-button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none;filter:drop-shadow(0 8px 12px #0008);transform:scale(1);transition:transform .22s ease}
 .hero-boon-button.is-held img{animation:boon-shake-top .12s linear infinite;transform:scale(1.23)}
-.hero-boon-mascot span{font:500 11px var(--serif);letter-spacing:.08em;color:var(--gold-light);text-shadow:0 2px 7px #000}
-.hero-boon-mascot small{font-size:8px;color:#b8aaa9;letter-spacing:.04em}
 @keyframes boon-shake-top{0%{transform:translate(0,0) rotate(-3deg) scale(1.23)}25%{transform:translate(2px,-1px) rotate(3deg) scale(1.25)}50%{transform:translate(-2px,1px) rotate(-3deg) scale(1.23)}75%{transform:translate(1px,2px) rotate(2deg) scale(1.25)}100%{transform:translate(0,0) rotate(-3deg) scale(1.23)}}
-@media(max-width:700px){.hero-boon-mascot{top:36px;right:clamp(28px,7vw,48px);width:clamp(86px,25vw,112px)}.hero{padding-top:155px}.hero-content{max-width:620px}}
-@media(max-width:420px){.hero-boon-mascot{top:31px;right:30px;width:88px}.hero{padding-top:142px}.hero-boon-mascot small{font-size:7px}}
+@media(max-width:700px){.hero-boon-mascot{top:34px;right:clamp(25px,6vw,42px);width:clamp(68px,18vw,82px)}.hero{padding-top:135px}.hero-content{max-width:620px}}
+@media(max-width:420px){.hero-boon-mascot{top:30px;right:25px;width:68px}.hero{padding-top:126px}}
 @media(prefers-reduced-motion:reduce){.hero-boon-button img,.hero-boon-button.is-held img{animation:none;transition:none}}
 
 
