@@ -31,6 +31,31 @@
     }));
   }
 
+
+  // Fotos da Aoom na página inicial: alternância automática entre as imagens do perfil.
+  const aoomHomePhoto = document.querySelector("#aoom-home-photo");
+  if (aoomHomePhoto) {
+    const aoomHomePhotos = [
+      "IMG_0225.jpeg",
+      "IMG_1537.jpeg",
+      "IMG_3559.jpeg",
+      "IMG_3685.jpeg",
+      "IMG_4527.jpeg",
+      "IMG_4639.png",
+      "IMG_9997.jpeg"
+    ];
+    aoomHomePhotos.forEach(src => { const preload = new Image(); preload.src = src; });
+    let aoomPhotoIndex = 0;
+    window.setInterval(() => {
+      aoomHomePhoto.classList.add("photo-changing");
+      window.setTimeout(() => {
+        aoomPhotoIndex = (aoomPhotoIndex + 1) % aoomHomePhotos.length;
+        aoomHomePhoto.src = aoomHomePhotos[aoomPhotoIndex];
+        aoomHomePhoto.classList.remove("photo-changing");
+      }, 250);
+    }, 6000);
+  }
+
   // Carrega automaticamente as fotos adicionadas às pastas individuais no GitHub.
   async function loadWorkGalleries() {
     const cards = [...document.querySelectorAll(".work-card[data-folder]")];
