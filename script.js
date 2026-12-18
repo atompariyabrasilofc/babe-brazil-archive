@@ -119,7 +119,7 @@
   const heroBoonButton = document.querySelector("#hero-boon-button");
   const heroBoonImage = document.querySelector("#hero-boon-image");
   if (heroBoonButton && heroBoonImage) {
-    const heroPoses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    const heroPoses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
     heroPoses.forEach(src => { const preload = new Image(); preload.src = src; });
     let heroPoseIndex = 0;
     let heroHoldTimer = null;
@@ -165,7 +165,7 @@
   const boonButton = document.querySelector("#boon-button");
   const boonImage = document.querySelector("#boon-image");
   if (boonWidget && boonButton && boonImage) {
-    const poses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    const poses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
     const positionKey = "babe-brazil-boonboem-position";
     let poseIndex = 0;
     let holdTimer = null;
