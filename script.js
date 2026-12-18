@@ -115,11 +115,12 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
-  // BoonBoem do topo: integrado ao hero, com troca de poses e reação ao toque longo.
+  // BoonBoem do topo: troca automática e interação por toque/clique ou toque longo.
   const heroBoonButton = document.querySelector("#hero-boon-button");
   const heroBoonImage = document.querySelector("#hero-boon-image");
   if (heroBoonButton && heroBoonImage) {
     const heroPoses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    heroPoses.forEach(src => { const preload = new Image(); preload.src = src; });
     let heroPoseIndex = 0;
     let heroHoldTimer = null;
     let heroIsHolding = false;
@@ -131,16 +132,18 @@
     heroBoonButton.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       heroIsHolding = false;
+      heroBoonButton.setPointerCapture?.(event.pointerId);
+      clearTimeout(heroHoldTimer);
       heroHoldTimer = window.setTimeout(() => {
         heroIsHolding = true;
         heroBoonButton.classList.add("is-held");
-      }, 260);
+      }, 220);
     });
     const finishHeroHold = () => {
       clearTimeout(heroHoldTimer);
       if (heroIsHolding) {
         heroSuppressClick = true;
-        window.setTimeout(() => { heroSuppressClick = false; }, 350);
+        window.setTimeout(() => { heroSuppressClick = false; }, 450);
       }
       heroIsHolding = false;
       heroBoonButton.classList.remove("is-held");
@@ -154,7 +157,7 @@
     heroBoonButton.addEventListener("dragstart", event => event.preventDefault());
     window.setInterval(() => {
       if (!heroIsHolding) showNextHeroPose();
-    }, 4500);
+    }, 3500);
   }
 
   // BoonBoem: poses, arrastar e posição lembrada neste navegador.
