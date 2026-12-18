@@ -85,3 +85,9 @@ body.page-mode.home-active .home-boon-mascot{display:flex}
 body.page-mode.home-active .boon-widget{display:none}
 body.page-mode:not(.home-active) .boon-widget{display:flex}
 @media(max-width:560px){.aoom-profile-section{padding-bottom:145px}.home-boon-mascot{width:112px;right:12px;bottom:8px}.home-boon-mascot span{font-size:10px}}
+
+/* Galerias automáticas dos trabalhos: troca a cada seis segundos. */
+.work-gallery{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#171313;border:1px solid rgba(190,151,105,.28);border-radius:12px;margin-bottom:14px}
+.work-gallery img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .35s ease}
+.work-gallery img.is-changing{opacity:.15}
+.work-gallery .gallery-count{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:20px;background:#100d0dcc;color:#f1dfca;font-size:11px;letter-spacing:.08em}
