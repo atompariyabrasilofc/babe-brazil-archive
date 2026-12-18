@@ -73,3 +73,15 @@ body.page-mode main>section#home-projetos.page-active{display:block}
 .reboonbabe-intro li:before{content:"✧";position:absolute;left:0;color:var(--gold)}
 .reboonbabe-intro li strong{color:var(--gold-light)}
 .reboonbabe-intro p:last-child{margin-bottom:0;color:#e1cbc2}
+
+
+/* BoonBoem na Home: mascote fixo e integrado ao layout; nas demais páginas, widget livre. */
+.aoom-profile-section{position:relative;padding-bottom:clamp(150px,18vw,210px)}
+.home-boon-mascot{position:absolute;right:clamp(12px,7vw,100px);bottom:12px;width:clamp(118px,16vw,190px);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
+.home-boon-mascot img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);user-select:none;-webkit-user-drag:none}
+.home-boon-mascot span{font:500 11px var(--serif);letter-spacing:.08em;color:var(--gold-light);text-shadow:0 2px 7px #000}
+body.page-mode .home-boon-mascot{display:none}
+body.page-mode.home-active .home-boon-mascot{display:flex}
+body.page-mode.home-active .boon-widget{display:none}
+body.page-mode:not(.home-active) .boon-widget{display:flex}
+@media(max-width:560px){.aoom-profile-section{padding-bottom:145px}.home-boon-mascot{width:112px;right:12px;bottom:8px}.home-boon-mascot span{font-size:10px}}
