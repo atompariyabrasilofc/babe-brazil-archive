@@ -115,6 +115,48 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
+  // BoonBoem do topo: integrado ao hero, com troca de poses e reação ao toque longo.
+  const heroBoonButton = document.querySelector("#hero-boon-button");
+  const heroBoonImage = document.querySelector("#hero-boon-image");
+  if (heroBoonButton && heroBoonImage) {
+    const heroPoses = Array.from({length:13}, (_, index) => `assets/BoonBoem/${index+1}.png`);
+    let heroPoseIndex = 0;
+    let heroHoldTimer = null;
+    let heroIsHolding = false;
+    let heroSuppressClick = false;
+    const showNextHeroPose = () => {
+      heroPoseIndex = (heroPoseIndex + 1) % heroPoses.length;
+      heroBoonImage.src = heroPoses[heroPoseIndex];
+    };
+    heroBoonButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      heroIsHolding = false;
+      heroHoldTimer = window.setTimeout(() => {
+        heroIsHolding = true;
+        heroBoonButton.classList.add("is-held");
+      }, 260);
+    });
+    const finishHeroHold = () => {
+      clearTimeout(heroHoldTimer);
+      if (heroIsHolding) {
+        heroSuppressClick = true;
+        window.setTimeout(() => { heroSuppressClick = false; }, 350);
+      }
+      heroIsHolding = false;
+      heroBoonButton.classList.remove("is-held");
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name => heroBoonButton.addEventListener(name, finishHeroHold));
+    heroBoonButton.addEventListener("click", event => {
+      if (heroSuppressClick) { event.preventDefault(); return; }
+      showNextHeroPose();
+    });
+    heroBoonButton.addEventListener("contextmenu", event => event.preventDefault());
+    heroBoonButton.addEventListener("dragstart", event => event.preventDefault());
+    window.setInterval(() => {
+      if (!heroIsHolding) showNextHeroPose();
+    }, 4500);
+  }
+
   // BoonBoem: poses, arrastar e posição lembrada neste navegador.
   const boonWidget = document.querySelector(".boon-widget");
   const boonButton = document.querySelector("#boon-button");
