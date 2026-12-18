@@ -39,7 +39,7 @@
       const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
       if (!response.ok) throw new Error("Falha ao consultar as pastas de trabalhos.");
       const tree = await response.json();
-      const imagePattern = /\\.(avif|gif|jpe?g|png|webp)$/i;
+      const imagePattern = /\.(avif|gif|jpe?g|png|webp)$/i;
       cards.forEach(card => {
         const folder = card.dataset.folder + "/";
         const images = (tree.tree || [])
