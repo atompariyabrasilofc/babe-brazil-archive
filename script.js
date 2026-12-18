@@ -31,6 +31,53 @@
     }));
   }
 
+  // Carrega automaticamente as fotos adicionadas às pastas individuais no GitHub.
+  async function loadWorkGalleries() {
+    const cards = [...document.querySelectorAll(".work-card[data-folder]")];
+    if (!cards.length) return;
+    try {
+      const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
+      if (!response.ok) throw new Error("Falha ao consultar as pastas de trabalhos.");
+      const tree = await response.json();
+      const imagePattern = /\\.(avif|gif|jpe?g|png|webp)$/i;
+      cards.forEach(card => {
+        const folder = card.dataset.folder + "/";
+        const images = (tree.tree || [])
+          .filter(item => item.type === "blob" && item.path.startsWith(folder) && imagePattern.test(item.path))
+          .map(item => "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path)
+          .sort((a,b) => a.localeCompare(b, "en"));
+        if (!images.length) return;
+        const gallery = document.createElement("div");
+        gallery.className = "work-gallery";
+        const image = document.createElement("img");
+        image.src = images[0];
+        image.alt = "Fotos de " + (card.querySelector("h3")?.textContent || "trabalho da Aoom");
+        image.loading = "lazy";
+        image.draggable = false;
+        gallery.append(image);
+        if (images.length > 1) {
+          const count = document.createElement("span");
+          count.className = "gallery-count";
+          count.textContent = "1 / " + images.length;
+          gallery.append(count);
+          let current = 0;
+          window.setInterval(() => {
+            current = (current + 1) % images.length;
+            image.classList.add("is-changing");
+            window.setTimeout(() => {
+              image.src = images[current];
+              count.textContent = (current + 1) + " / " + images.length;
+              image.classList.remove("is-changing");
+            }, 180);
+          }, 6000);
+        }
+        const art = card.querySelector(".work-art");
+        if (art) card.insertBefore(gallery, art);
+      });
+    } catch (error) { console.warn("Galerias dos trabalhos:", error); }
+  }
+  loadWorkGalleries();
+
   const workSearch = document.querySelector("#work-search");
   const workCards = [...document.querySelectorAll(".work-card")];
   const workEmpty = document.querySelector("#work-empty");
