@@ -8,6 +8,7 @@
     const id = (hash || "#inicio").replace(/^#/, "");
     const isHome = !id || id === "inicio" || !document.getElementById(id);
     document.body.classList.add("page-mode");
+    document.body.classList.toggle("home-active", isHome);
     [...pageSections, ...homeSections].forEach(section => section.classList.remove("page-active"));
     (isHome ? homeSections : [document.getElementById(id)]).forEach(section => section?.classList.add("page-active"));
     if (main) window.scrollTo({top:0,behavior:"instant"});
