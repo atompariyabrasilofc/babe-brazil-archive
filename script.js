@@ -655,11 +655,20 @@
     if(view==="month")renderMonth();else if(view==="week")renderWeek();else renderList();
     renderAgenda();
   };
-  $("calendar-prev").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()-7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);selected=key(cursor);}render();});
-  $("calendar-next").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()+7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);selected=key(cursor);}render();});
+  $("calendar-prev").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()-7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);const match=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date))[0];selected=match?match.date:key(cursor);}render();});
+  $("calendar-next").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()+7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);const match=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date))[0];selected=match?match.date:key(cursor);}render();});
   $("calendar-today").addEventListener("click",()=>{const d=new Date();selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
   document.querySelectorAll("[data-calendar-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.calendarView;render();}));
-  document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.calendarFilter;render();}));
+  document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.addEventListener("click",()=>{
+    filter=b.dataset.calendarFilter;
+    const inMonth=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!dayEvents(selected).length && inMonth.length) selected=inMonth[0].date;
+    else if(!dayEvents(selected).length && !inMonth.length){
+      const first=visible().slice().sort((a,b)=>a.date.localeCompare(b.date))[0];
+      if(first){selected=first.date;const firstDate=parse(selected);cursor=new Date(firstDate.getFullYear(),firstDate.getMonth(),1);}
+    }
+    render();
+  }));
   $("calendar-month-grid").addEventListener("click",e=>{const b=e.target.closest("[data-calendar-day]");if(!b)return;selected=b.dataset.calendarDay;const d=parse(selected);if(!sameMonth(d,cursor))cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
   $("language-select")?.addEventListener("change",render);
   render();
