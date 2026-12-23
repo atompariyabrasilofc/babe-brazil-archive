@@ -302,42 +302,34 @@
     }, 4500);
   }
 })();
-/* Trajetória: ordem cronológica selecionável, barra horizontal e mascote por ano. */
+/* Trajetória: BoonBoem é o próprio puxador da barra horizontal. */
 (() => {
  const viewport=document.querySelector(".timeline-viewport");
  const track=document.getElementById("timeline-track");
  const range=document.getElementById("timeline-range");
- const mascot=document.querySelector(".timeline-boon-mascot img");
  const nav=document.querySelector(".timeline-year-nav");
  const orderSelect=document.getElementById("timeline-order");
  if(!viewport||!track||!range||!nav||!orderSelect)return;
  const originalEras=Array.from(track.querySelectorAll(".timeline-era"));
  const originalButtons=Array.from(nav.querySelectorAll("[data-era-index]"));
  const buttonByYear=new Map(originalButtons.map(button=>[button.textContent.trim(),button]));
- const mascotByYear=new Map(originalEras.map((era,i)=>[era.dataset.year,"assets/BoonBoem/"+(i+1)+".png"]));
+ const boonByYear=new Map(originalEras.map((era,i)=>[era.dataset.year,"assets/BoonBoem/"+(i+1)+".png"]));
  let eras=originalEras.slice();
  let distance=0;
- let currentYear=eras[0]?.dataset.year;
- const orderedYears=()=>eras.map(era=>era.dataset.year);
- const updateMascot=year=>{
-  const src=mascotByYear.get(year);
-  if(!mascot||!src||mascot.src.endsWith(src))return;
-  mascot.style.opacity="0";
-  mascot.onload=()=>{mascot.style.opacity="1";};
-  mascot.onerror=()=>{mascot.style.opacity="1";};
-  mascot.src=src;
+ const updateThumb=year=>{
+  const src=boonByYear.get(year)||boonByYear.get(originalEras[0]?.dataset.year);
+  if(src)range.style.setProperty("--boon-thumb-image","url('"+src+"')");
  };
  const updateActive=value=>{
   const index=Math.min(eras.length-1,Math.max(0,Math.round(distance?value/distance*(eras.length-1):0)));
   const year=eras[index]?.dataset.year;
-  currentYear=year;
   originalButtons.forEach(button=>{
    const active=button.textContent.trim()===year;
    button.classList.toggle("active",active);
    if(active)button.setAttribute("aria-current","step");
    else button.removeAttribute("aria-current");
   });
-  updateMascot(year);
+  updateThumb(year);
  };
  const measure=()=>{
   distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
@@ -355,14 +347,13 @@
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  };
- range.addEventListener("input",()=> {
+ range.addEventListener("input",()=>{
   const value=Number(range.value);
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  });
  originalButtons.forEach(button=>button.addEventListener("click",()=>goToYear(button.textContent.trim())));
  orderSelect.addEventListener("change",()=>{
-  const years=orderedYears();
   const ordered=orderSelect.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));
   eras=ordered;
   eras.forEach(era=>track.appendChild(era));
@@ -370,11 +361,8 @@
    const button=buttonByYear.get(era.dataset.year);
    if(button)nav.appendChild(button);
   });
-  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
-  range.max=String(Math.max(1,Math.round(distance)));
   range.value="0";
-  track.style.transform="translate3d(0,0,0)";
-  updateActive(0);
+  measure();
  });
  window.addEventListener("resize",measure);
  measure();
