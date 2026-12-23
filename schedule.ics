@@ -1,0 +1,1142 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Babe Brazil Archive//Schedule//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Babe Brazil Archive — Schedule
+X-WR-TIMEZONE:Asia/Bangkok
+BEGIN:VEVENT
+UID:2026-08-02-home-sweet-home-meenbabe@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20260802T113000Z
+SUMMARY:Home Sweet Home · MeenBabe
+LOCATION:Chapter Market\, Sukhumvit 26
+DESCRIPTION:Evento aberto para fãs\; é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-05-cerimonia-de-bencao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20260805T020000Z
+SUMMARY:Cerimônia de bênção · Under Her Rules
+LOCATION:CentralWorld
+DESCRIPTION:É permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-06-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260806
+DTEND;VALUE=DATE:20260807
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-10-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260810
+DTEND;VALUE=DATE:20260811
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-11-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260811
+DTEND;VALUE=DATE:20260812
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-13-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260813
+DTEND;VALUE=DATE:20260814
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-14-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20260815
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-18-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260818
+DTEND;VALUE=DATE:20260819
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-20-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260821
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-25-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260825
+DTEND;VALUE=DATE:20260826
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-26-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260827
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-28-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-29-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-31-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260831
+DTEND;VALUE=DATE:20260901
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Gravação privada. Não é permitido comparecer para apoiar as artistas.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-02-gravacao-under-her-rules-ultimo-q-@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260902
+DTEND;VALUE=DATE:20260903
+SUMMARY:Gravação · Under Her Rules (último Q)
+LOCATION:Gravação
+DESCRIPTION:Gravação da série.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-04-work-review@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:Work Review
+LOCATION:Compromisso profissional
+DESCRIPTION:Participantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-10-treinamento-vocal@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+SUMMARY:Treinamento vocal
+LOCATION:Treinamento
+DESCRIPTION:Atividade marcada como privada na agenda.\nParticipantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-11-treinamento-vocal@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:Treinamento vocal
+LOCATION:Treinamento
+DESCRIPTION:Atividade marcada como privada na agenda.\nParticipantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-14-sessao-de-gravacao-ost-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260914
+DTEND;VALUE=DATE:20260915
+SUMMARY:Sessão de gravação · OST Under Her Rules
+LOCATION:Estúdio de gravação
+DESCRIPTION:Gravação da trilha sonora.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-22-gravacao-conteudo-especial@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260922
+DTEND;VALUE=DATE:20260923
+SUMMARY:Gravação · conteúdo especial
+LOCATION:Gravação
+DESCRIPTION:Conteúdo especial de Under Her Rules.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-23-coletiva-de-imprensa-miss-grand-international@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260923
+DTEND;VALUE=DATE:20260924
+SUMMARY:Coletiva de imprensa · Miss Grand International
+LOCATION:Coletiva de imprensa
+DESCRIPTION:Participantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-24-compromisso-reservado@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260925
+SUMMARY:Compromisso reservado
+LOCATION:Não divulgado
+DESCRIPTION:A agenda original identifica a atividade como secreta.\nParticipantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-25-gravacao-kazz-magazine@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260926
+SUMMARY:Gravação · Kazz Magazine
+LOCATION:Sessão fotográfica
+DESCRIPTION:Participantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-26-evento@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:Evento
+LOCATION:Não informado
+DESCRIPTION:A arte original não permite identificar com segurança os detalhes do evento.\nParticipantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-30-robinson-super-jeans-week-2026@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20260930T070000Z
+DTEND:20260930T090000Z
+SUMMARY:Robinson Super Jeans Week 2026
+LOCATION:Cascata\, Future Park Rangsit
+DESCRIPTION:Participação pública.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-07-gravacao-de-conteudo-especial-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261007
+DTEND;VALUE=DATE:20261008
+SUMMARY:Gravação de conteúdo especial · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-08-gravacao-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261009
+SUMMARY:Gravação · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-09-bifw-2026@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261009T110000Z
+DTEND:20261009T140000Z
+SUMMARY:BIFW 2026
+LOCATION:Siam Paragon
+DESCRIPTION:Participação pública.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-12-lancamento-de-novo-poster-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:Lançamento de novo pôster · Under Her Rules
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-13-ensaio-de-danca-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261013
+DTEND;VALUE=DATE:20261014
+SUMMARY:Ensaio de dança · Under Her Rules
+LOCATION:Ensaio
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-14-ensaio-de-danca-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261014
+DTEND;VALUE=DATE:20261015
+SUMMARY:Ensaio de dança · Under Her Rules
+LOCATION:Ensaio
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-15-gravacao-da-ost-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:Gravação da OST · Under Her Rules
+LOCATION:Gravação
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-16-meenbabe-special-drop@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261017
+SUMMARY:MeenBabe Special Drop
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-20-dia-de-producao-de-conteudo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:Dia de produção de conteúdo
+LOCATION:Produção de conteúdo
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-21-dia-de-producao-de-conteudo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261022
+SUMMARY:Dia de produção de conteúdo
+LOCATION:Produção de conteúdo
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-22-dia-de-producao-de-conteudo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Dia de produção de conteúdo
+LOCATION:Produção de conteúdo
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-23-lancamento-do-trailer-oficial-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Lançamento do trailer oficial · Under Her Rules
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-25-elle-fashion-week-2026@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261025T090000Z
+SUMMARY:Elle Fashion Week 2026
+LOCATION:River Park\, ICONSIAM
+DESCRIPTION:Participação pública a partir das 16h.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-27-revelacao-do-mv-da-ost-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+SUMMARY:Revelação do MV da OST · Under Her Rules
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-28-teaser-do-mv-da-ost-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261029
+SUMMARY:Teaser do MV da OST · Under Her Rules
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-30-lancamento-do-mv-da-ost-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:Lançamento do MV da OST · Under Her Rules
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-31-estreia-do-ep-0-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:Estreia do EP. 0 · Under Her Rules
+LOCATION:iQIYI
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-01-abertura-da-venda-de-ingressos-fan-screening-do-ep-1@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:Abertura da venda de ingressos · Fan Screening do EP. 1
+LOCATION:Venda online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-06-lancamento-do-poster-do-ep-1-e-posteres-dos-personagens@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:Lançamento do pôster do EP. 1 e pôsteres dos personagens
+LOCATION:Divulgação online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-07-ep-1-exibicao-e-fan-screening@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261107T130000Z
+SUMMARY:EP. 1 · Exibição e Fan Screening
+LOCATION:iQIYI · IQ.com / Fan Screening
+DESCRIPTION:Exibição semanal da versão sem cortes. Horário da Tailândia.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-11-reaction-do-ep-1-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Reaction do EP. 1 · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-12-behind-the-scenes-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:Behind the Scenes · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-13-live-talk-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:Live Talk · Under Her Rules
+LOCATION:Live online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-14-ep-2-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261114T130000Z
+SUMMARY:EP. 2 · Under Her Rules
+LOCATION:iQIYI · IQ.com
+DESCRIPTION:Exibição semanal da versão sem cortes. Horário da Tailândia.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-17-entrevista-a-day-myself-behind-the-scenes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261118
+SUMMARY:Entrevista · A Day Myself + Behind the Scenes
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-18-reaction-do-ep-2-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:Reaction do EP. 2 · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-19-behind-the-scenes-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:Behind the Scenes · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-20-live-talk-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:Live Talk · Under Her Rules
+LOCATION:Live online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-21-ep-3-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261121T130000Z
+SUMMARY:EP. 3 · Under Her Rules
+LOCATION:iQIYI · IQ.com
+DESCRIPTION:Exibição semanal da versão sem cortes. Horário da Tailândia.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-25-reaction-do-ep-3-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Reaction do EP. 3 · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-26-behind-the-scenes-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+SUMMARY:Behind the Scenes · Under Her Rules
+LOCATION:Conteúdo online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-27-live-talk-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Live Talk · Under Her Rules
+LOCATION:Live online
+DESCRIPTION:Participantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-28-ep-4-under-her-rules@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261128T130000Z
+SUMMARY:EP. 4 · Under Her Rules
+LOCATION:iQIYI · IQ.com
+DESCRIPTION:Exibição semanal da versão sem cortes. Horário da Tailândia.\nParticipantes: 🌷🌻\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-tiktok-live-atipa-shop@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261211T120000Z
+SUMMARY:TikTok LIVE · Atipa Shop
+LOCATION:TikTok · Atipa Shop
+DESCRIPTION:Horário divulgado na Tailândia.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-zoom-evento-no-centralworld@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261218T040000Z
+DTEND:20261218T150000Z
+SUMMARY:ZOOM · Evento no CentralWorld
+LOCATION:CentralWorld\, Bangkok
+DESCRIPTION:Evento presencial.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-19-grand-sport-day-party-concert@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261219T030000Z
+SUMMARY:Grand Sport Day & Party Concert
+LOCATION:MGI Hall\, Bravo BKK
+DESCRIPTION:A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso.\nParticipantes: 🌷 🐈‍⬛\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-mgi-beyond-rockstars-party-2026@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART:20261220T110000Z
+DTEND:20261220T150000Z
+SUMMARY:MGI Beyond Rockstars Party 2026
+LOCATION:MGI Hall\, Bravo BKK
+DESCRIPTION:Fãs podem participar mediante ingresso.\nParticipantes: 🌷\nHorário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-gravacao-do-reaction-under-her-rules-ep-6@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Gravação do reaction · Under Her Rules EP. 6
+LOCATION:Gravação
+DESCRIPTION:Aoom & Meena.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-gravacao-under-her-rules-merry-melody@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Gravação · Under Her Rules Merry Melody
+LOCATION:Gravação
+DESCRIPTION:Aoom\, Meena & BoonBoem.\nParticipantes: 🌷🌻 🐈‍⬛
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24-media-junket-iqiyi@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Media Junket · iQIYI
+LOCATION:Evento de imprensa
+DESCRIPTION:Compromisso de MeenBabe (Aoom & Meena).\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-lancamento-musical-under-her-rules-merry-melody@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Lançamento musical · Under Her Rules Merry Melody
+LOCATION:Lançamento
+DESCRIPTION:Aoom\, Meena & BoonBoem.\nParticipantes: 🌷🌻 🐈‍⬛
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-01-01-confraternizacao-universal@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Confraternização Universal
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-03-paixao-de-cristo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Paixão de Cristo
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-21-tiradentes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260422
+SUMMARY:Tiradentes
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-01-dia-mundial-do-trabalho@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Dia Mundial do Trabalho
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-07-independencia-do-brasil@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260908
+SUMMARY:Independência do Brasil
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-12-nossa-senhora-aparecida@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:Nossa Senhora Aparecida
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-02-finados@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:Finados
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-15-proclamacao-da-republica@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Proclamação da República
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-20-dia-nacional-de-zumbi-e-da-consciencia-negra@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:Dia Nacional de Zumbi e da Consciência Negra
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-25-natal@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Natal
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-01-01-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Ano-Novo
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-01-02-feriado-adicional-de-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260102
+DTEND;VALUE=DATE:20260103
+SUMMARY:Feriado adicional de Ano-Novo
+LOCATION:Tailândia
+DESCRIPTION:Dia adicional de feriado público na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-03-03-dia-de-makha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:Dia de Makha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público budista na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-06-dia-da-dinastia-chakri@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+SUMMARY:Dia da Dinastia Chakri
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-13-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260413
+DTEND;VALUE=DATE:20260414
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-14-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-15-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260415
+DTEND;VALUE=DATE:20260416
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-04-dia-da-coroacao@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260504
+DTEND;VALUE=DATE:20260505
+SUMMARY:Dia da Coroação
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-31-dia-de-visakha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:Dia de Visakha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público budista na Tailândia\; cai em um domingo.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-01-feriado-substitutivo-de-visakha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+SUMMARY:Feriado substitutivo de Visakha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Dia de folga substitutivo oficial na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-03-aniversario-da-rainha-suthida@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260603
+DTEND;VALUE=DATE:20260604
+SUMMARY:Aniversário da Rainha Suthida
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-28-aniversario-do-rei-maha-vajiralongkorn@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260729
+SUMMARY:Aniversário do Rei Maha Vajiralongkorn
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-29-dia-de-asarnha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260729
+DTEND;VALUE=DATE:20260730
+SUMMARY:Dia de Asarnha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público budista na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-30-inicio-da-quaresma-budista-khao-phansa-@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+SUMMARY:Início da Quaresma Budista (Khao Phansa)
+LOCATION:Tailândia
+DESCRIPTION:Feriado público budista na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-12-aniversario-da-rainha-mae-sirikit-dia-das-maes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20260812
+DTEND;VALUE=DATE:20260813
+SUMMARY:Aniversário da Rainha-Mãe Sirikit · Dia das Mães
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-13-dia-da-memoria-do-rei-bhumibol@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261013
+DTEND;VALUE=DATE:20261014
+SUMMARY:Dia da Memória do Rei Bhumibol
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-23-dia-de-chulalongkorn@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Dia de Chulalongkorn
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-aniversario-do-rei-bhumibol-dia-nacional-e-dia-dos-pais@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Aniversário do Rei Bhumibol · Dia Nacional e Dia dos Pais
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia\; cai em um sábado.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07-feriado-substitutivo-do-dia-nacional-e-dia-dos-pais@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Feriado substitutivo do Dia Nacional e Dia dos Pais
+LOCATION:Tailândia
+DESCRIPTION:Dia de folga substitutivo oficial na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-10-dia-da-constituicao@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Dia da Constituição
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-vespera-de-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Véspera de Ano-Novo
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-confraternizacao-universal-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Confraternização Universal · Ano-Novo
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-new-year-s-day-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:New Year's Day · Ano-Novo
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-evento-meenbabe@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Evento MeenBabe
+LOCATION:Não informado
+DESCRIPTION:Evento com Aoom & Meena. Mais informações a confirmar.\nParticipantes: 🌷🌻
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-22-feriado-substitutivo-de-makha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Feriado substitutivo de Makha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público substitutivo na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-17-aniversario-da-aoom@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Aniversário da Aoom
+LOCATION:Tailândia
+DESCRIPTION:Aniversário da Aoom. Data considerada no calendário da Tailândia.\nParticipantes: 🌷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-26-paixao-de-cristo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Paixão de Cristo
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-06-dia-da-dinastia-chakri@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Dia da Dinastia Chakri
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-13-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-14-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-songkran-ano-novo-tailandes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Songkran · Ano-Novo tailandês
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-21-tiradentes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Tiradentes
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-01-dia-mundial-do-trabalho@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Dia Mundial do Trabalho
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-03-feriado-substitutivo-do-dia-nacional-do-trabalho@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Feriado substitutivo do Dia Nacional do Trabalho
+LOCATION:Tailândia
+DESCRIPTION:Feriado público substitutivo na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-dia-da-coroacao@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Dia da Coroação
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-20-dia-de-visakha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Dia de Visakha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público budista na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-03-aniversario-da-rainha-suthida@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Aniversário da Rainha Suthida
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-19-feriado-substitutivo-de-asarnha-bucha@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:Feriado substitutivo de Asarnha Bucha
+LOCATION:Tailândia
+DESCRIPTION:Feriado público substitutivo na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-28-aniversario-do-rei-maha-vajiralongkorn@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Aniversário do Rei Maha Vajiralongkorn
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-12-aniversario-da-rainha-mae-sirikit-dia-das-maes@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Aniversário da Rainha-Mãe Sirikit · Dia das Mães
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-07-independencia-do-brasil@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:Independência do Brasil
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-12-nossa-senhora-aparecida@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Nossa Senhora Aparecida
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-13-dia-da-memoria-do-rei-bhumibol@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+SUMMARY:Dia da Memória do Rei Bhumibol
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-25-feriado-substitutivo-do-dia-de-chulalongkorn@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Feriado substitutivo do Dia de Chulalongkorn
+LOCATION:Tailândia
+DESCRIPTION:Feriado público substitutivo na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-02-finados@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:Finados
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-15-proclamacao-da-republica@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Proclamação da República
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-20-dia-nacional-de-zumbi-e-da-consciencia-negra@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Dia Nacional de Zumbi e da Consciência Negra
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-06-feriado-substitutivo-do-dia-nacional-e-dia-dos-pais@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Feriado substitutivo do Dia Nacional e Dia dos Pais
+LOCATION:Tailândia
+DESCRIPTION:Feriado público substitutivo na Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-10-dia-da-constituicao@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Dia da Constituição
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-25-natal@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Natal
+LOCATION:Brasil
+DESCRIPTION:Feriado nacional brasileiro.\nParticipantes: 🇧🇷
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-31-vespera-de-ano-novo@babebrazilarchive.github.io
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Véspera de Ano-Novo
+LOCATION:Tailândia
+DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
+END:VEVENT
+END:VCALENDAR
