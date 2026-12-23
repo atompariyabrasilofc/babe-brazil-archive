@@ -520,3 +520,100 @@
   languageSelect.addEventListener("change",()=>apply(languageSelect.value));
   apply(languageSelect.value||"pt");
 })();
+
+
+/* Calendário funcional da agenda Aoom — horários da Tailândia e de Brasília. */
+(() => {
+  const root=document.getElementById("events-calendar");
+  if(!root)return;
+  const events=[
+    {date:"2026-12-11",title:"TikTok LIVE · Atipa Shop",time:"19:00",end:"",place:"TikTok · Atipa Shop",groups:["aoom"],people:"🌷",note:"Horário divulgado na Tailândia.",timeNote:""},
+    {date:"2026-12-18",title:"ZOOM · Evento no CentralWorld",time:"11:00",end:"22:00",place:"CentralWorld, Bangkok",groups:["aoom"],people:"🌷",note:"Evento presencial.",timeNote:""},
+    {date:"2026-12-19",title:"Grand Sport Day & Party Concert",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso.",timeNote:""},
+    {date:"2026-12-20",title:"MGI Beyond Rockstars Party 2026",time:"18:00",end:"22:00",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"Fãs podem participar mediante ingresso.",timeNote:""},
+    {date:"2026-12-22",title:"Gravação do reaction · Under Her Rules EP. 6",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Aoom & Meena.",timeNote:""},
+    {date:"2026-12-23",title:"Gravação · Under Her Rules Merry Melody",time:"",end:"",place:"Gravação",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
+    {date:"2026-12-24",title:"Media Junket · iQIYI",time:"",end:"",place:"Evento de imprensa",groups:["aoom"],people:"🌷",note:"Compromisso de divulgação com a imprensa.",timeNote:""},
+    {date:"2026-12-26",title:"Lançamento musical · Under Her Rules Merry Melody",time:"",end:"",place:"Lançamento",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""}
+  ];
+  const copy={
+    pt:{months:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],days:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],month:"Mês",week:"Semana",list:"Lista",today:"Hoje",all:"Todos",agenda:"COMPROMISSOS DO DIA",empty:"Nenhum compromisso registrado para esta data.",noMonth:"Nenhum compromisso neste mês.",time:"Horário",place:"Local",people:"Participantes",monthView:"Visualização mensal",weekView:"Visualização semanal",listView:"Lista de eventos",th:"Tailândia",br:"Brasília",from:"a partir das",at:"às",filming:"Gravação",press:"Evento de imprensa",release:"Lançamento"},
+    en:{months:["January","February","March","April","May","June","July","August","September","October","November","December"],days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],month:"Month",week:"Week",list:"List",today:"Today",all:"All",agenda:"EVENTS ON THIS DAY",empty:"No events recorded for this date.",noMonth:"No events this month.",time:"Time",place:"Location",people:"With",monthView:"Month view",weekView:"Week view",listView:"Event list",th:"Thailand",br:"Brasília",from:"from",at:"at",filming:"Filming",press:"Press event",release:"Release"},
+    es:{months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],month:"Mes",week:"Semana",list:"Lista",today:"Hoy",all:"Todos",agenda:"EVENTOS DEL DÍA",empty:"No hay eventos registrados para esta fecha.",noMonth:"No hay eventos este mes.",time:"Horario",place:"Lugar",people:"Participantes",monthView:"Vista mensual",weekView:"Vista semanal",listView:"Lista de eventos",th:"Tailandia",br:"Brasilia",from:"desde las",at:"a las",filming:"Grabación",press:"Evento de prensa",release:"Lanzamiento"},
+    th:{months:["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],month:"เดือน",week:"สัปดาห์",list:"รายการ",today:"วันนี้",all:"ทั้งหมด",agenda:"กำหนดการประจำวัน",empty:"ไม่มีรายการในวันนี้",noMonth:"ไม่มีรายการในเดือนนี้",time:"เวลา",place:"สถานที่",people:"ผู้ร่วมงาน",monthView:"มุมมองรายเดือน",weekView:"มุมมองรายสัปดาห์",listView:"รายการกิจกรรม",th:"ประเทศไทย",br:"บราซิเลีย",from:"เริ่ม",at:"เวลา",filming:"ถ่ายทำ",press:"งานสื่อมวลชน",release:"วันปล่อยเพลง"}
+  };
+  const $=id=>document.getElementById(id);
+  let cursor=new Date(2026,11,1),selected="2026-12-23",view="month",filter="all";
+  const lang=()=>copy[document.documentElement.lang]||copy.pt;
+  const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+  const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  const sameMonth=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
+  const visible=()=>events.filter(e=>filter==="all"||e.groups.includes(filter));
+  const fmtDate=(s,opts={weekday:"long",day:"numeric",month:"long",year:"numeric"})=>parse(s).toLocaleDateString(document.documentElement.lang==="th"?"th-TH":document.documentElement.lang==="es"?"es-ES":document.documentElement.lang==="en"?"en-GB":"pt-BR",opts);
+  const timeLabel=e=>{
+    if(!e.time)return "";
+    const [hh,mm]=e.time.split(":").map(Number);
+    const br=String((hh+14)%24).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+    const brEnd=e.end?String((Number(e.end.slice(0,2))+14)%24).padStart(2,"0")+":"+e.end.slice(3):"";
+    const thai=e.end?e.time+"–"+e.end:e.time;
+    const brasil=e.end?br+"–"+brEnd:br;
+    return "🇹🇭 "+thai+" · 🇧🇷 "+brasil;
+  };
+  const eventCard=(e,compact=false)=>{
+    const date=parse(e.date),l=lang();
+    const time=timeLabel(e);
+    const place=e.place==="Gravação"?(l.filming):e.place==="Evento de imprensa"?(l.press):e.place==="Lançamento"?(l.release):e.place;
+    const note=e.note==="Aoom & Meena."?"Aoom & Meena.":e.note==="Aoom, Meena & BoonBoem."?"Aoom, Meena & BoonBoem.":e.note==="Compromisso de divulgação com a imprensa."?(document.documentElement.lang==="en"?"Press and media appearance.":document.documentElement.lang==="es"?"Compromiso de promoción ante la prensa.":"Compromisso de divulgação com a imprensa."):e.note==="Evento presencial."?(document.documentElement.lang==="en"?"In-person event.":document.documentElement.lang==="es"?"Evento presencial.":"Evento presencial."):e.note==="Fãs podem participar mediante ingresso."?(document.documentElement.lang==="en"?"Fans may attend with a ticket.":document.documentElement.lang==="es"?"Los fans pueden asistir con entrada.":"Fãs podem participar mediante ingresso."):e.note==="A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso."?(document.documentElement.lang==="en"?"The schedule lists a 10:00 start. Fans may attend with a ticket.":document.documentElement.lang==="es"?"La agenda indica que comienza a las 10:00. Los fans pueden asistir con entrada.":"A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso."):e.note;
+    return '<article class="calendar-event-card'+(compact?' compact':'')+'"><div class="calendar-event-date"><strong>'+date.getDate()+'</strong><span>'+l.months[date.getMonth()].slice(0,3).toUpperCase()+'</span></div><div class="calendar-event-content"><h4>'+e.title+'</h4><div class="calendar-event-meta">'+(time?'<span>◷ '+time+'</span>':'<span>◷ '+(document.documentElement.lang==="en"?"Time to be announced":document.documentElement.lang==="es"?"Horario por confirmar":"Horário a confirmar")+'</span>')+'<span>⌖ '+place+'</span><span>'+e.people+'</span></div>'+(note?'<p class="calendar-event-note">'+note+'</p>':'')+'</div></article>';
+  };
+  const dayEvents=s=>visible().filter(e=>e.date===s);
+  const renderAgenda=()=>{
+    const l=lang(),list=dayEvents(selected);
+    $("calendar-selected-date").textContent=fmtDate(selected);
+    $("calendar-event-list").className="calendar-agenda-events";
+    $("calendar-event-list").innerHTML=list.length?list.map(e=>eventCard(e)).join():'<div class="calendar-empty">'+l.empty+'</div>';
+    $("calendar-agenda").querySelector(".calendar-agenda-heading .eyebrow").textContent=l.agenda;
+  };
+  const renderMonth=()=>{
+    const l=lang(),first=new Date(cursor.getFullYear(),cursor.getMonth(),1),start=new Date(first),offset=(first.getDay()+6)%7;
+    start.setDate(first.getDate()-offset);
+    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+cursor.getFullYear();
+    $("calendar-weekdays").innerHTML=l.days.map(x=>"<span>"+x+"</span>").join("");
+    const today=key(new Date()),days=[];
+    for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}
+    $("calendar-month-grid").className="calendar-month-grid";
+    $("calendar-month-grid").innerHTML=days.map(d=>{
+      const k=key(d),list=dayEvents(k),cl=[sameMonth(d,cursor)?"":"outside-month",k===selected?"selected":"",k===today?"is-today":""].filter(Boolean).join(" ");
+      return '<button type="button" class="calendar-day '+cl+'" data-calendar-day="'+k+'" aria-label="'+fmtDate(k)+'"><span class="calendar-day-number">'+d.getDate()+'</span><span class="calendar-day-events">'+list.slice(0,2).map(e=>'<span class="calendar-day-event '+(e.groups.includes("couple")?"group-couple":e.groups.includes("boon")?"group-boon":"")+'">'+e.people+' '+e.title+'</span>').join("")+'</span>'+(list.length>2?'<span class="calendar-day-more">+'+(list.length-2)+'</span>':"")+'</button>';
+    }).join("");
+  };
+  const renderWeek=()=>{
+    const l=lang(),d=parse(selected),start=new Date(d);start.setDate(d.getDate()-(d.getDay()+6)%7);
+    $("calendar-month-title").textContent=l.week+" · "+fmtDate(key(start),{day:"numeric",month:"short"})+" – "+fmtDate(key(new Date(start.getFullYear(),start.getMonth(),start.getDate()+6)),{day:"numeric",month:"short",year:"numeric"});
+    $("calendar-weekdays").innerHTML="";
+    $("calendar-month-grid").className="calendar-week-view";
+    $("calendar-month-grid").innerHTML=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(start.getDate()+i);const k=key(day),list=dayEvents(k);return '<button type="button" class="calendar-week-column '+(k===selected?"selected":"")+'" data-calendar-day="'+k+'"><strong>'+l.days[i]+' '+day.getDate()+'</strong>'+list.map(e=>'<span class="calendar-day-event">'+e.people+' '+e.title+'</span>').join("")+'</button>';}).join("");
+  };
+  const renderList=()=>{
+    const l=lang(),items=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
+    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+cursor.getFullYear();
+    $("calendar-weekdays").innerHTML="";
+    $("calendar-month-grid").className="calendar-list-view";
+    $("calendar-month-grid").innerHTML=items.length?items.map(e=>eventCard(e,true)).join(""):'<div class="calendar-empty">'+l.noMonth+'</div>';
+  };
+  const render=()=>{
+    $("calendar-today").textContent=lang().today;
+    document.querySelectorAll("[data-calendar-view]").forEach(b=>{b.classList.toggle("active",b.dataset.calendarView===view);b.setAttribute("aria-label",({month:lang().monthView,week:lang().weekView,list:lang().listView})[b.dataset.calendarView]);b.textContent=lang()[b.dataset.calendarView];});
+    document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.classList.toggle("active",b.dataset.calendarFilter===filter));
+    if(view==="month")renderMonth();else if(view==="week")renderWeek();else renderList();
+    renderAgenda();
+  };
+  $("calendar-prev").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()-7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);selected=key(cursor);}render();});
+  $("calendar-next").addEventListener("click",()=>{if(view==="week"){const d=parse(selected);d.setDate(d.getDate()+7);selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);}else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);selected=key(cursor);}render();});
+  $("calendar-today").addEventListener("click",()=>{const d=new Date();selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
+  document.querySelectorAll("[data-calendar-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.calendarView;render();}));
+  document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.calendarFilter;render();}));
+  $("calendar-month-grid").addEventListener("click",e=>{const b=e.target.closest("[data-calendar-day]");if(!b)return;selected=b.dataset.calendarDay;const d=parse(selected);if(!sameMonth(d,cursor))cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
+  $("language-select")?.addEventListener("change",render);
+  render();
+})();
