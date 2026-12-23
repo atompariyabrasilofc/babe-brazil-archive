@@ -97,7 +97,9 @@
           }, 6000);
         }
         const art = card.querySelector(".work-art");
-        if (art) card.insertBefore(gallery, art);
+        if (art) art.remove();
+        card.insertBefore(gallery, card.firstChild);
+        card.classList.add("has-work-gallery");
       });
     } catch (error) { console.warn("Galerias dos trabalhos:", error); }
   }
