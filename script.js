@@ -618,6 +618,7 @@
     {date:"2027-01-01",title:"New Year's Day · Ano-Novo",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
     {date:"2027-01-30",title:"Evento MeenBabe",time:"",end:"",place:"Não informado",groups:["aoom","couple"],people:"🌷🌻",note:"Evento com Aoom & Meena. Mais informações a confirmar.",timeNote:""},
     {date:"2027-02-22",title:"Feriado substitutivo de Makha Bucha",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público substitutivo na Tailândia.",holiday:true,holidayCountry:"th"},
+    {date:"2027-03-17",title:"Aniversário da Aoom",time:"",end:"",place:"Tailândia",groups:["aoom"],people:"🌷",note:"Aniversário da Aoom. Data considerada no calendário da Tailândia."},
     {date:"2027-03-26",title:"Paixão de Cristo",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
     {date:"2027-04-06",title:"Dia da Dinastia Chakri",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
     {date:"2027-04-13",title:"Songkran · Ano-Novo tailandês",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
