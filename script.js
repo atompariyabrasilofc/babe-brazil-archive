@@ -596,7 +596,7 @@
   };
   const renderList=()=>{
     const l=lang(),items=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
-    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+cursor.getFullYear();
+    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+(document.documentElement.lang==="th"?cursor.getFullYear()+543:cursor.getFullYear());
     $("calendar-weekdays").innerHTML="";
     $("calendar-month-grid").className="calendar-list-view";
     $("calendar-month-grid").innerHTML=items.length?items.map(e=>eventCard(e,true)).join(""):'<div class="calendar-empty">'+l.noMonth+'</div>';
