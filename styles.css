@@ -373,6 +373,20 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .calendar-weekdays span{text-align:center;padding:10px 3px;color:var(--gold-light);font-size:10px;letter-spacing:.08em}
 .calendar-day{position:relative;min-width:0;min-height:112px;padding:9px 8px;background:rgba(12,10,12,.38);border:1px solid rgba(201,155,136,.15);color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .18s,border-color .18s}
 .calendar-day:hover,.calendar-day.selected{background:rgba(201,155,136,.12);border-color:var(--gold)}
+.calendar-day.day-tone-aoom{background:rgba(237,125,177,.24);border-color:rgba(237,125,177,.5)}
+.calendar-day.day-tone-boon{background:rgba(190,48,65,.3);border-color:rgba(225,75,91,.58)}
+.calendar-day.day-tone-couple{background:rgba(205,155,112,.27);border-color:rgba(205,155,112,.55)}
+.calendar-day.day-tone-aoom-couple{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 50%,rgba(205,155,112,.3) 50% 100%)}
+.calendar-day.day-tone-aoom-boon{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 50%,rgba(190,48,65,.34) 50% 100%)}
+.calendar-day.day-tone-boon-couple{background:linear-gradient(90deg,rgba(190,48,65,.34) 0 50%,rgba(205,155,112,.3) 50% 100%)}
+.calendar-day.day-tone-aoom-boon-couple{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 33.33%,rgba(190,48,65,.34) 33.33% 66.66%,rgba(205,155,112,.3) 66.66% 100%)}
+.calendar-week-column.day-tone-aoom{background:rgba(237,125,177,.18)}
+.calendar-week-column.day-tone-boon{background:rgba(190,48,65,.22)}
+.calendar-week-column.day-tone-couple{background:rgba(205,155,112,.2)}
+.calendar-week-column.day-tone-aoom-couple{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 50%,rgba(205,155,112,.2) 50% 100%)}
+.calendar-week-column.day-tone-aoom-boon{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 50%,rgba(190,48,65,.24) 50% 100%)}
+.calendar-week-column.day-tone-boon-couple{background:linear-gradient(90deg,rgba(190,48,65,.24) 0 50%,rgba(205,155,112,.2) 50% 100%)}
+.calendar-week-column.day-tone-aoom-boon-couple{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 33.33%,rgba(190,48,65,.24) 33.33% 66.66%,rgba(205,155,112,.2) 66.66% 100%)}
 .calendar-day.outside-month{opacity:.35}
 .calendar-day.is-today .calendar-day-number{background:var(--gold);color:#171216}
 .calendar-day-number{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;font-size:11px}
