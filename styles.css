@@ -441,3 +441,9 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .calendar-event-card.calendar-holiday{border-left:3px solid #b99a80;background:rgba(185,154,128,.075)}
 .calendar-event-card.calendar-holiday .calendar-event-date{color:#c6a58e}
 .calendar-event-card.calendar-holiday .calendar-event-meta span{font-weight:600}
+
+.calendar-sync-tools{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+.calendar-sync-button,.calendar-add-event{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid rgba(201,155,136,.42);background:rgba(201,155,136,.08);color:var(--gold-light);font:500 10px/1.4 var(--sans);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.calendar-sync-button:hover,.calendar-add-event:hover{background:rgba(201,155,136,.17);border-color:var(--gold-light)}
+.calendar-add-event{margin-top:11px;padding:7px 10px;font-size:9px}
+@media(max-width:560px){.calendar-sync-tools{display:grid;grid-template-columns:1fr}.calendar-sync-button{width:100%;text-align:center}}
