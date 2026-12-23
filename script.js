@@ -530,6 +530,20 @@
   const root=document.getElementById("events-calendar");
   if(!root)return;
   const events=[
+    {date:"2026-08-02",title:"Home Sweet Home · MeenBabe",time:"18:30",end:"",place:"Chapter Market, Sukhumvit 26",groups:["aoom","couple"],people:"🌷🌻",note:"Evento aberto para fãs; é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-05",title:"Cerimônia de bênção · Under Her Rules",time:"09:00",end:"",place:"CentralWorld",groups:["aoom","couple"],people:"🌷🌻",note:"É permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-06",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-10",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-11",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-13",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-14",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-18",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-20",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-25",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-26",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-28",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-29",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
+    {date:"2026-08-31",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
     {date:"2026-09-02",title:"Gravação · Under Her Rules (último Q)",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação da série.",timeNote:""},
     {date:"2026-09-04",title:"Work Review",time:"",end:"",place:"Compromisso profissional",groups:["aoom"],people:"🌷",note:"",timeNote:""},
     {date:"2026-09-10",title:"Treinamento vocal",time:"",end:"",place:"Treinamento",groups:["aoom"],people:"🌷",note:"Atividade marcada como privada na agenda.",timeNote:""},
