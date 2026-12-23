@@ -109,3 +109,37 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .reboonbabe-identity-art{width:clamp(104px,15vw,176px);height:clamp(82px,11vw,126px);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .reboonbabe-identity-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #0007)}
 @media(max-width:560px){.reboonbabe-identity-art{width:92px;height:78px}.reboonbabe-section .section-heading{gap:14px}}
+
+/* Ajustes de identidade Babe Brasil — cabeçalho e apresentação */
+.site-header .brand{gap:0}
+.site-header .brand-logo{width:clamp(138px,14vw,172px);max-height:62px}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;min-height:540px;padding:72px clamp(24px,8vw,110px) 92px;text-align:center;background:linear-gradient(115deg,#100e10,#171216 65%,#21171d)}
+.hero-main{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,48px);width:100%;max-width:900px}
+.hero-boon-mascot{position:relative;top:auto;right:auto;flex:0 0 auto;width:clamp(138px,19vw,220px);margin:0}
+.hero-content{max-width:600px;margin:0;text-align:left}
+.hero h1{font:500 clamp(42px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.035em;margin:0 0 14px;color:var(--text)}
+.hero h1 em{color:var(--gold-light)}
+.hero-subtitle{margin:0;font-size:clamp(17px,2vw,22px)}
+.hero-description{max-width:760px;margin:0 auto;text-align:center;font-size:clamp(12px,1.2vw,14px)}
+.hero-bottom{position:static;width:100%;display:flex;justify-content:center;margin-top:8px;font-size:9px;letter-spacing:.25em}
+.hero-bottom span{display:block}
+.hero:before{inset:24px}
+.brand-name,.hero-flower,.heading-flower,.art-flower,.placeholder-flower,.footer-flower{display:none!important}
+/* Remoção dos ornamentos florais antigos em todas as seções. */
+@media(max-width:700px){
+  .site-header .brand-logo{width:124px;max-height:52px}
+  .hero{min-height:470px;padding:58px 7vw 72px;gap:20px}
+  .hero-main{gap:14px;align-items:center}
+  .hero-boon-mascot{width:clamp(108px,29vw,142px)}
+  .hero-content{flex:1;min-width:0}
+  .hero h1{font-size:clamp(32px,8vw,46px);line-height:1.05}
+  .hero-subtitle{font-size:15px}
+  .hero-description{font-size:12px}
+  .hero-bottom{position:static;left:auto;right:auto;bottom:auto;margin-top:4px}
+}
+@media(max-width:380px){
+  .hero-main{gap:8px}
+  .hero-boon-mascot{width:100px}
+  .hero h1{font-size:30px}
+  .hero-subtitle{font-size:13px}
+}
