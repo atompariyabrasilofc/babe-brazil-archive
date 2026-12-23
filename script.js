@@ -652,7 +652,9 @@
     th:{months:["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"],days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."],month:"เดือน",week:"สัปดาห์",list:"รายการ",today:"วันนี้",all:"ทั้งหมด",agenda:"กำหนดการประจำวัน",empty:"ไม่มีรายการในวันนี้",noMonth:"ไม่มีรายการในเดือนนี้",time:"เวลา",place:"สถานที่",people:"ผู้ร่วมงาน",monthView:"มุมมองรายเดือน",weekView:"มุมมองรายสัปดาห์",listView:"รายการกิจกรรม",th:"ประเทศไทย",br:"บราซิเลีย",from:"เริ่ม",at:"เวลา",filming:"ถ่ายทำ",press:"งานสื่อมวลชน",release:"วันปล่อยเพลง"}
   };
   const $=id=>document.getElementById(id);
-  let cursor=new Date(2027,0,1),selected="2027-01-01",view="month",filter="all";
+  const initialDate=new Date();
+  const initialDateKey=[initialDate.getFullYear(),String(initialDate.getMonth()+1).padStart(2,"0"),String(initialDate.getDate()).padStart(2,"0")].join("-");
+  let cursor=new Date(initialDate.getFullYear(),initialDate.getMonth(),1),selected=initialDateKey,view="month",filter="all";
   const lang=()=>copy[document.documentElement.lang==="pt-BR"?"pt":document.documentElement.lang]||copy.pt;
   const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
   const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
