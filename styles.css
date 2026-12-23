@@ -231,9 +231,13 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
   #trajetoria .timeline-year{font-size:20px}
 }
 
+/* Navegação rápida e visível entre os anos da trajetória */
+.timeline-year-nav{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:0 0 12px;margin:-16px 0 8px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.timeline-year-nav button{flex:0 0 auto;min-width:54px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:500 12px var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.timeline-year-nav button:hover,.timeline-year-nav button.active{background:var(--gold);border-color:var(--gold);color:#1b1416}
 /* Trajetória cronológica: avanço horizontal conduzido pela rolagem vertical */
 .trajectory-section{padding-bottom:80px}
-.timeline-scroll{position:relative;height:900vh;margin-top:22px}
+.timeline-scroll{position:relative;height:700vh;margin-top:22px}
 .timeline-viewport{position:sticky;top:82px;height:calc(100vh - 110px);min-height:480px;max-height:780px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 72% 48%,rgba(125,78,91,.16),transparent 48%),linear-gradient(135deg,#151115,#1b151a)}
 .timeline-track{height:100%;display:flex;will-change:transform}
 .timeline-era{flex:0 0 100%;width:100%;height:100%;display:grid;grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr);align-items:center;gap:30px;padding:clamp(24px,5vw,64px);position:relative;overflow:hidden}
@@ -257,7 +261,7 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .timeline-progress-line{height:2px;background:var(--line);flex:1;overflow:hidden}
 .timeline-progress-line i{display:block;width:0;height:100%;background:var(--gold)}
 @media(max-width:700px){
- .timeline-scroll{height:900vh;margin-left:-22px;margin-right:-22px}
+ .timeline-scroll{height:700vh;margin-left:-22px;margin-right:-22px}
  .timeline-viewport{top:72px;height:calc(100svh - 92px);min-height:490px}
  .timeline-era{grid-template-columns:1fr;grid-template-rows:auto minmax(170px,1fr);gap:8px;padding:22px 24px}
  .timeline-era:after{inset:10px}
