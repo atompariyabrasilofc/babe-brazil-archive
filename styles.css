@@ -308,3 +308,22 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
  .era-bubbles.has-dynamic-bubbles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:94px;gap:8px;padding:8px;max-height:30vh;min-height:170px}
  .era-bubbles.has-dynamic-bubbles .era-bubble.bubble-dynamic{width:min(var(--bubble-size),88px)}
 }
+
+
+/* Dicionário — verbete histórico de Bang Rachan */
+.dictionary-featured{grid-column:1/-1;padding:clamp(22px,3vw,36px);line-height:1.75}
+.dictionary-featured h3{font-size:clamp(25px,3vw,32px);margin:5px 0 18px}
+.dictionary-featured h4{font:500 21px var(--serif);color:var(--gold-light);margin:30px 0 10px}
+.dictionary-featured p,.dictionary-featured li{font-size:13px;line-height:1.85;color:var(--muted)}
+.dictionary-featured p{margin:0 0 14px}
+.dictionary-featured ul{padding-left:22px;margin:8px 0 18px}
+.dictionary-intro{font:italic 17px/1.7 var(--serif)!important;color:#e6d2ca!important}
+.bang-rachan-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0 32px}
+.bang-rachan-gallery figure{margin:0;min-width:0;background:#100e10;border:1px solid var(--line);padding:7px}
+.bang-rachan-gallery img{display:block;width:100%;height:190px;object-fit:cover}
+.bang-rachan-gallery figcaption{font-size:9px;line-height:1.5;color:var(--muted);padding:8px 3px 3px}
+.dictionary-conclusion{margin:28px 0 20px;padding:22px 24px;border-left:2px solid var(--gold);background:#211b20}
+.dictionary-conclusion p:last-child{font:italic 17px/1.7 var(--serif);color:var(--gold-light);margin-bottom:0}
+.dictionary-sources{font-size:10px!important;border-top:1px solid var(--line);padding-top:15px;margin-top:25px!important}
+.dictionary-sources a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.bang-rachan-gallery{grid-template-columns:1fr}.bang-rachan-gallery img{height:auto;max-height:260px;object-fit:cover}.dictionary-featured{padding:20px 17px}.dictionary-featured h4{font-size:19px}}
