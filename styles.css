@@ -327,3 +327,30 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .dictionary-sources{font-size:10px!important;border-top:1px solid var(--line);padding-top:15px;margin-top:25px!important}
 .dictionary-sources a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){.bang-rachan-gallery{grid-template-columns:1fr}.bang-rachan-gallery img{height:auto;max-height:260px;object-fit:cover}.dictionary-featured{padding:20px 17px}.dictionary-featured h4{font-size:19px}}
+
+
+/* ReBoonBabe: ampliar a identidade visual no cabeçalho, especialmente em telas móveis. */
+.reboonbabe-section .section-heading .reboonbabe-identity-art{
+  width:clamp(150px,42vw,300px);
+  height:clamp(132px,36vw,230px);
+  flex:0 0 auto;
+}
+.reboonbabe-section .section-heading .reboonbabe-identity-art img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+@media(max-width:560px){
+  .reboonbabe-section .section-heading{
+    align-items:center;
+    gap:12px;
+  }
+  .reboonbabe-section .section-heading>div:first-child{
+    min-width:0;
+    flex:1 1 auto;
+  }
+  .reboonbabe-section .section-heading .reboonbabe-identity-art{
+    width:clamp(145px,42vw,220px);
+    height:clamp(125px,36vw,190px);
+  }
+}
