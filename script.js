@@ -496,7 +496,7 @@
   });
   const apply = lang => {
     const dict=dictionaries[lang]||{};
-    document.documentElement.lang=lang==="en"?"en":lang==="es"?"es":"th";
+    document.documentElement.lang=lang==="en"?"en":lang==="es"?"es":lang==="th"?"th":"pt-BR";
     original.forEach((value,node)=>{
       const key=value.trim();
       if(!node.isConnected)return;
@@ -544,7 +544,7 @@
   };
   const $=id=>document.getElementById(id);
   let cursor=new Date(2026,11,1),selected="2026-12-23",view="month",filter="all";
-  const lang=()=>copy[document.documentElement.lang]||copy.pt;
+  const lang=()=>copy[document.documentElement.lang==="pt-BR"?"pt":document.documentElement.lang]||copy.pt;
   const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
   const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
   const sameMonth=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
@@ -577,7 +577,7 @@
   const renderMonth=()=>{
     const l=lang(),first=new Date(cursor.getFullYear(),cursor.getMonth(),1),start=new Date(first),offset=(first.getDay()+6)%7;
     start.setDate(first.getDate()-offset);
-    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+cursor.getFullYear();
+    $("calendar-month-title").textContent=l.months[cursor.getMonth()]+" "+(document.documentElement.lang==="th"?cursor.getFullYear()+543:cursor.getFullYear());
     $("calendar-weekdays").innerHTML=l.days.map(x=>"<span>"+x+"</span>").join("");
     const today=key(new Date()),days=[];
     for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}
