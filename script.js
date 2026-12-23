@@ -693,13 +693,16 @@
   };
   const dayEvents=s=>visible().filter(e=>e.date===s);
   const dayTone=s=>{
-    const list=dayEvents(s),tones=new Set();
-    list.forEach(e=>{
-      if(e.groups.includes("boon"))tones.add("boon");
-      if(e.groups.includes("couple"))tones.add("couple");
-      else if(e.groups.includes("aoom"))tones.add("aoom");
-    });
-    return tones.size? "day-tone-"+[...tones].sort().join("-"):"";
+    const list=dayEvents(s);
+    const aoomSolo=list.some(e=>e.groups.includes("aoom")&&!e.groups.includes("boon")&&!e.groups.includes("couple"));
+    const boonSolo=list.some(e=>e.groups.includes("boon")&&!e.groups.includes("aoom")&&!e.groups.includes("couple"));
+    if(list.length>1&&aoomSolo&&boonSolo)return "day-tone-aoom-boon";
+    if(aoomSolo)return "day-tone-aoom";
+    if(boonSolo)return "day-tone-boon";
+    if(list.some(e=>e.groups.includes("couple")))return "day-tone-couple";
+    if(list.some(e=>e.groups.includes("aoom")))return "day-tone-aoom";
+    if(list.some(e=>e.groups.includes("boon")))return "day-tone-boon";
+    return "";
   };
   const renderAgenda=()=>{
     const l=lang(),list=dayEvents(selected);
