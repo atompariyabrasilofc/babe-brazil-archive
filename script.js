@@ -759,7 +759,7 @@
     for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}
     $("calendar-month-grid").className="calendar-month-grid";
     $("calendar-month-grid").innerHTML=days.map(d=>{
-      const k=key(d),list=dayEvents(k),cl=[sameMonth(d,cursor)?"":"outside-month",k===selected?"selected":"",k===today?"is-today":"",dayTone(k)].filter(Boolean).join(" ");
+      const k=key(d),list=dayEvents(k),weekend=d.getDay()===6?"week-saturday":d.getDay()===0?"week-sunday":"",cl=[sameMonth(d,cursor)?"":"outside-month",k===selected?"selected":"",k===today?"is-today":"",weekend,dayTone(k)].filter(Boolean).join(" ");
       const dots=list.slice(0,3).map(e=>'<i class="calendar-event-dot '+(e.holiday?'dot-holiday-'+e.holidayCountry:e.groups.includes("boon")?'dot-boon':e.groups.includes("couple")?'dot-couple':'dot-aoom')+'"></i>').join("");
       const titles=list.map(e=>e.title).join(", ");
       return '<button type="button" class="calendar-day '+cl+(list.length?' has-events':'')+'" data-calendar-day="'+k+'" aria-label="'+fmtDate(k)+(titles?': '+titles:'')+'"><span class="calendar-day-number">'+d.getDate()+'</span><span class="calendar-day-dots">'+dots+'</span>'+(list.length>3?'<span class="calendar-day-more">+'+(list.length-3)+'</span>':"")+'</button>';
@@ -770,7 +770,7 @@
     $("calendar-month-title").textContent=l.week+" · "+fmtDate(key(start),{day:"numeric",month:"short"})+" – "+fmtDate(key(new Date(start.getFullYear(),start.getMonth(),start.getDate()+6)),{day:"numeric",month:"short",year:"numeric"});
     $("calendar-weekdays").innerHTML="";
     $("calendar-month-grid").className="calendar-week-view";
-    $("calendar-month-grid").innerHTML=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(start.getDate()+i);const k=key(day),list=dayEvents(k);return '<button type="button" class="calendar-week-column '+(k===selected?"selected ":"")+(dayTone(k)||"")+'" data-calendar-day="'+k+'"><strong><span class="week-day-name">'+l.days[i]+'</span><span class="week-day-number">'+day.getDate()+'</span></strong>'+list.map(e=>'<span class="calendar-day-event '+(e.holiday?'group-holiday':e.groups.includes("boon")?'group-boon':e.groups.includes("couple")?'group-couple':'group-aoom')+'">'+e.people+' '+e.title+'</span>').join("")+'</button>';}).join("");
+    $("calendar-month-grid").innerHTML=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(start.getDate()+i);const k=key(day),list=dayEvents(k);return '<button type="button" class="calendar-week-column '+(k===selected?"selected ":"")+(i===5?"week-saturday ":i===6?"week-sunday ":"")+(dayTone(k)||"")+'" data-calendar-day="'+k+'"><strong><span class="week-day-name">'+l.days[i]+'</span><span class="week-day-number">'+day.getDate()+'</span></strong>'+list.map(e=>'<span class="calendar-day-event '+(e.holiday?'group-holiday':e.groups.includes("boon")?'group-boon':e.groups.includes("couple")?'group-couple':'group-aoom')+'">'+e.people+' '+e.title+'</span>').join("")+'</button>';}).join("");
   };
   const renderList=()=>{
     const l=lang(),items=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
