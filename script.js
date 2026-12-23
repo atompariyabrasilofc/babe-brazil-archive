@@ -594,7 +594,7 @@
     {date:"2026-12-20",title:"MGI Beyond Rockstars Party 2026",time:"18:00",end:"22:00",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"Fãs podem participar mediante ingresso.",timeNote:""},
     {date:"2026-12-22",title:"Gravação do reaction · Under Her Rules EP. 6",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Aoom & Meena.",timeNote:""},
     {date:"2026-12-23",title:"Gravação · Under Her Rules Merry Melody",time:"",end:"",place:"Gravação",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
-    {date:"2026-12-24",title:"Media Junket · iQIYI",time:"",end:"",place:"Evento de imprensa",groups:["aoom"],people:"🌷",note:"Compromisso de divulgação com a imprensa.",timeNote:""},
+    {date:"2026-12-24",title:"Media Junket · iQIYI",time:"",end:"",place:"Evento de imprensa",groups:["aoom","couple"],people:"🌷🌻",note:"Compromisso de MeenBabe (Aoom & Meena).",timeNote:""},
     {date:"2026-12-26",title:"Lançamento musical · Under Her Rules Merry Melody",time:"",end:"",place:"Lançamento",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
     {date:"2026-01-01",title:"Confraternização Universal",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
     {date:"2026-04-03",title:"Paixão de Cristo",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
