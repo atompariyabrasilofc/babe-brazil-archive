@@ -295,3 +295,7 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .timeline-order-control select{max-width:min(310px,80vw);padding:10px 34px 10px 12px;border:1px solid var(--line);border-radius:2px;background:#1b151a;color:var(--text);font:500 11px var(--sans);cursor:pointer}
 .timeline-order-control select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:560px){.timeline-order-control{width:100%;margin-top:4px}.timeline-order-control select{width:100%;max-width:100%}}
+
+/* Bolhas dinâmicas da trajetória: cada foto da pasta ganha sua própria bolha. */
+.era-bubble.bubble-dynamic{animation-name:bubble-drift-dynamic;animation-duration:8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes bubble-drift-dynamic{0%{transform:translate(-50%,-50%) translate3d(0,0,0)}50%{transform:translate(-50%,-50%) translate3d(7px,-10px,0)}100%{transform:translate(-50%,-50%) translate3d(-6px,8px,0)}}
