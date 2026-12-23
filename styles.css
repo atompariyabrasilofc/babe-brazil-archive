@@ -240,12 +240,11 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .timeline-scroll{position:relative;margin-top:22px}
 .timeline-viewport{position:relative;height:clamp(500px,68vh,760px);overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 72% 48%,rgba(125,78,91,.16),transparent 48%),linear-gradient(135deg,#151115,#1b151a)}
 .timeline-track{height:100%;display:flex;will-change:transform;transition:transform .08s linear}
-.timeline-boon-mascot{position:absolute;right:clamp(12px,3vw,38px);bottom:8px;z-index:5;width:clamp(145px,19vw,230px);pointer-events:none;filter:drop-shadow(0 12px 18px #0009);transition:opacity .18s ease}
-.timeline-boon-mascot img{display:block;width:100%;height:auto;max-height:36%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.timeline-slider-wrap{display:flex;align-items:center;gap:14px;margin:18px 2px 0}
-.timeline-range{appearance:none;-webkit-appearance:none;flex:1;width:100%;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.2));cursor:ew-resize;touch-action:pan-y}
-.timeline-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;border-radius:50%;background:#f0d8cc;border:3px solid var(--gold);box-shadow:0 2px 12px #0008}
-.timeline-range::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:#f0d8cc;border:3px solid var(--gold);box-shadow:0 2px 12px #0008}
+.timeline-slider-wrap{display:flex;align-items:center;gap:14px;margin:28px 2px 0;padding:8px 0}
+.timeline-range{--boon-thumb-image:url('assets/BoonBoem/1.png');appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.2));cursor:grab;touch-action:pan-y}
+.timeline-range:active{cursor:grabbing}
+.timeline-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:58px;height:58px;border:0;border-radius:0;background:transparent var(--boon-thumb-image) center/contain no-repeat;filter:drop-shadow(0 3px 7px #0009)}
+.timeline-range::-moz-range-thumb{width:58px;height:58px;border:0;border-radius:0;background:transparent var(--boon-thumb-image) center/contain no-repeat;filter:drop-shadow(0 3px 7px #0009)}
 .timeline-range-hint{font-size:10px;color:var(--muted);white-space:nowrap}
 
 .timeline-era{flex:0 0 100%;width:100%;height:100%;display:grid;grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr);align-items:center;gap:30px;padding:clamp(24px,5vw,64px);position:relative;overflow:hidden}
