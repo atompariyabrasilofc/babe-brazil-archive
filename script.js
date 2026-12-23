@@ -501,7 +501,7 @@
       const key=value.trim();
       if(!node.isConnected)return;
       const translated=dict[key];
-      if(translated) node.nodeValue=value.replace(key,translated);
+      node.nodeValue=translated ? value.replace(key,translated) : value;
     });
     originalAttrs.forEach(([el,attr,value])=>{
       const translated=dict[value];
