@@ -103,7 +103,6 @@
           image.style.animationDelay = (-index * 0.65) + "s";
           bubbleArea.append(image);
         });
-        });
       });
       cards.forEach(card => {
         const folder = card.dataset.folder + "/";
