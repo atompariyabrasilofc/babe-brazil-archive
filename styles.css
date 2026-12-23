@@ -421,3 +421,9 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
  .calendar-week-column strong{font-size:10px}
  .calendar-week-column .calendar-day-event{font-size:7px;padding:2px}
 }
+
+/* Feriados nacionais — identificação discreta no calendário */
+.calendar-filters{flex-wrap:wrap}
+.calendar-event-card.calendar-holiday{border-left:3px solid #b99a80;background:rgba(185,154,128,.075)}
+.calendar-event-card.calendar-holiday .calendar-event-date{color:#c6a58e}
+.calendar-event-card.calendar-holiday .calendar-event-meta span{font-weight:600}
