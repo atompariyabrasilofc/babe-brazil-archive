@@ -532,7 +532,7 @@
   const events=[
     {date:"2026-12-11",title:"TikTok LIVE · Atipa Shop",time:"19:00",end:"",place:"TikTok · Atipa Shop",groups:["aoom"],people:"🌷",note:"Horário divulgado na Tailândia.",timeNote:""},
     {date:"2026-12-18",title:"ZOOM · Evento no CentralWorld",time:"11:00",end:"22:00",place:"CentralWorld, Bangkok",groups:["aoom"],people:"🌷",note:"Evento presencial.",timeNote:""},
-    {date:"2026-12-19",title:"Grand Sport Day & Party Concert",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso.",timeNote:""},
+    {date:"2026-12-19",title:"Grand Sport Day & Party Concert",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom","boon"],people:"🌷 🐈‍⬛",note:"A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso.",timeNote:""},
     {date:"2026-12-20",title:"MGI Beyond Rockstars Party 2026",time:"18:00",end:"22:00",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"Fãs podem participar mediante ingresso.",timeNote:""},
     {date:"2026-12-22",title:"Gravação do reaction · Under Her Rules EP. 6",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Aoom & Meena.",timeNote:""},
     {date:"2026-12-23",title:"Gravação · Under Her Rules Merry Melody",time:"",end:"",place:"Gravação",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
