@@ -302,3 +302,28 @@
     }, 4500);
   }
 })();
+/* Move a linha do tempo horizontal conforme a rolagem vertical da página. */
+(() => {
+ const area=document.getElementById("timeline-scroll");
+ const track=document.getElementById("timeline-track");
+ const fill=document.getElementById("timeline-progress-fill");
+ const label=document.getElementById("timeline-progress-label");
+ if(!area||!track)return;
+ const eras=Array.from(track.querySelectorAll(".timeline-era"));
+ let scheduled=false;
+ const update=()=>{
+  const rect=area.getBoundingClientRect();
+  const top=window.innerWidth<=700?72:82;
+  const travel=Math.max(1,area.offsetHeight-(window.innerHeight-top));
+  const passed=Math.min(travel,Math.max(0,top-rect.top));
+  const progress=passed/travel;
+  track.style.transform="translate3d("+(-progress*(eras.length-1)*100)+"%,0,0)";
+  if(fill)fill.style.width=(progress*100)+"%";
+  if(label){const i=Math.min(eras.length-1,Math.round(progress*(eras.length-1)));label.textContent=eras[i]?.dataset.year||"2015";}
+  scheduled=false;
+ };
+ const requestUpdate=()=>{if(!scheduled){window.requestAnimationFrame(update);scheduled=true;}};
+ window.addEventListener("scroll",requestUpdate,{passive:true});
+ window.addEventListener("resize",requestUpdate);
+ update();
+})();
