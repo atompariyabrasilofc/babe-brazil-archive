@@ -347,5 +347,6 @@
  }));
  window.addEventListener("scroll",requestUpdate,{passive:true});
  window.addEventListener("resize",requestUpdate);
+ window.addEventListener("hashchange",()=>window.setTimeout(requestUpdate,80));
  update();
 })();
