@@ -302,7 +302,60 @@
     }, 4500);
   }
 })();
-/* Linha do tempo: avanço vertical com deslocamento horizontal calculado em pixels. */
+/* Trajetória: controle horizontal direto e mascote correspondente a cada ano. */
+(() => {
+ const area=document.getElementById("timeline-scroll");
+ const viewport=document.querySelector(".timeline-viewport");
+ const track=document.getElementById("timeline-track");
+ const range=document.getElementById("timeline-range");
+ const mascot=document.querySelector(".timeline-boon-mascot img");
+ const yearButtons=Array.from(document.querySelectorAll(".timeline-year-nav [data-era-index]"));
+ if(!area||!viewport||!track||!range)return;
+ const eras=Array.from(track.querySelectorAll(".timeline-era"));
+ const mascotImages=eras.map((_,i)=>"assets/BoonBoem/"+(i+1)+".png");
+ let distance=0;
+ const measure=()=>{
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  range.max=String(Math.max(1,Math.round(distance)));
+  const value=Math.min(Number(range.value)||0,distance);
+  range.value=String(Math.round(value));
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ };
+ const updateActive=value=>{
+  const progress=distance?value/distance:0;
+  const index=Math.min(eras.length-1,Math.round(progress*(eras.length-1)));
+  yearButtons.forEach((button,i)=>{
+   const active=i===index;
+   button.classList.toggle("active",active);
+   if(active)button.setAttribute("aria-current","step");
+   else button.removeAttribute("aria-current");
+  });
+  if(mascot&&mascot.dataset.eraIndex!==String(index)){
+   mascot.dataset.eraIndex=String(index);
+   mascot.style.opacity="0";
+   window.setTimeout(()=>{
+    mascot.src=mascotImages[index];
+    mascot.onload=()=>{mascot.style.opacity="1";};
+    mascot.onerror=()=>{mascot.style.opacity="1";};
+   },120);
+  }
+ };
+ range.addEventListener("input",()=>{
+  const value=Number(range.value);
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ });
+ yearButtons.forEach(button=>button.addEventListener("click",()=>{
+  const index=Number(button.dataset.eraIndex);
+  const value=distance*(index/Math.max(1,eras.length-1));
+  range.value=String(Math.round(value));
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ }));
+ window.addEventListener("resize",measure);
+ measure();
+})();
 (() => {
  const area=document.getElementById("timeline-scroll");
  const viewport=document.querySelector(".timeline-viewport");
