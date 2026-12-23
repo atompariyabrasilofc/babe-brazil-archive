@@ -689,8 +689,47 @@
     const time=timeLabel(e);
     const place=e.place==="Gravação"?(l.filming):e.place==="Evento de imprensa"?(l.press):e.place==="Lançamento"?(l.release):e.place;
     const note=e.note==="Aoom & Meena."?"Aoom & Meena.":e.note==="Aoom, Meena & BoonBoem."?"Aoom, Meena & BoonBoem.":e.note==="Compromisso de divulgação com a imprensa."?(document.documentElement.lang==="en"?"Press and media appearance.":document.documentElement.lang==="es"?"Compromiso de promoción ante la prensa.":"Compromisso de divulgação com a imprensa."):e.note==="Evento presencial."?(document.documentElement.lang==="en"?"In-person event.":document.documentElement.lang==="es"?"Evento presencial.":"Evento presencial."):e.note==="Fãs podem participar mediante ingresso."?(document.documentElement.lang==="en"?"Fans may attend with a ticket.":document.documentElement.lang==="es"?"Los fans pueden asistir con entrada.":"Fãs podem participar mediante ingresso."):e.note==="A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso."?(document.documentElement.lang==="en"?"The schedule lists a 10:00 start. Fans may attend with a ticket.":document.documentElement.lang==="es"?"La agenda indica que comienza a las 10:00. Los fans pueden asistir con entrada.":"A agenda informa início a partir das 10h. Fãs podem participar mediante ingresso."):e.note;
-    return '<article class="calendar-event-card'+(compact?' compact':'')+(e.holiday?' calendar-holiday':'')+'"><div class="calendar-event-date"><strong>'+date.getDate()+'</strong><span>'+l.months[date.getMonth()].slice(0,3).toUpperCase()+'</span></div><div class="calendar-event-content"><h4>'+e.title+'</h4><div class="calendar-event-meta">'+(e.holiday?'<span>'+(e.holidayCountry==="br"?"🇧🇷 Feriado nacional":"🇹🇭 Feriado público")+'</span><span>'+place+'</span>':(time?'<span>◷ '+time+'</span>':'<span>◷ '+(document.documentElement.lang==="en"?"Time to be announced":document.documentElement.lang==="es"?"Horario por confirmar":"Horário a confirmar")+'</span>')+'<span>⌖ '+place+'</span><span>'+e.people+'</span>')+'</div>'+(note?'<p class="calendar-event-note">'+note+'</p>':'')+'</div></article>';
+    const addLabel=document.documentElement.lang==="en"?"Add to calendar":document.documentElement.lang==="es"?"Añadir al calendario":"Adicionar à agenda";
+    return '<article class="calendar-event-card'+(compact?' compact':'')+(e.holiday?' calendar-holiday':'')+'"><div class="calendar-event-date"><strong>'+date.getDate()+'</strong><span>'+l.months[date.getMonth()].slice(0,3).toUpperCase()+'</span></div><div class="calendar-event-content"><h4>'+e.title+'</h4><div class="calendar-event-meta">'+(e.holiday?'<span>'+(e.holidayCountry==="br"?"🇧🇷 Feriado nacional":"🇹🇭 Feriado público")+'</span><span>'+place+'</span>':(time?'<span>◷ '+time+'</span>':'<span>◷ '+(document.documentElement.lang==="en"?"Time to be announced":document.documentElement.lang==="es"?"Horario por confirmar":"Horário a confirmar")+'</span>')+'<span>⌖ '+place+'</span><span>'+e.people+'</span>')+'</div>'+(note?'<p class="calendar-event-note">'+note+'</p>':'')+'<button type="button" class="calendar-add-event" data-add-event="'+events.indexOf(e)+'">＋ '+addLabel+'</button></div></article>';
   };
+  const icsEscape=value=>String(value||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+  const icsDate=date=>date.replace(/-/g,"");
+  const icsUtc=(date,time)=>{
+    const [y,m,d]=date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);
+    return new Date(Date.UTC(y,m-1,d,hh-7,mm)).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  };
+  const makeICS=items=>{
+    const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+    const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Babe Brazil Archive//Schedule//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Babe Brazil Archive — Schedule","X-WR-TIMEZONE:Asia/Bangkok"];
+    items.forEach((e,i)=>{
+      lines.push("BEGIN:VEVENT","UID:"+icsEscape(e.date+"-"+i+"-"+e.title.toLowerCase().replace(/[^a-z0-9]+/g,"-"))+"@babebrazilarchive.github.io","DTSTAMP:"+stamp);
+      if(e.time){
+        lines.push("DTSTART:"+icsUtc(e.date,e.time));
+        if(e.end)lines.push("DTEND:"+icsUtc(e.date,e.end));
+      }else{
+        const next=new Date(parse(e.date));next.setDate(next.getDate()+1);
+        lines.push("DTSTART;VALUE=DATE:"+icsDate(e.date),"DTEND;VALUE=DATE:"+icsDate(key(next)));
+      }
+      lines.push("SUMMARY:"+icsEscape(e.title));
+      if(e.place)lines.push("LOCATION:"+icsEscape(e.place));
+      const description=[e.note,e.people?"Participantes: "+e.people:"",e.time?"Horário informado na Tailândia (UTC+7).":""].filter(Boolean).join("\n");
+      if(description)lines.push("DESCRIPTION:"+icsEscape(description));
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n")+"\r\n";
+  };
+  const downloadICS=(items,name)=>{
+    const blob=new Blob([makeICS(items)],{type:"text/calendar;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  };
+  $("calendar-event-list").addEventListener("click",e=>{
+    const b=e.target.closest("[data-add-event]");if(!b)return;
+    const item=events[Number(b.dataset.addEvent)];
+    if(item)downloadICS([item],"babe-brazil-"+item.date+"-"+item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".ics");
+  });
+  $("calendar-download-all")?.addEventListener("click",()=>downloadICS(events,"babe-brazil-archive-schedule.ics"));
   const dayEvents=s=>visible().filter(e=>e.date===s);
   const dayTone=s=>{
     const list=dayEvents(s);
