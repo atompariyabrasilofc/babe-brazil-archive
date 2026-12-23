@@ -377,14 +377,14 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .calendar-day.day-tone-boon{background:rgba(190,48,65,.3);border-color:rgba(225,75,91,.58)}
 .calendar-day.day-tone-couple{background:rgba(205,155,112,.27);border-color:rgba(205,155,112,.55)}
 .calendar-day.day-tone-aoom-couple{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 50%,rgba(205,155,112,.3) 50% 100%)}
-.calendar-day.day-tone-aoom-boon{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 50%,rgba(190,48,65,.34) 50% 100%)}
+.calendar-day.day-tone-aoom-boon{background:linear-gradient(180deg,rgba(237,125,177,.3) 0 50%,rgba(190,48,65,.34) 50% 100%)}
 .calendar-day.day-tone-boon-couple{background:linear-gradient(90deg,rgba(190,48,65,.34) 0 50%,rgba(205,155,112,.3) 50% 100%)}
 .calendar-day.day-tone-aoom-boon-couple{background:linear-gradient(90deg,rgba(237,125,177,.3) 0 33.33%,rgba(190,48,65,.34) 33.33% 66.66%,rgba(205,155,112,.3) 66.66% 100%)}
 .calendar-week-column.day-tone-aoom{background:rgba(237,125,177,.18)}
 .calendar-week-column.day-tone-boon{background:rgba(190,48,65,.22)}
 .calendar-week-column.day-tone-couple{background:rgba(205,155,112,.2)}
 .calendar-week-column.day-tone-aoom-couple{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 50%,rgba(205,155,112,.2) 50% 100%)}
-.calendar-week-column.day-tone-aoom-boon{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 50%,rgba(190,48,65,.24) 50% 100%)}
+.calendar-week-column.day-tone-aoom-boon{background:linear-gradient(180deg,rgba(237,125,177,.2) 0 50%,rgba(190,48,65,.24) 50% 100%)}
 .calendar-week-column.day-tone-boon-couple{background:linear-gradient(90deg,rgba(190,48,65,.24) 0 50%,rgba(205,155,112,.2) 50% 100%)}
 .calendar-week-column.day-tone-aoom-boon-couple{background:linear-gradient(90deg,rgba(237,125,177,.2) 0 33.33%,rgba(190,48,65,.24) 33.33% 66.66%,rgba(205,155,112,.2) 66.66% 100%)}
 .calendar-day.outside-month{opacity:.35}
