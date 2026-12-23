@@ -99,8 +99,22 @@
   </section>
 
   <section class="section-shell events-section" id="eventos">
-    <div class="section-heading"><div><p class="eyebrow">ENCONTROS E APARIÇÕES</p><h2>Eventos</h2><p class="section-lead">Participações, encontros com fãs, compromissos públicos e momentos especiais.</p></div></div>
-    <div class="empty-panel"><span>✧</span><h3>Novos registros em breve</h3><p>Esta seção será preenchida com datas, locais, materiais e links de referência de cada evento.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">AGENDA · ENCONTROS · APARIÇÕES</p><h2>Eventos</h2><p class="section-lead">Acompanhe os compromissos, gravações, lançamentos e encontros da Aoom.</p></div></div>
+    <div class="events-calendar" id="events-calendar">
+      <div class="events-calendar-top">
+        <div class="calendar-month-heading"><p class="eyebrow">AGENDA AOOM</p><h3 id="calendar-month-title">Dezembro 2026</h3></div>
+        <div class="calendar-navigation"><button type="button" id="calendar-prev" aria-label="Mês anterior">‹</button><button type="button" id="calendar-today">Hoje</button><button type="button" id="calendar-next" aria-label="Próximo mês">›</button></div>
+      </div>
+      <div class="calendar-toolbar">
+        <div class="calendar-view-switch" role="group" aria-label="Visualização do calendário"><button type="button" class="active" data-calendar-view="month">Mês</button><button type="button" data-calendar-view="week">Semana</button><button type="button" data-calendar-view="list">Lista</button></div>
+        <div class="calendar-filters" role="group" aria-label="Filtrar agenda"><button type="button" class="active" data-calendar-filter="all">Todos</button><button type="button" data-calendar-filter="aoom">🌷 Aoom</button><button type="button" data-calendar-filter="boon">🐈‍⬛ BoonBoem</button><button type="button" data-calendar-filter="couple">🌷🌻 MeenBabe</button></div>
+      </div>
+      <div class="calendar-legend"><span>🌷 Aoom</span><span>🐈‍⬛ BoonBoem</span><span>🌷🌻 Aoom &amp; Meena</span></div>
+      <div class="calendar-weekdays" id="calendar-weekdays"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+      <div class="calendar-month-grid" id="calendar-month-grid" aria-live="polite"></div>
+      <div class="calendar-agenda" id="calendar-agenda" aria-live="polite"><div class="calendar-agenda-heading"><p class="eyebrow">COMPROMISSOS DO DIA</p><h3 id="calendar-selected-date">Selecione uma data</h3></div><div id="calendar-event-list"></div></div>
+      <p class="calendar-time-note">Os horários divulgados na Tailândia são apresentados também no horário de Brasília (BRT), quando informados. A diferença considerada é de 10 horas.</p>
+    </div>
   </section>
 
   <section class="section-shell" id="atualizacoes">
