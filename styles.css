@@ -143,3 +143,28 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
   .hero h1{font-size:30px}
   .hero-subtitle{font-size:13px}
 }
+
+/* Compacta o cartão principal para eliminar espaço vazio */
+.hero{min-height:0;padding:42px clamp(22px,7vw,88px) 38px;gap:16px}
+.hero-main{gap:clamp(14px,3vw,32px)}
+.hero-description{max-width:700px;margin:0 auto}
+.hero-bottom{margin-top:0}
+.hero:before{inset:16px}
+@media(max-width:700px){
+ .hero{min-height:0;padding:30px 7vw 34px;gap:12px}
+ .hero-main{gap:12px}
+ .hero-boon-mascot{width:clamp(94px,25vw,126px)}
+ .hero-content{max-width:none}
+ .hero h1{margin:0 0 8px}
+ .hero-subtitle{font-size:15px}
+ .hero-description{font-size:12px;line-height:1.55}
+ .hero-bottom{margin-top:0}
+ .hero:before{inset:10px}
+}
+@media(max-width:380px){
+ .hero{padding:26px 6vw 30px;gap:10px}
+ .hero-main{gap:8px}
+ .hero-boon-mascot{width:88px}
+ .hero h1{font-size:29px}
+ .hero-description{font-size:11px}
+}
