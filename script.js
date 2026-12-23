@@ -692,6 +692,15 @@
     return '<article class="calendar-event-card'+(compact?' compact':'')+(e.holiday?' calendar-holiday':'')+'"><div class="calendar-event-date"><strong>'+date.getDate()+'</strong><span>'+l.months[date.getMonth()].slice(0,3).toUpperCase()+'</span></div><div class="calendar-event-content"><h4>'+e.title+'</h4><div class="calendar-event-meta">'+(e.holiday?'<span>'+(e.holidayCountry==="br"?"🇧🇷 Feriado nacional":"🇹🇭 Feriado público")+'</span><span>'+place+'</span>':(time?'<span>◷ '+time+'</span>':'<span>◷ '+(document.documentElement.lang==="en"?"Time to be announced":document.documentElement.lang==="es"?"Horario por confirmar":"Horário a confirmar")+'</span>')+'<span>⌖ '+place+'</span><span>'+e.people+'</span>')+'</div>'+(note?'<p class="calendar-event-note">'+note+'</p>':'')+'</div></article>';
   };
   const dayEvents=s=>visible().filter(e=>e.date===s);
+  const dayTone=s=>{
+    const list=dayEvents(s),tones=new Set();
+    list.forEach(e=>{
+      if(e.groups.includes("boon"))tones.add("boon");
+      if(e.groups.includes("couple"))tones.add("couple");
+      else if(e.groups.includes("aoom"))tones.add("aoom");
+    });
+    return tones.size? "day-tone-"+[...tones].sort().join("-"):"";
+  };
   const renderAgenda=()=>{
     const l=lang(),list=dayEvents(selected);
     $("calendar-selected-date").textContent=fmtDate(selected);
@@ -708,7 +717,7 @@
     for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}
     $("calendar-month-grid").className="calendar-month-grid";
     $("calendar-month-grid").innerHTML=days.map(d=>{
-      const k=key(d),list=dayEvents(k),cl=[sameMonth(d,cursor)?"":"outside-month",k===selected?"selected":"",k===today?"is-today":""].filter(Boolean).join(" ");
+      const k=key(d),list=dayEvents(k),cl=[sameMonth(d,cursor)?"":"outside-month",k===selected?"selected":"",k===today?"is-today":"",dayTone(k)].filter(Boolean).join(" ");
       return '<button type="button" class="calendar-day '+cl+'" data-calendar-day="'+k+'" aria-label="'+fmtDate(k)+'"><span class="calendar-day-number">'+d.getDate()+'</span><span class="calendar-day-events">'+list.slice(0,2).map(e=>'<span class="calendar-day-event '+(e.groups.includes("couple")?"group-couple":e.groups.includes("boon")?"group-boon":"")+'">'+e.people+' '+e.title+'</span>').join("")+'</span>'+(list.length>2?'<span class="calendar-day-more">+'+(list.length-2)+'</span>':"")+'</button>';
     }).join("");
   };
@@ -717,7 +726,7 @@
     $("calendar-month-title").textContent=l.week+" · "+fmtDate(key(start),{day:"numeric",month:"short"})+" – "+fmtDate(key(new Date(start.getFullYear(),start.getMonth(),start.getDate()+6)),{day:"numeric",month:"short",year:"numeric"});
     $("calendar-weekdays").innerHTML="";
     $("calendar-month-grid").className="calendar-week-view";
-    $("calendar-month-grid").innerHTML=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(start.getDate()+i);const k=key(day),list=dayEvents(k);return '<button type="button" class="calendar-week-column '+(k===selected?"selected":"")+'" data-calendar-day="'+k+'"><strong>'+l.days[i]+' '+day.getDate()+'</strong>'+list.map(e=>'<span class="calendar-day-event">'+e.people+' '+e.title+'</span>').join("")+'</button>';}).join("");
+    $("calendar-month-grid").innerHTML=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(start.getDate()+i);const k=key(day),list=dayEvents(k);return '<button type="button" class="calendar-week-column '+(k===selected?"selected ":"")+(dayTone(k)||"")+'" data-calendar-day="'+k+'"><strong>'+l.days[i]+' '+day.getDate()+'</strong>'+list.map(e=>'<span class="calendar-day-event">'+e.people+' '+e.title+'</span>').join("")+'</button>';}).join("");
   };
   const renderList=()=>{
     const l=lang(),items=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
