@@ -612,7 +612,11 @@
     {date:"2026-12-05",title:"Aniversário do Rei Bhumibol · Dia Nacional e Dia dos Pais",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia; cai em um sábado.",holiday:true,holidayCountry:"th"},
     {date:"2026-12-07",title:"Feriado substitutivo do Dia Nacional e Dia dos Pais",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Dia de folga substitutivo oficial na Tailândia.",holiday:true,holidayCountry:"th"},
     {date:"2026-12-10",title:"Dia da Constituição",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
-    {date:"2026-12-31",title:"Véspera de Ano-Novo",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"}
+    {date:"2026-12-31",title:"Véspera de Ano-Novo",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
+
+    {date:"2027-01-01",title:"Confraternização Universal · Ano-Novo",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
+    {date:"2027-01-01",title:"New Year's Day · Ano-Novo",time:"",end:"",place:"Tailândia",groups:["holiday-th"],people:"🇹🇭",note:"Feriado público nacional da Tailândia.",holiday:true,holidayCountry:"th"},
+    {date:"2027-01-30",title:"Evento MeenBabe",time:"",end:"",place:"Não informado",groups:["aoom","couple"],people:"🌷🌻",note:"Evento com Aoom & Meena. Mais informações a confirmar.",timeNote:""}
   ];
   const copy={
     pt:{months:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],days:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],month:"Mês",week:"Semana",list:"Lista",today:"Hoje",all:"Todos",agenda:"COMPROMISSOS DO DIA",empty:"Nenhum compromisso registrado para esta data.",noMonth:"Nenhum compromisso neste mês.",time:"Horário",place:"Local",people:"Participantes",monthView:"Visualização mensal",weekView:"Visualização semanal",listView:"Lista de eventos",th:"Tailândia",br:"Brasília",from:"a partir das",at:"às",filming:"Gravação",press:"Evento de imprensa",release:"Lançamento"},
