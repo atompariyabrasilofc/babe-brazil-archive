@@ -230,3 +230,48 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
   #trajetoria .timeline-entry:before{top:-21px}
   #trajetoria .timeline-year{font-size:20px}
 }
+
+/* Trajetória cronológica: avanço horizontal conduzido pela rolagem vertical */
+.trajectory-section{padding-bottom:80px}
+.timeline-scroll{position:relative;height:900vh;margin-top:22px}
+.timeline-viewport{position:sticky;top:82px;height:calc(100vh - 110px);min-height:480px;max-height:780px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 72% 48%,rgba(125,78,91,.16),transparent 48%),linear-gradient(135deg,#151115,#1b151a)}
+.timeline-track{height:100%;display:flex;will-change:transform}
+.timeline-era{flex:0 0 100%;width:100%;height:100%;display:grid;grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr);align-items:center;gap:30px;padding:clamp(24px,5vw,64px);position:relative;overflow:hidden}
+.timeline-era:after{content:"";position:absolute;inset:18px;border:1px solid rgba(201,155,136,.13);pointer-events:none}
+.era-copy{position:relative;z-index:2;max-width:480px}
+.era-copy .timeline-year{display:block;font:500 clamp(48px,7vw,84px)/1 var(--serif);color:var(--gold-light);margin-bottom:16px}
+.era-copy h3{font:500 clamp(24px,3vw,38px)/1.15 var(--serif);margin:0 0 20px}
+.era-copy ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-height:44vh;overflow:auto}
+.era-copy li{display:grid;gap:2px;padding-left:14px;border-left:1px solid var(--gold)}
+.era-copy li strong{font:500 15px var(--serif);color:#f1e5df}
+.era-copy li span{font-size:11px;color:var(--muted);line-height:1.45}
+.era-link{display:inline-block;margin-top:20px;color:var(--gold-light);font-size:11px;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.era-bubbles{position:relative;z-index:1;height:min(66vh,560px);min-height:300px;overflow:hidden}
+.era-bubble{position:absolute;display:block;object-fit:cover;border-radius:50%;border:2px solid rgba(228,196,180,.75);box-shadow:0 15px 48px rgba(0,0,0,.42),0 0 0 7px rgba(201,155,136,.07);animation:bubble-drift 8s ease-in-out infinite alternate}
+.bubble-large{width:clamp(190px,27vw,330px);height:clamp(190px,27vw,330px);left:18%;top:12%}
+.bubble-medium{width:clamp(125px,17vw,205px);height:clamp(125px,17vw,205px);right:4%;top:46%;animation-delay:-3s}
+.bubble-small{width:clamp(90px,12vw,145px);height:clamp(90px,12vw,145px);left:5%;bottom:5%;animation-delay:-5s}
+.era-bubbles .era-note{position:absolute;inset:25% 8%;display:grid;place-items:center;text-align:center;font:italic clamp(21px,3vw,34px) var(--serif);color:rgba(228,196,180,.65);padding:30px}
+@keyframes bubble-drift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(8px,-12px,0)}100%{transform:translate3d(-7px,10px,0)}}
+.timeline-progress{display:flex;align-items:center;gap:14px;padding:14px 4px 0;color:var(--gold-light);font-size:10px;letter-spacing:.12em}
+.timeline-progress-line{height:2px;background:var(--line);flex:1;overflow:hidden}
+.timeline-progress-line i{display:block;width:0;height:100%;background:var(--gold)}
+@media(max-width:700px){
+ .timeline-scroll{height:900vh;margin-left:-22px;margin-right:-22px}
+ .timeline-viewport{top:72px;height:calc(100svh - 92px);min-height:490px}
+ .timeline-era{grid-template-columns:1fr;grid-template-rows:auto minmax(170px,1fr);gap:8px;padding:22px 24px}
+ .timeline-era:after{inset:10px}
+ .era-copy{max-width:none;align-self:end}
+ .era-copy .timeline-year{font-size:52px;margin-bottom:7px}
+ .era-copy h3{font-size:25px;margin-bottom:12px}
+ .era-copy ul{max-height:26vh;gap:8px}
+ .era-copy li strong{font-size:13px}
+ .era-copy li span{font-size:10px}
+ .era-link{margin-top:10px}
+ .era-bubbles{height:100%;min-height:170px;max-height:30vh}
+ .bubble-large{width:clamp(140px,42vw,205px);height:clamp(140px,42vw,205px);left:27%;top:0}
+ .bubble-medium{width:clamp(95px,27vw,130px);height:clamp(95px,27vw,130px);right:2%;top:34%}
+ .bubble-small{width:clamp(76px,21vw,100px);height:clamp(76px,21vw,100px);left:3%;bottom:0}
+ .era-bubbles .era-note{font-size:21px;inset:12% 5%}
+}
+@media(prefers-reduced-motion:reduce){.era-bubble{animation:none}}
