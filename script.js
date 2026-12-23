@@ -302,28 +302,80 @@
     }, 4500);
   }
 })();
-/* Move a linha do tempo horizontal conforme a rolagem vertical da página. */
+/* Trajetória: ordem cronológica selecionável, barra horizontal e mascote por ano. */
 (() => {
- const area=document.getElementById("timeline-scroll");
+ const viewport=document.querySelector(".timeline-viewport");
  const track=document.getElementById("timeline-track");
- const fill=document.getElementById("timeline-progress-fill");
- const label=document.getElementById("timeline-progress-label");
- if(!area||!track)return;
- const eras=Array.from(track.querySelectorAll(".timeline-era"));
- let scheduled=false;
- const update=()=>{
-  const rect=area.getBoundingClientRect();
-  const top=window.innerWidth<=700?72:82;
-  const travel=Math.max(1,area.offsetHeight-(window.innerHeight-top));
-  const passed=Math.min(travel,Math.max(0,top-rect.top));
-  const progress=passed/travel;
-  track.style.transform="translate3d("+(-progress*(eras.length-1)*100)+"%,0,0)";
-  if(fill)fill.style.width=(progress*100)+"%";
-  if(label){const i=Math.min(eras.length-1,Math.round(progress*(eras.length-1)));label.textContent=eras[i]?.dataset.year||"2015";}
-  scheduled=false;
+ const range=document.getElementById("timeline-range");
+ const mascot=document.querySelector(".timeline-boon-mascot img");
+ const nav=document.querySelector(".timeline-year-nav");
+ const orderSelect=document.getElementById("timeline-order");
+ if(!viewport||!track||!range||!nav||!orderSelect)return;
+ const originalEras=Array.from(track.querySelectorAll(".timeline-era"));
+ const originalButtons=Array.from(nav.querySelectorAll("[data-era-index]"));
+ const buttonByYear=new Map(originalButtons.map(button=>[button.textContent.trim(),button]));
+ const mascotByYear=new Map(originalEras.map((era,i)=>[era.dataset.year,"assets/BoonBoem/"+(i+1)+".png"]));
+ let eras=originalEras.slice();
+ let distance=0;
+ let currentYear=eras[0]?.dataset.year;
+ const orderedYears=()=>eras.map(era=>era.dataset.year);
+ const updateMascot=year=>{
+  const src=mascotByYear.get(year);
+  if(!mascot||!src||mascot.src.endsWith(src))return;
+  mascot.style.opacity="0";
+  mascot.onload=()=>{mascot.style.opacity="1";};
+  mascot.onerror=()=>{mascot.style.opacity="1";};
+  mascot.src=src;
  };
- const requestUpdate=()=>{if(!scheduled){window.requestAnimationFrame(update);scheduled=true;}};
- window.addEventListener("scroll",requestUpdate,{passive:true});
- window.addEventListener("resize",requestUpdate);
- update();
+ const updateActive=value=>{
+  const index=Math.min(eras.length-1,Math.max(0,Math.round(distance?value/distance*(eras.length-1):0)));
+  const year=eras[index]?.dataset.year;
+  currentYear=year;
+  originalButtons.forEach(button=>{
+   const active=button.textContent.trim()===year;
+   button.classList.toggle("active",active);
+   if(active)button.setAttribute("aria-current","step");
+   else button.removeAttribute("aria-current");
+  });
+  updateMascot(year);
+ };
+ const measure=()=>{
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  range.max=String(Math.max(1,Math.round(distance)));
+  const value=Math.min(Number(range.value)||0,distance);
+  range.value=String(Math.round(value));
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ };
+ const goToYear=year=>{
+  const index=eras.findIndex(era=>era.dataset.year===year);
+  if(index<0)return;
+  const value=distance*(index/Math.max(1,eras.length-1));
+  range.value=String(Math.round(value));
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ };
+ range.addEventListener("input",()=> {
+  const value=Number(range.value);
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ });
+ originalButtons.forEach(button=>button.addEventListener("click",()=>goToYear(button.textContent.trim())));
+ orderSelect.addEventListener("change",()=>{
+  const years=orderedYears();
+  const ordered=orderSelect.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));
+  eras=ordered;
+  eras.forEach(era=>track.appendChild(era));
+  eras.forEach(era=>{
+   const button=buttonByYear.get(era.dataset.year);
+   if(button)nav.appendChild(button);
+  });
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  range.max=String(Math.max(1,Math.round(distance)));
+  range.value="0";
+  track.style.transform="translate3d(0,0,0)";
+  updateActive(0);
+ });
+ window.addEventListener("resize",measure);
+ measure();
 })();
