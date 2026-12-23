@@ -168,3 +168,65 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
  .hero h1{font-size:29px}
  .hero-description{font-size:11px}
 }
+/* Trajetória em linha do tempo horizontal, com navegação lateral */
+#trajetoria .timeline{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(210px,1fr);
+  grid-auto-columns: minmax(210px, 250px);
+  gap:18px;
+  position:relative;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:30px 4px 18px;
+  margin:30px 0 0;
+  border:0;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) rgba(201,155,136,.12);
+}
+#trajetoria .timeline:before{
+  content:"";
+  position:absolute;
+  top:17px;
+  left:8px;
+  right:8px;
+  height:1px;
+  background:var(--line);
+}
+#trajetoria .timeline-entry{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:185px;
+  padding:18px 17px;
+  position:relative;
+  background:linear-gradient(145deg,rgba(201,155,136,.09),rgba(24,21,24,.92));
+  border:1px solid rgba(201,155,136,.2);
+  scroll-snap-align:start;
+}
+#trajetoria .timeline-entry:before{
+  left:20px;
+  top:-24px;
+  z-index:1;
+  box-shadow:0 0 0 5px var(--bg);
+}
+#trajetoria .timeline-year{font-size:21px;line-height:1.1}
+#trajetoria .timeline-entry h3{font-size:17px;line-height:1.25;margin:0}
+#trajetoria .timeline-entry p{font-size:11px;line-height:1.5;margin:0}
+@media(min-width:1100px){
+  #trajetoria .timeline{grid-auto-columns:minmax(190px,1fr)}
+}
+@media(max-width:560px){
+  #trajetoria .timeline{
+    grid-auto-columns:minmax(220px,78vw);
+    grid-auto-columns:minmax(220px,78vw);
+    gap:12px;
+    padding:27px 2px 15px;
+    margin-top:24px;
+  }
+  #trajetoria .timeline-entry{min-height:170px;padding:15px}
+  #trajetoria .timeline-entry:before{top:-21px}
+  #trajetoria .timeline-year{font-size:20px}
+}
