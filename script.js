@@ -85,9 +85,9 @@
         if (!images.length) return;
         bubbleArea.replaceChildren();
         const count = images.length;
-        const columns = Math.ceil(Math.sqrt(count * 1.5));
-        const rows = Math.ceil(count / columns);
         const mobile = window.matchMedia("(max-width: 700px)").matches;
+        bubbleArea.classList.add("has-dynamic-bubbles");
+        bubbleArea.style.setProperty("--bubble-columns", mobile ? "2" : "3");
         images.forEach((item, index) => {
           const image = document.createElement("img");
           image.className = "era-bubble bubble-dynamic";
@@ -95,21 +95,14 @@
           image.alt = "Aoom — " + item.path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
           image.loading = "lazy";
           image.draggable = false;
-          const column = index % columns;
-          const row = Math.floor(index / columns);
-          const left = columns === 1 ? 50 : 10 + (column / (columns - 1)) * 80;
-          const top = rows === 1 ? 50 : 25 + (row / (rows - 1)) * 50;
-          const desktopSizes = [176, 138, 112, 154, 126, 166, 104, 144];
-          const mobileSizes = [104, 88, 76, 96, 82, 100, 72, 90];
+          const desktopSizes = [148, 126, 108, 138, 118, 144, 102, 132];
+          const mobileSizes = [88, 78, 84, 72, 90, 76, 82, 74];
           const sizes = mobile ? mobileSizes : desktopSizes;
           const size = sizes[index % sizes.length];
-          image.style.width = size + "px";
-          image.style.height = size + "px";
-          image.style.left = left + "%";
-          image.style.top = top + "%";
-          image.style.transform = "translate(-50%, -50%)";
-          image.style.animationDelay = (-index * 0.8) + "s";
+          image.style.setProperty("--bubble-size", size + "px");
+          image.style.animationDelay = (-index * 0.65) + "s";
           bubbleArea.append(image);
+        });
         });
       });
       cards.forEach(card => {
