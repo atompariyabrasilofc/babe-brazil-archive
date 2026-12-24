@@ -532,3 +532,27 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
  .calendar-day{animation:none;transition:none}
  .calendar-day:hover,.calendar-week-column:hover{transform:none}
 }
+
+
+/* Projetos — registros fotográficos e comprovantes */
+.projects-page{scroll-margin-top:90px}
+.project-year-group{margin-top:34px}
+.project-year-title{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--gold-light);font:500 clamp(25px,3vw,34px) var(--serif)}
+.project-year-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.project-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{min-width:0;padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(201,155,136,.045));box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.project-card-heading{margin-bottom:18px}
+.project-card-heading .eyebrow{margin:0 0 7px}
+.project-card-heading h4{margin:0;color:var(--text);font:500 clamp(19px,2vw,24px)/1.25 var(--serif)}
+.project-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-record{min-width:0;margin:0}
+.project-photo-placeholder{min-height:190px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:15px;text-align:center;border:1px dashed rgba(201,155,136,.55);border-radius:15px;background:radial-gradient(circle at 50% 35%,rgba(201,155,136,.13),transparent 65%),rgba(12,10,12,.28);color:var(--gold-light)}
+.project-photo-placeholder>span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(201,155,136,.45);border-radius:50%;font-size:23px;font-weight:300}
+.project-photo-placeholder strong{font:500 14px/1.4 var(--serif);color:var(--text)}
+.project-photo-placeholder small{font-size:10px;line-height:1.5;color:var(--muted)}
+.project-photo-placeholder.receipt-placeholder{aspect-ratio:4/3;background:linear-gradient(145deg,rgba(201,155,136,.08),rgba(255,255,255,.025))}
+.project-record figcaption{padding:11px 2px 0}
+.project-record figcaption strong{display:block;margin-bottom:5px;color:var(--gold-light);font-size:11px}
+.project-record figcaption p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:760px){.project-cards-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.project-records{grid-template-columns:1fr}.project-photo-placeholder{min-height:175px;aspect-ratio:16/10}.project-card{padding:15px}}
