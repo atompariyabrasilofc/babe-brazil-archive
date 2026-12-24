@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-8">
+  <link rel="stylesheet" href="styles.css?v=20261223-9">
 </head>
 <body>
 <header class="site-header">
@@ -125,6 +125,14 @@
 
   <section class="section-shell events-section" id="eventos">
     <div class="section-heading"><div><p class="eyebrow">AGENDA · ENCONTROS · APARIÇÕES</p><h2>Agendas</h2><p class="section-lead">Acompanhe os compromissos, gravações, lançamentos e encontros da Aoom.</p></div></div>
+    <div class="agenda-timeline-controls">
+      <div class="agenda-timeline-heading">
+        <p class="eyebrow">NAVEGAR POR ANO</p>
+        <div class="timeline-order-control"><label for="agenda-timeline-order">Visualizar agendas</label><select id="agenda-timeline-order" aria-label="Ordem de exibição das agendas"><option value="asc">Crescente · mais antigo primeiro</option><option value="desc">Decrescente · mais recente primeiro</option></select></div>
+      </div>
+      <nav class="timeline-year-nav agenda-year-nav" id="agenda-year-nav" aria-label="Navegar pelos anos das agendas"></nav>
+      <div class="timeline-slider-wrap agenda-slider-wrap"><input id="agenda-year-range" class="timeline-range agenda-year-range" type="range" min="0" max="1" value="0" step="1" aria-label="Deslizar pelos anos das agendas"><span class="timeline-range-hint">Deslize para percorrer os anos</span></div>
+    </div>
     <div class="events-calendar" id="events-calendar">
       <div class="events-calendar-top">
         <div class="calendar-month-heading"><p class="eyebrow">AGENDA AOOM</p><h3 id="calendar-month-title">Dezembro 2026</h3></div>
@@ -366,6 +374,6 @@
     <img id="boon-image" src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false">
   </button>
 </aside>
-<script src="script.js?v=20261223-8"></script>
+<script src="script.js?v=20261223-9"></script>
 </body>
 </html>
