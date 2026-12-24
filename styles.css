@@ -675,3 +675,46 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
     padding-top:9px;
   }
 }
+
+
+/* Food Support Unlimited Love — garantir a exibição das três fotos no painel de Projetos. */
+#projetos [data-project-era="2025"] .project-era-records{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:max-content;
+  align-content:start;
+  align-items:start;
+  height:100%;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+#projetos [data-project-era="2025"] .project-record{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+  padding:8px;
+  overflow:visible;
+  border-radius:14px;
+  animation:none;
+}
+#projetos [data-project-era="2025"] .project-record > img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  border-radius:10px;
+}
+@media(max-width:700px){
+  #projetos [data-project-era="2025"] .project-era-records{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    padding:4px;
+  }
+  #projetos [data-project-era="2025"] .project-record{
+    padding:6px;
+  }
+}
