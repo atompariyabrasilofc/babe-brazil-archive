@@ -616,3 +616,40 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
  .project-record-group .project-photo-placeholder{min-height:105px}
 }
 @media(prefers-reduced-motion:reduce){.project-record{animation:none}}
+
+/* Projetos: imagens em formato quadrado, com legenda sempre abaixo. */
+.projects-page .project-photo-placeholder,
+.projects-page .project-photo-placeholder.receipt-placeholder{
+  width:100%;
+  min-height:0;
+  aspect-ratio:1 / 1;
+  border-radius:14px;
+}
+.projects-page .project-record{
+  border-radius:14px;
+  overflow:visible;
+}
+.projects-page .project-record figcaption{
+  display:block;
+  min-height:72px;
+  padding:12px 3px 4px;
+}
+.projects-page .project-record figcaption strong{
+  display:block;
+  margin-bottom:5px;
+}
+.projects-page .project-record figcaption p{
+  display:block;
+  min-height:2.8em;
+}
+@media(max-width:700px){
+  .projects-page .project-photo-placeholder,
+  .projects-page .project-photo-placeholder.receipt-placeholder{
+    min-height:0;
+    aspect-ratio:1 / 1;
+  }
+  .projects-page .project-record figcaption{
+    min-height:66px;
+    padding-top:9px;
+  }
+}
