@@ -837,3 +837,30 @@
   $("language-select")?.addEventListener("change",render);
   render();
 })();
+
+/* Projetos: navegação horizontal por ano no mesmo padrão visual da Trajetória. */
+(() => {
+ const viewport=document.querySelector(".projects-timeline-viewport");
+ const track=document.getElementById("projects-track");
+ const range=document.getElementById("projects-range");
+ const nav=document.getElementById("projects-year-nav");
+ const order=document.getElementById("projects-order");
+ if(!viewport||!track||!range||!nav||!order)return;
+ const eras=Array.from(track.querySelectorAll(".project-era"));
+ const buttons=Array.from(nav.querySelectorAll("[data-project-year]"));
+ const buttonByYear=new Map(buttons.map(button=>[button.dataset.projectYear,button]));
+ const boonByYear=new Map(eras.map((era,i)=>[era.dataset.year,"assets/BoonBoem/"+(i+1)+".png"]));
+ let ordered=eras.slice(),distance=0;
+ const updateActive=value=>{
+  const index=Math.min(ordered.length-1,Math.max(0,Math.round(distance?value/distance*(ordered.length-1):0)));
+  const year=ordered[index]?.dataset.year;
+  buttons.forEach(button=>{const active=button.dataset.projectYear===year;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current");});
+  const src=boonByYear.get(year);if(src)range.style.setProperty("--boon-thumb-image","url('"+src+"')");
+ };
+ const measure=()=>{distance=Math.max(0,track.scrollWidth-viewport.clientWidth);range.max=String(Math.max(1,Math.round(distance)));const value=Math.min(Number(range.value)||0,distance);range.value=String(Math.round(value));track.style.transform="translate3d("+(-value)+"px,0,0)";updateActive(value);};
+ const goToYear=year=>{const index=ordered.findIndex(era=>era.dataset.year===year);if(index<0)return;const value=distance*(index/Math.max(1,ordered.length-1));range.value=String(Math.round(value));track.style.transform="translate3d("+(-value)+"px,0,0)";updateActive(value);};
+ range.addEventListener("input",()=>{const value=Number(range.value);track.style.transform="translate3d("+(-value)+"px,0,0)";updateActive(value);});
+ buttons.forEach(button=>button.addEventListener("click",()=>goToYear(button.dataset.projectYear)));
+ order.addEventListener("change",()=>{ordered=order.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));ordered.forEach(era=>track.appendChild(era));ordered.forEach(era=>{const button=buttonByYear.get(era.dataset.year);if(button)nav.appendChild(button);});range.value="0";measure();});
+ window.addEventListener("resize",measure);measure();
+})();
