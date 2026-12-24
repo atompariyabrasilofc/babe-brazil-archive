@@ -556,3 +556,13 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .project-record figcaption p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:760px){.project-cards-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.project-records{grid-template-columns:1fr}.project-photo-placeholder{min-height:175px;aspect-ratio:16/10}.project-card{padding:15px}}
+
+
+/* Agendas — navegação horizontal por ano no padrão da Trajetória */
+.agenda-timeline-controls{margin:8px 0 24px;padding:18px 20px 10px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,rgba(201,155,136,.075),rgba(255,255,255,.018))}
+.agenda-timeline-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.agenda-timeline-heading>.eyebrow{margin:0}
+.agenda-year-nav{margin:0 0 4px;padding-bottom:10px}
+.agenda-slider-wrap{margin:14px 2px 0}
+.agenda-year-range{--boon-thumb-image:url('assets/BoonBoem/1.png')}
+@media(max-width:600px){.agenda-timeline-controls{padding:15px 12px 8px}.agenda-timeline-heading{align-items:flex-start;flex-direction:column;gap:8px}.agenda-slider-wrap{gap:8px}.agenda-slider-wrap .timeline-range-hint{white-space:normal;font-size:9px}}
