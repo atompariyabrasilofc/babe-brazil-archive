@@ -780,6 +780,7 @@
     $("calendar-month-grid").innerHTML=items.length?items.map(e=>eventCard(e,true)).join(""):'<div class="calendar-empty">'+l.noMonth+'</div>';
   };
   const render=()=>{
+    renderAgendaTimeline();
     $("calendar-today").textContent=lang().today;
     document.querySelectorAll("[data-calendar-view]").forEach(b=>{b.classList.toggle("active",b.dataset.calendarView===view);b.setAttribute("aria-label",({month:lang().monthView,week:lang().weekView,list:lang().listView})[b.dataset.calendarView]);b.textContent=lang()[b.dataset.calendarView];});
     document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.classList.toggle("active",b.dataset.calendarFilter===filter));
@@ -801,6 +802,38 @@
     render();
   }));
   $("calendar-month-grid").addEventListener("click",e=>{const b=e.target.closest("[data-calendar-day]");if(!b)return;selected=b.dataset.calendarDay;const d=parse(selected);if(!sameMonth(d,cursor))cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
+  /* Linha do tempo horizontal das agendas, integrada ao calendário existente. */
+  const agendaYearNav=$("agenda-year-nav"),agendaYearRange=$("agenda-year-range"),agendaOrder=$("agenda-timeline-order");
+  let agendaYears=[...new Set(events.map(e=>Number(e.date.slice(0,4))))].sort((a,b)=>a-b);
+  let agendaYearOrder="asc";
+  const orderedAgendaYears=()=>agendaYearOrder==="desc"?agendaYears.slice().reverse():agendaYears.slice();
+  const renderAgendaTimeline=()=>{
+    if(!agendaYearNav||!agendaYearRange||!agendaOrder)return;
+    const ordered=orderedAgendaYears(),activeYear=Number(selected.slice(0,4)),activeIndex=Math.max(0,ordered.indexOf(activeYear));
+    agendaYearNav.innerHTML=ordered.map((year,i)=>'<button type="button" class="'+(year===activeYear?'active':'')+'" data-agenda-year="'+year+'" aria-label="Ir para '+year+'"'+(year===activeYear?' aria-current="step"':'')+'>'+year+'</button>').join("");
+    agendaYearRange.min="0";agendaYearRange.max=String(Math.max(0,ordered.length-1));agendaYearRange.step="1";agendaYearRange.value=String(activeIndex);
+    agendaYearRange.style.setProperty("--boon-thumb-image","url('assets/BoonBoem/"+Math.min(activeIndex+1,9)+".png')");
+  };
+  const goToAgendaYear=year=>{
+    const matching=visible().filter(e=>Number(e.date.slice(0,4))===year).sort((a,b)=>a.date.localeCompare(b.date));
+    const fallback=events.filter(e=>Number(e.date.slice(0,4))===year).sort((a,b)=>a.date.localeCompare(b.date));
+    const first=matching[0]||fallback[0];
+    selected=first?first.date:key(new Date(year,0,1));
+    cursor=new Date(year,first?parse(first.date).getMonth():0,1);
+    render();
+  };
+  agendaYearNav?.addEventListener("click",e=>{
+    const button=e.target.closest("[data-agenda-year]");
+    if(button)goToAgendaYear(Number(button.dataset.agendaYear));
+  });
+  agendaYearRange?.addEventListener("input",()=>{
+    const year=orderedAgendaYears()[Number(agendaYearRange.value)];
+    if(Number.isFinite(year))goToAgendaYear(year);
+  });
+  agendaOrder?.addEventListener("change",()=>{
+    agendaYearOrder=agendaOrder.value;
+    renderAgendaTimeline();
+  });
   $("language-select")?.addEventListener("change",render);
   render();
 })();
