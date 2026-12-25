@@ -67,15 +67,8 @@
       const imagePattern = /\.(avif|gif|jpe?g|png|webp)$/i;
       const allImages = (tree.tree || []).filter(item => item.type === "blob" && imagePattern.test(item.path));
       // A linha do tempo usa todas as fotos de cada trabalho, sem limite de três bolhas.
-      const eraFolders = {
-        "2018": "assets/Trabalhos/cha-cha-cha-tah-ruk",
-        "2022": "assets/Trabalhos/the-lost-soul",
-        "2024": "assets/Trabalhos/delete-your-past",
-        "2025": "assets/Trabalhos/unlimited-love",
-        "2026": "assets/Trabalhos/under-her-rules"
-      };
-      document.querySelectorAll(".timeline-era").forEach(era => {
-        const folder = eraFolders[era.dataset.year];
+      document.querySelectorAll(".timeline-era[data-gallery-folder]").forEach(era => {
+        const folder = era.dataset.galleryFolder;
         if (!folder) return;
         const bubbleArea = era.querySelector(".era-bubbles");
         if (!bubbleArea) return;
