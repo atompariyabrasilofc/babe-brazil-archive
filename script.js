@@ -96,6 +96,8 @@
         if (!images.length) return;
         const gallery = document.createElement("div");
         gallery.className = "work-gallery";
+        gallery.dataset.galleryImages = JSON.stringify(images);
+        gallery.dataset.galleryIndex = "0";
         const image = document.createElement("img");
         image.src = images[0];
         image.alt = "Fotos de " + (card.querySelector("h3")?.textContent || "trabalho da Aoom");
@@ -146,6 +148,82 @@
     } catch (error) { console.warn("Galerias dos trabalhos:", error); }
   }
   loadWorkGalleries();
+
+  // Visualizador ampliado compartilhado por Trabalhos e Projetos.
+  (() => {
+    const overlay = document.createElement("div");
+    overlay.className = "photo-lightbox";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Visualizador de fotos");
+    overlay.innerHTML = '<button class="photo-lightbox-close" type="button" aria-label="Fechar">×</button><button class="photo-lightbox-prev" type="button" aria-label="Foto anterior">‹</button><figure class="photo-lightbox-figure"><img alt=""><figcaption></figcaption></figure><button class="photo-lightbox-next" type="button" aria-label="Próxima foto">›</button>';
+    document.body.appendChild(overlay);
+    const photo = overlay.querySelector("img");
+    const caption = overlay.querySelector("figcaption");
+    const previous = overlay.querySelector(".photo-lightbox-prev");
+    const next = overlay.querySelector(".photo-lightbox-next");
+    let images = [], index = 0, returnFocus = null, touchStartX = 0;
+    const render = () => {
+      const item = images[index];
+      if (!item) return;
+      photo.src = item.src;
+      photo.alt = item.alt || "Foto ampliada";
+      caption.textContent = (index + 1) + " / " + images.length;
+      const multiple = images.length > 1;
+      previous.hidden = next.hidden = !multiple;
+    };
+    const close = () => {
+      if (overlay.hidden) return;
+      overlay.hidden = true;
+      document.body.classList.remove("photo-lightbox-open");
+      photo.removeAttribute("src");
+      returnFocus?.focus?.();
+    };
+    const move = step => {
+      if (images.length < 2) return;
+      index = (index + step + images.length) % images.length;
+      render();
+    };
+    document.addEventListener("click", event => {
+      const target = event.target.closest(".work-gallery img, .project-unlimited-gallery img, .project-record img");
+      if (!target) return;
+      const workCard = target.closest(".work-card");
+      const workGallery = target.closest(".work-gallery");
+      if (workCard && workGallery?.dataset.galleryImages) {
+        try { images = JSON.parse(workGallery.dataset.galleryImages).map(src => ({src,alt:target.alt})); }
+        catch { images = [{src:target.src,alt:target.alt}]; }
+        index = Number(workGallery.dataset.galleryIndex || 0);
+      } else {
+        const project = target.closest(".project-era");
+        const projectImages = project ? [...project.querySelectorAll(".project-unlimited-gallery img, .project-record img")] : [target];
+        images = projectImages.map(img => ({src:img.currentSrc || img.src,alt:img.alt}));
+        index = Math.max(0, projectImages.indexOf(target));
+      }
+      if (!images.length) return;
+      returnFocus = target;
+      render();
+      overlay.hidden = false;
+      document.body.classList.add("photo-lightbox-open");
+      overlay.querySelector(".photo-lightbox-close").focus();
+    });
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay || event.target.closest(".photo-lightbox-close")) close();
+      else if (event.target.closest(".photo-lightbox-prev")) move(-1);
+      else if (event.target.closest(".photo-lightbox-next")) move(1);
+    });
+    document.addEventListener("keydown", event => {
+      if (overlay.hidden) return;
+      if (event.key === "Escape") close();
+      else if (event.key === "ArrowLeft") move(-1);
+      else if (event.key === "ArrowRight") move(1);
+    });
+    overlay.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0]?.clientX || 0; }, {passive:true});
+    overlay.addEventListener("touchend", event => {
+      const delta = (event.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(delta) > 45) move(delta < 0 ? 1 : -1);
+    }, {passive:true});
+  })();
 
   const workSearch = document.querySelector("#work-search");
   const workCards = [...document.querySelectorAll(".work-card")].sort((a,b) => {
