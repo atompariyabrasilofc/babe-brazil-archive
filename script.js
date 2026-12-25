@@ -645,7 +645,7 @@
     {date:"2026-12-22",title:"Gravação do reaction · Under Her Rules EP. 6",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Aoom & Meena.",timeNote:""},
     {date:"2026-12-23",title:"Gravação · Under Her Rules Merry Melody",time:"",end:"",place:"Gravação",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
     {date:"2026-12-24",title:"Media Junket · iQIYI",time:"",end:"",place:"Evento de imprensa",groups:["aoom","couple"],people:"🌷🌻",note:"Compromisso de MeenBabe (Aoom & Meena).",timeNote:""},
-    {date:"2026-12-26",title:"Lançamento musical · Under Her Rules Merry Melody",time:"",end:"",place:"Lançamento",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
+    {date:"2026-12-25",title:"Lançamento musical · Under Her Rules Merry Melody",time:"09:00",end:"",place:"YouTube · canal MGI Beyond",groups:["aoom","couple","boon"],people:"🌷🌻 🐈‍⬛",note:"Aoom, Meena & BoonBoem.",timeNote:""},
     {date:"2026-01-01",title:"Confraternização Universal",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
     {date:"2026-04-03",title:"Paixão de Cristo",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
     {date:"2026-04-21",title:"Tiradentes",time:"",end:"",place:"Brasil",groups:["holiday-br"],people:"🇧🇷",note:"Feriado nacional brasileiro.",holiday:true,holidayCountry:"br"},
