@@ -392,13 +392,38 @@
   if(label)label.textContent=eras[index]?.querySelector(".timeline-year")?.textContent||year;
  };
  const measure=()=>{
+  // A seção pode estar em display:none na carga inicial. Não calcule
+  // a distância até que a página Trajetória esteja realmente visível.
+  if(!viewport.getClientRects().length || viewport.clientWidth<=0)return;
+  const previousDistance=distance;
+  const previousValue=Number(range.value)||0;
+  const progress=previousDistance>0?Math.min(1,Math.max(0,previousValue/previousDistance)):0;
   distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
-  range.max=String(Math.max(1,Math.round(distance)));
-  const value=Math.min(Number(range.value)||0,distance);
-  range.value=String(Math.round(value));
+  range.min="0";
+  range.max=String(Math.max(1,Math.ceil(distance)));
+  const value=Math.round(distance*progress);
+  range.value=String(value);
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  };
+ const scheduleMeasure=()=>{
+  // Dois quadros permitem que display, fontes e dimensões sejam aplicados.
+  requestAnimationFrame(()=>requestAnimationFrame(measure));
+ };
+ // Recalcula ao abrir a seção e sempre que seu tamanho efetivo mudar.
+ const trajectorySection=document.getElementById("trajetoria");
+ if(trajectorySection && "ResizeObserver" in window){
+  const resizeObserver=new ResizeObserver(scheduleMeasure);
+  resizeObserver.observe(trajectorySection);
+  resizeObserver.observe(viewport);
+ }
+ if(trajectorySection && "MutationObserver" in window){
+  const visibilityObserver=new MutationObserver(scheduleMeasure);
+  visibilityObserver.observe(trajectorySection,{attributes:true,attributeFilter:["class","style"]});
+ }
+ window.addEventListener("hashchange",scheduleMeasure);
+ window.addEventListener("pageshow",scheduleMeasure);
+ if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
  const goToIndex=index=>{
   if(index<0||index>=eras.length)return;
   const value=distance*(index/Math.max(1,eras.length-1));
@@ -432,8 +457,8 @@
   range.value="0";
   measure();
  });
- window.addEventListener("resize",measure);
- measure();
+ window.addEventListener("resize",scheduleMeasure);
+ scheduleMeasure();
 })();
 
 
