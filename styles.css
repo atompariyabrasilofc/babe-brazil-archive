@@ -482,7 +482,8 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .calendar-day.selected{outline:2px solid var(--gold);outline-offset:2px;border-color:rgba(225,185,202,.55);box-shadow:0 0 0 5px rgba(201,155,136,.10),0 8px 22px rgba(0,0,0,.2)}
 .calendar-day-number{width:29px;height:29px;background:rgba(255,255,255,.07);font:500 13px var(--serif);color:#f4e7e9}
 .calendar-day.is-today .calendar-day-number{background:var(--gold);color:#171216}
-.calendar-day-dots{display:flex;align-items:center;justify-content:center;gap:3px;min-height:7px}
+.calendar-day-people{display:flex;align-items:center;justify-content:center;gap:3px;min-height:17px;max-width:100%;font-size:12px;line-height:1.2;white-space:nowrap}
+.calendar-day-person{display:inline-flex;align-items:center;justify-content:center;min-width:0}
 .calendar-event-dot{display:block;width:5px;height:5px;border-radius:50%;background:#ed7db1;box-shadow:0 0 7px currentColor}
 .calendar-event-dot.dot-boon{background:#d94c60;color:#d94c60}
 .calendar-event-dot.dot-couple{background:#cda078;color:#cda078}
