@@ -146,9 +146,10 @@
 
   const workSearch = document.querySelector("#work-search");
   const workCards = [...document.querySelectorAll(".work-card")].sort((a,b) => {
-    const yearA = Number(a.querySelector(".art-label")?.textContent.trim()) || 0;
-    const yearB = Number(b.querySelector(".art-label")?.textContent.trim()) || 0;
-    return yearA - yearB;
+    const releaseDate = card => card.dataset.date || ((a.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
+    const dateA = a.dataset.date || ((a.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
+    const dateB = b.dataset.date || ((b.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
+    return dateA.localeCompare(dateB);
   });
   const workGrid = workCards[0]?.parentElement;
   workCards.forEach(card => workGrid?.appendChild(card));
