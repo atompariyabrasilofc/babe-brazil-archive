@@ -140,6 +140,26 @@
         card.insertBefore(gallery, card.firstChild);
         card.classList.add("has-work-gallery");
       });
+      // Capas dos trabalhos musicais: usa a miniatura oficial do próprio vídeo do YouTube.
+      document.querySelectorAll(".work-card:not([data-folder])").forEach(card => {
+        const link = [...card.querySelectorAll('.work-links a[href]')].find(a => /(?:youtube\.com|youtu\.be)/i.test(a.href));
+        if (!link) return;
+        const videoId = link.href.match(/[?&]v=([^&]+)/)?.[1] || link.href.match(/youtu\.be\/([^?&/]+)/)?.[1];
+        if (!videoId) return;
+        const gallery = document.createElement("div");
+        gallery.className = "work-gallery youtube-cover";
+        const image = document.createElement("img");
+        image.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+        image.alt = "Capa do vídeo de " + (card.querySelector("h3")?.textContent || "trabalho musical");
+        image.loading = "lazy";
+        image.draggable = false;
+        image.onerror = () => { image.src = "https://img.youtube.com/vi/" + videoId + "/0.jpg"; };
+        gallery.append(image);
+        const art = card.querySelector(".work-art");
+        if (art) art.remove();
+        card.insertBefore(gallery, card.firstChild);
+        card.classList.add("has-work-gallery");
+      });
     } catch (error) { console.warn("Galerias dos trabalhos:", error); }
   }
   loadWorkGalleries();
