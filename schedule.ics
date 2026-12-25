@@ -582,14 +582,13 @@ LOCATION:Evento de imprensa
 DESCRIPTION:Compromisso de MeenBabe (Aoom & Meena).\nParticipantes: 🌷🌻
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-26-lancamento-musical-under-her-rules-merry-melody@babebrazilarchive.github.io
-DTSTAMP:20261223T120000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
+UID:2026-12-25-lancamento-musical-under-her-rules-merry-melody@babebrazilarchive.github.io
+DTSTAMP:20261225T160000Z
+DTSTART:20261225T020000Z
 SUMMARY:Lançamento musical · Under Her Rules Merry Melody
-LOCATION:Lançamento
-DESCRIPTION:Aoom\, Meena & BoonBoem.\nParticipantes: 🌷🌻 🐈‍⬛
-END:VEVENT
+LOCATION:YouTube · canal MGI Beyond
+DESCRIPTION:Aoom\, Meena & BoonBoem.\nHorário informado: 09:00 na Tailândia (UTC+7).\nCanal: MGI Beyond.
+END:VEVENTT
 BEGIN:VEVENT
 UID:2026-01-01-confraternizacao-universal@babebrazilarchive.github.io
 DTSTAMP:20261223T120000Z
