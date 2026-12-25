@@ -375,7 +375,7 @@
     }, 4500);
   }
 })();
-/* Trajetória: BoonBoem é o próprio puxador da barra horizontal. */
+/* Trajetória: navegação mensal, agrupada por ano. */
 (() => {
  const viewport=document.querySelector(".timeline-viewport");
  const track=document.getElementById("timeline-track");
@@ -385,24 +385,28 @@
  if(!viewport||!track||!range||!nav||!orderSelect)return;
  const originalEras=Array.from(track.querySelectorAll(".timeline-era"));
  const originalButtons=Array.from(nav.querySelectorAll("[data-era-index]"));
- const buttonByYear=new Map(originalButtons.map(button=>[button.textContent.trim(),button]));
- const boonByYear=new Map(originalEras.map((era,i)=>[era.dataset.year,"assets/BoonBoem/"+(i+1)+".png"]));
  let eras=originalEras.slice();
  let distance=0;
- const updateThumb=year=>{
-  const src=boonByYear.get(year)||boonByYear.get(originalEras[0]?.dataset.year);
-  if(src)range.style.setProperty("--boon-thumb-image","url('"+src+"')");
+ const yearOf=era=>era.dataset.year;
+ const firstEraForYear=year=>eras.findIndex(era=>yearOf(era)===year);
+ const updateThumb=index=>{
+  const year=yearOf(eras[index]);
+  const yearIndex=[...new Set(originalEras.map(yearOf))].indexOf(year);
+  const src="assets/BoonBoem/"+(yearIndex+1)+".png";
+  range.style.setProperty("--boon-thumb-image","url('"+src+"')");
  };
  const updateActive=value=>{
   const index=Math.min(eras.length-1,Math.max(0,Math.round(distance?value/distance*(eras.length-1):0)));
-  const year=eras[index]?.dataset.year;
+  const year=yearOf(eras[index]);
   originalButtons.forEach(button=>{
    const active=button.textContent.trim()===year;
    button.classList.toggle("active",active);
    if(active)button.setAttribute("aria-current","step");
    else button.removeAttribute("aria-current");
   });
-  updateThumb(year);
+  updateThumb(index);
+  const label=document.getElementById("timeline-progress-label");
+  if(label)label.textContent=eras[index]?.querySelector(".timeline-year")?.textContent||year;
  };
  const measure=()=>{
   distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
@@ -412,9 +416,8 @@
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  };
- const goToYear=year=>{
-  const index=eras.findIndex(era=>era.dataset.year===year);
-  if(index<0)return;
+ const goToIndex=index=>{
+  if(index<0||index>=eras.length)return;
   const value=distance*(index/Math.max(1,eras.length-1));
   range.value=String(Math.round(value));
   track.style.transform="translate3d("+(-value)+"px,0,0)";
@@ -425,8 +428,7 @@
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  });
- originalButtons.forEach(button=>button.addEventListener("click",()=>goToYear(button.textContent.trim())));
- // No celular, também permite avançar/voltar com um gesto horizontal sobre o cartão.
+ originalButtons.forEach(button=>button.addEventListener("click",()=>goToIndex(firstEraForYear(button.textContent.trim()))));
  let swipeStart=null;
  viewport.addEventListener("pointerdown",event=>{
   if(event.pointerType==="mouse" || event.target.closest("a,button,input,select"))return;
@@ -437,19 +439,13 @@
   const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
   swipeStart=null;
   if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.25)return;
-  const currentIndex=eras.findIndex(era=>era.dataset.year===eras[Math.round((Number(range.value)||0)/Math.max(1,distance)*(eras.length-1))]?.dataset.year);
-  const nextIndex=Math.max(0,Math.min(eras.length-1,currentIndex+(dx<0?1:-1)));
-  goToYear(eras[nextIndex]?.dataset.year);
+  const currentIndex=Math.round((Number(range.value)||0)/Math.max(1,distance)*(eras.length-1));
+  goToIndex(Math.max(0,Math.min(eras.length-1,currentIndex+(dx<0?1:-1))));
  },{passive:true});
  viewport.addEventListener("pointercancel",()=>{swipeStart=null;},{passive:true});
  orderSelect.addEventListener("change",()=>{
-  const ordered=orderSelect.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));
-  eras=ordered;
+  eras=orderSelect.value==="desc"?originalEras.slice().reverse():originalEras.slice();
   eras.forEach(era=>track.appendChild(era));
-  eras.forEach(era=>{
-   const button=buttonByYear.get(era.dataset.year);
-   if(button)nav.appendChild(button);
-  });
   range.value="0";
   measure();
  });
