@@ -1234,4 +1234,21 @@ SUMMARY:Private Shooting (Vlog)
 LOCATION:Não informado
 DESCRIPTION:Sessão privada. Local e horário não divulgados na arte. Horário informado na Tailândia (UTC+7).
 END:VEVENT
+BEGIN:VEVENT
+UID:aoom-20251107-live-hya-vitc@babe-brazil-archive
+DTSTAMP:20261225T120000Z
+DTSTART:20251107T123000Z
+DTEND:20251107T133000Z
+SUMMARY:Live · Hya & VitC
+LOCATION:Não informado
+DESCRIPTION:Live com Hya & VitC. Horário informado na Tailândia (19:30–20:30).
+END:VEVENT
+BEGIN:VEVENT
+UID:aoom-20251114-elle-fashion-week-merge@babe-brazil-archive
+DTSTAMP:20261225T120000Z
+DTSTART:20251114T080000Z
+SUMMARY:ELLE Fashion Week 2025 · Merge
+LOCATION:River Park at ICONSIAM
+DESCRIPTION:Evento presencial às 15:00 na Tailândia. É permitido comparecer para apoiar a artista.
+END:VEVENT
 END:VCALENDAR
