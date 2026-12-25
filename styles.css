@@ -605,3 +605,8 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 }
 @media(max-width:420px){.project-era{padding:17px 16px}.project-unlimited-layout{padding:6px}.project-unlimited-gallery{padding:6px}.project-photo-bubbles,.project-receipt-grid{gap:4px}}
 @media(prefers-reduced-motion:reduce){.projects-page .project-photo-bubbles img,.projects-page .project-receipt-grid img{animation:none}}
+
+/* Fotos individuais de cada acontecimento da trajetória */
+.era-copy li .event-photo-gallery{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;max-width:100%}
+.era-copy li .event-photo-gallery img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid rgba(228,196,180,.55);box-shadow:0 5px 18px rgba(0,0,0,.22)}
+@media(max-width:700px){.era-copy li .event-photo-gallery{gap:5px}.era-copy li .event-photo-gallery img{width:58px;height:58px}}
