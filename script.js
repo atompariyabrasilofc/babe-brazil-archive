@@ -560,7 +560,7 @@
   if(!root)return;
   const events=[
     {date:"2025-11-07",title:"Live · Hya & VitC",time:"19:30",end:"20:30",place:"Não informado",groups:["aoom"],people:"🌷",note:"Live com Hya & VitC. Horário informado na Tailândia.",timeNote:""},
-    {date:"2025-11-14",title:"ELLE Fashion Week 2025 · Merge",time:"15:00",end:"",place:"River Park at ICONSIAM",groups:["aoom"],people:"🌷",note:"Evento presencial. É permitido comparecer para apoiar a artista.",timeNote:""}
+    {date:"2025-11-14",title:"ELLE Fashion Week 2025 · Merge",time:"15:00",end:"",place:"River Park at ICONSIAM",groups:["aoom"],people:"🌷",note:"Evento presencial. É permitido comparecer para apoiar a artista.",timeNote:""},
     {date:"2025-12-11",title:"Live · Kathy Labz",time:"20:00",end:"21:00",place:"Kathy Labz",groups:["aoom"],people:"🌷",note:"Live com Kathy Labz. Horário informado na Tailândia.",timeNote:""},
     {date:"2025-12-19",title:"Private Event · Atipa Fashion Show",time:"",end:"",place:"Evento privado",groups:["aoom"],people:"🌷",note:"Evento privado.",timeNote:""},
     {date:"2025-12-19",title:"Live · Atipa",time:"18:00",end:"19:30",place:"Atipa",groups:["aoom"],people:"🌷",note:"Live com Atipa. Horário informado na Tailândia.",timeNote:""},
