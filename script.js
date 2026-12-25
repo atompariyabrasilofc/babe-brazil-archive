@@ -66,35 +66,25 @@
       const tree = await response.json();
       const imagePattern = /\.(avif|gif|jpe?g|png|webp)$/i;
       const allImages = (tree.tree || []).filter(item => item.type === "blob" && imagePattern.test(item.path));
-      // A linha do tempo usa todas as fotos de cada trabalho, sem limite de três bolhas.
-      document.querySelectorAll(".timeline-era[data-gallery-folder]").forEach(era => {
-        const folder = era.dataset.galleryFolder;
-        if (!folder) return;
-        const bubbleArea = era.querySelector(".era-bubbles");
-        if (!bubbleArea) return;
+      // Cada acontecimento da trajetória possui sua própria pasta de fotos.
+      document.querySelectorAll(".era-copy li[data-gallery-folder]").forEach(eventItem => {
+        const folder = eventItem.dataset.galleryFolder;
+        const gallery = eventItem.querySelector(".event-photo-gallery");
+        if (!folder || !gallery) return;
         const images = allImages
           .filter(item => item.path.startsWith(folder + "/"))
           .sort((a,b) => a.path.localeCompare(b.path, "en"));
-        if (!images.length) return;
-        bubbleArea.replaceChildren();
-        const count = images.length;
-        const mobile = window.matchMedia("(max-width: 700px)").matches;
-        bubbleArea.classList.add("has-dynamic-bubbles");
-        bubbleArea.style.setProperty("--bubble-columns", mobile ? "2" : "3");
-        images.forEach((item, index) => {
+        if (!images.length) {
+          gallery.remove();
+          return;
+        }
+        images.forEach(item => {
           const image = document.createElement("img");
-          image.className = "era-bubble bubble-dynamic";
           image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path;
-          image.alt = "Aoom — " + item.path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+          image.alt = "Foto deste acontecimento — " + item.path.split("/").pop().replace(/\\.[^.]+$/, "").replace(/[-_]/g, " ");
           image.loading = "lazy";
           image.draggable = false;
-          const desktopSizes = [148, 126, 108, 138, 118, 144, 102, 132];
-          const mobileSizes = [88, 78, 84, 72, 90, 76, 82, 74];
-          const sizes = mobile ? mobileSizes : desktopSizes;
-          const size = sizes[index % sizes.length];
-          image.style.setProperty("--bubble-size", size + "px");
-          image.style.animationDelay = (-index * 0.65) + "s";
-          bubbleArea.append(image);
+          gallery.append(image);
         });
       });
       cards.forEach(card => {
