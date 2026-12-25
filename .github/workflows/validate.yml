@@ -1,0 +1,23 @@
+name: Validate site JavaScript
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check script.js
+          node --check navigation.js
+      - name: Check required trajectory navigation safeguards
+        run: |
+          node -e "const fs=require('fs'); const s=fs.readFileSync('script.js','utf8'); for (const token of ['ResizeObserver','MutationObserver','scheduleMeasure']) if (!s.includes(token)) throw new Error('Missing trajectory safeguard: '+token);"
