@@ -87,6 +87,23 @@
           gallery.append(image);
         });
       });
+      // Reúne as fotos de cada acontecimento no painel visual da própria etapa.
+      document.querySelectorAll(".timeline-era").forEach((era, eraIndex) => {
+        const panel = era.querySelector(".era-bubbles");
+        if (!panel) return;
+        const photos = [...era.querySelectorAll(".event-photo-gallery img")];
+        photos.forEach((source, photoIndex) => {
+          const photo = source.cloneNode(false);
+          photo.className = "era-bubble bubble-dynamic";
+          photo.alt = source.alt;
+          photo.loading = "lazy";
+          photo.draggable = false;
+          photo.style.setProperty("--bubble-slot", String(photoIndex % 5));
+          photo.style.setProperty("--bubble-delay", String(-((eraIndex * 2 + photoIndex) % 9)) + "s");
+          panel.append(photo);
+        });
+        if (photos.length) panel.classList.add("has-dynamic-bubbles");
+      });
       cards.forEach(card => {
         const folder = card.dataset.folder + "/";
         const images = (tree.tree || [])
