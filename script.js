@@ -181,11 +181,18 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
+  // Poses do BoonBoem: artes natalinas entram automaticamente em dezembro.
+  const normalBoonPoses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
+  const christmasBoonPoses = [14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,41,42,43].map(number => `assets/BoonBoem/Natal/${number}.png`);
+  const getBoonBoemPoses = () => new Date().getMonth() === 11
+    ? [...normalBoonPoses, ...christmasBoonPoses]
+    : normalBoonPoses;
+
   // BoonBoem do topo: troca automática e interação por toque/clique ou toque longo.
   const heroBoonButton = document.querySelector("#hero-boon-button");
   const heroBoonImage = document.querySelector("#hero-boon-image");
   if (heroBoonButton && heroBoonImage) {
-    const heroPoses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
+    const heroPoses = getBoonBoemPoses();
     heroPoses.forEach(src => { const preload = new Image(); preload.src = src; });
     let heroPoseIndex = 0;
     let heroHoldTimer = null;
@@ -231,7 +238,7 @@
   const boonButton = document.querySelector("#boon-button");
   const boonImage = document.querySelector("#boon-image");
   if (boonWidget && boonButton && boonImage) {
-    const poses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
+    const poses = getBoonBoemPoses();
     const positionKey = "babe-brazil-boonboem-position";
     let poseIndex = 0;
     let holdTimer = null;
