@@ -636,3 +636,32 @@ body.page-mode main>section.page-active{display:block!important}
  .photo-lightbox-figure img{max-width:100%;max-height:calc(100svh - 145px)}
  .photo-lightbox-figure figcaption{font-size:11px}
 }
+
+
+/* Fotos livres no painel da trajetória: tamanhos e posições variados, sem ocupar a área do texto. */
+.era-bubbles{isolation:isolate}
+.era-bubbles .era-note{display:none!important}
+.era-bubbles.has-dynamic-bubbles{display:block;position:relative;min-width:0;min-height:300px;overflow:hidden;padding:0}
+.era-bubbles.has-dynamic-bubbles .era-bubble.bubble-dynamic{
+ position:absolute;display:block;inset:auto;left:var(--photo-left);top:var(--photo-top);
+ width:var(--photo-size);height:var(--photo-size);max-width:none;aspect-ratio:1;object-fit:cover;
+ border:2px solid rgba(228,196,180,.78);border-radius:12px;
+ box-shadow:0 13px 34px rgba(0,0,0,.4),0 0 0 4px rgba(201,155,136,.08);
+ animation:era-photo-drift 9s ease-in-out infinite alternate;
+ animation-delay:var(--bubble-delay);transform-origin:center;
+}
+.era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+1){--photo-left:5%;--photo-top:7%;--photo-size:43%}
+.era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+2){--photo-left:58%;--photo-top:5%;--photo-size:32%}
+.era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+3){--photo-left:37%;--photo-top:57%;--photo-size:29%}
+.era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+4){--photo-left:4%;--photo-top:64%;--photo-size:24%}
+.era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n){--photo-left:72%;--photo-top:58%;--photo-size:24%}
+@keyframes era-photo-drift{0%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(5px,-7px,0) rotate(1deg)}100%{transform:translate3d(-4px,5px,0) rotate(2deg)}}
+@media(max-width:700px){
+ .era-bubbles.has-dynamic-bubbles{min-height:170px;max-height:30vh;height:100%}
+ .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+1){--photo-left:3%;--photo-top:4%;--photo-size:43%}
+ .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+2){--photo-left:58%;--photo-top:3%;--photo-size:34%}
+ .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+3){--photo-left:34%;--photo-top:59%;--photo-size:29%}
+ .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n+4){--photo-left:2%;--photo-top:65%;--photo-size:24%}
+ .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n){--photo-left:73%;--photo-top:60%;--photo-size:24%}
+}
+@media(prefers-reduced-motion:reduce){.era-bubbles.has-dynamic-bubbles .bubble-dynamic{animation:none}}
