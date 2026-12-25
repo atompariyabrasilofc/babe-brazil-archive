@@ -1,37 +1,5 @@
 (() => {
-  // Cada item do menu funciona como uma página; a HOME permanece enxuta.
-  const main = document.querySelector("main");
-  const pageIds = ["inicio","trajetoria","trabalhos","projetos","reboonbabe","eventos","atualizacoes","dicionario"];
-  const pageSections = pageIds.map(id => document.getElementById(id)).filter(Boolean);
-  const homeSections = ["inicio","perfil-aoom"].map(id => document.getElementById(id)).filter(Boolean);
-  function showPage(hash) {
-    const id = (hash || "#inicio").replace(/^#/, "");
-    const isHome = !id || id === "inicio" || !document.getElementById(id);
-    document.body.classList.add("page-mode");
-    document.body.classList.toggle("home-active", isHome);
-    [...pageSections, ...homeSections].forEach(section => section.classList.remove("page-active"));
-    (isHome ? homeSections : [document.getElementById(id)]).forEach(section => section?.classList.add("page-active"));
-    if (main) window.scrollTo({top:0,behavior:"instant"});
-  }
-  showPage(window.location.hash);
-  window.addEventListener("hashchange", () => showPage(window.location.hash));
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector("#main-nav");
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Abrir menu");
-    }));
-  }
-
-
+  // Navegação centralizada em navigation.js para evitar eventos duplicados.
   // Fotos da Aoom na página inicial: alternância automática entre as imagens do perfil.
   const aoomHomePhoto = document.querySelector("#aoom-home-photo");
   if (aoomHomePhoto) {
