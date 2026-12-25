@@ -719,11 +719,12 @@
   const initialDate=new Date();
   const initialDateKey=[initialDate.getFullYear(),String(initialDate.getMonth()+1).padStart(2,"0"),String(initialDate.getDate()).padStart(2,"0")].join("-");
   let cursor=new Date(initialDate.getFullYear(),initialDate.getMonth(),1),selected=initialDateKey,view="month",filter="all";
+  const hiddenHolidayCountries=new Set();
   const lang=()=>copy[document.documentElement.lang==="pt-BR"?"pt":document.documentElement.lang]||copy.pt;
   const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
   const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
   const sameMonth=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
-  const visible=()=>events.filter(e=>filter==="all"||e.groups.includes(filter));
+  const visible=()=>events.filter(e=>(filter==="all"||e.groups.includes(filter))&&!(e.holiday&&hiddenHolidayCountries.has(e.holidayCountry)));
   const fmtDate=(s,opts={weekday:"long",day:"numeric",month:"long",year:"numeric"})=>parse(s).toLocaleDateString(document.documentElement.lang==="th"?"th-TH":document.documentElement.lang==="es"?"es-ES":document.documentElement.lang==="en"?"en-GB":"pt-BR",opts);
   const timeLabel=e=>{
     if(!e.time)return "";
@@ -833,7 +834,7 @@
     renderAgendaTimeline();
     $("calendar-today").textContent=lang().today;
     document.querySelectorAll("[data-calendar-view]").forEach(b=>{b.classList.toggle("active",b.dataset.calendarView===view);b.setAttribute("aria-label",({month:lang().monthView,week:lang().weekView,list:lang().listView})[b.dataset.calendarView]);b.textContent=lang()[b.dataset.calendarView];});
-    document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.classList.toggle("active",b.dataset.calendarFilter===filter));
+    document.querySelectorAll("[data-calendar-filter]").forEach(b=>{const key=b.dataset.calendarFilter,isHoliday=key==="holiday-br"||key==="holiday-th";b.classList.toggle("active",isHoliday?hiddenHolidayCountries.has(key==="holiday-br"?"br":"th"):key===filter);b.setAttribute("aria-pressed",String(isHoliday?hiddenHolidayCountries.has(key==="holiday-br"?"br":"th"):key===filter));});
     if(view==="month")renderMonth();else if(view==="week")renderWeek();else renderList();
     renderAgenda();
   };
@@ -842,7 +843,9 @@
   $("calendar-today").addEventListener("click",()=>{const d=new Date();selected=key(d);cursor=new Date(d.getFullYear(),d.getMonth(),1);render();});
   document.querySelectorAll("[data-calendar-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.calendarView;render();}));
   document.querySelectorAll("[data-calendar-filter]").forEach(b=>b.addEventListener("click",()=>{
-    filter=b.dataset.calendarFilter;
+    const chosen=b.dataset.calendarFilter;
+    if(chosen==="holiday-br"||chosen==="holiday-th"){const country=chosen==="holiday-br"?"br":"th";if(hiddenHolidayCountries.has(country))hiddenHolidayCountries.delete(country);else hiddenHolidayCountries.add(country);}
+    else filter=chosen;
     const inMonth=visible().filter(e=>sameMonth(parse(e.date),cursor)).sort((a,b)=>a.date.localeCompare(b.date));
     if(!dayEvents(selected).length && inMonth.length) selected=inMonth[0].date;
     else if(!dayEvents(selected).length && !inMonth.length){
