@@ -146,7 +146,6 @@
 
   const workSearch = document.querySelector("#work-search");
   const workCards = [...document.querySelectorAll(".work-card")].sort((a,b) => {
-    const releaseDate = card => card.dataset.date || ((a.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
     const dateA = a.dataset.date || ((a.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
     const dateB = b.dataset.date || ((b.querySelector(".art-label")?.textContent.trim().match(/\d{4}/)?.[0] || "0000") + "-01-01");
     return dateA.localeCompare(dateB);
