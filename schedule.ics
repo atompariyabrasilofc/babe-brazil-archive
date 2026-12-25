@@ -1182,6 +1182,15 @@ LOCATION:MGI Hall\, Bravo BKK
 DESCRIPTION:A partir das 10h\, conforme a agenda oficial. Horário informado na Tailândia (UTC+7).
 END:VEVENT
 BEGIN:VEVENT
+UID:2025-12-22-aoomtwp-live-tiktok-the-ritz@babebrazilarchive.github.io
+DTSTAMP:20261225T160000Z
+DTSTART:20251222T130000Z
+DTEND:20251222T140000Z
+SUMMARY:Aoomtwp Live no TikTok
+LOCATION:The Ritz
+DESCRIPTION:Compromisso solo da Aoom. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-05-01-5-live-7th-street@babebrazilarchive.github.io
 DTSTAMP:20261225T120000Z
 DTSTART:20260501T123000Z
