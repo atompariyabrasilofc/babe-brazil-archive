@@ -1139,4 +1139,91 @@ SUMMARY:Véspera de Ano-Novo
 LOCATION:Tailândia
 DESCRIPTION:Feriado público nacional da Tailândia.\nParticipantes: 🇹🇭
 END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-11-0-live-kathy-labz@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20251211T130000Z
+DTEND:20251211T140000Z
+SUMMARY:Live · Kathy Labz
+LOCATION:Kathy Labz
+DESCRIPTION:Live com Kathy Labz. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-19-1-private-event-atipa-fashion-show@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20251219
+DTEND;VALUE=DATE:20251220
+SUMMARY:Private Event · Atipa Fashion Show
+LOCATION:Evento privado
+DESCRIPTION:Evento privado. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-19-2-live-atipa@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20251219T110000Z
+DTEND:20251219T123000Z
+SUMMARY:Live · Atipa
+LOCATION:Atipa
+DESCRIPTION:Live com Atipa. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-20-3-grand-sport-day-2025-party-concert@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20251220T030000Z
+SUMMARY:Grand Sport Day 2025 & Party Concert
+LOCATION:MGI Hall\, Bravo BKK
+DESCRIPTION:A partir das 10h\, conforme a agenda oficial. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-12-21-4-open-house-mgi@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20251221T030000Z
+SUMMARY:Open House MGI
+LOCATION:MGI Hall\, Bravo BKK
+DESCRIPTION:A partir das 10h\, conforme a agenda oficial. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-01-5-live-7th-street@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20260501T123000Z
+DTEND:20260501T133000Z
+SUMMARY:Live · 7th Street
+LOCATION:7th Street
+DESCRIPTION:Live. Horário informado na Tailândia. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-14-6-kazz-awards-2026@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20260514T100000Z
+SUMMARY:Kazz Awards 2026
+LOCATION:BITEC Bangna
+DESCRIPTION:A partir das 17h. A arte informa que fãs podem participar. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-18-7-charlotte-tilbury-pillow-talk@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART:20260518T070000Z
+DTEND:20260518T080000Z
+SUMMARY:Charlotte Tilbury · Pillow Talk
+LOCATION:CentralWorld\, Zone Beacon 3
+DESCRIPTION:A arte informa que fãs podem participar. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-16-8-fitting-under-her-rules-the-series@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20260616
+DTEND;VALUE=DATE:20260617
+SUMMARY:Fitting · Under Her Rules The Series
+LOCATION:Não informado
+DESCRIPTION:Fitting da série. Local e horário não divulgados na arte. Horário informado na Tailândia (UTC+7).
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-25-9-private-shooting-vlog-@babebrazilarchive.github.io
+DTSTAMP:20261225T120000Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260626
+SUMMARY:Private Shooting (Vlog)
+LOCATION:Não informado
+DESCRIPTION:Sessão privada. Local e horário não divulgados na arte. Horário informado na Tailândia (UTC+7).
+END:VEVENT
 END:VCALENDAR
