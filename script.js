@@ -399,6 +399,22 @@
   updateActive(value);
  });
  originalButtons.forEach(button=>button.addEventListener("click",()=>goToYear(button.textContent.trim())));
+ // No celular, também permite avançar/voltar com um gesto horizontal sobre o cartão.
+ let swipeStart=null;
+ viewport.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse" || event.target.closest("a,button,input,select"))return;
+  swipeStart={x:event.clientX,y:event.clientY};
+ },{passive:true});
+ viewport.addEventListener("pointerup",event=>{
+  if(!swipeStart)return;
+  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
+  swipeStart=null;
+  if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.25)return;
+  const currentIndex=eras.findIndex(era=>era.dataset.year===eras[Math.round((Number(range.value)||0)/Math.max(1,distance)*(eras.length-1))]?.dataset.year);
+  const nextIndex=Math.max(0,Math.min(eras.length-1,currentIndex+(dx<0?1:-1)));
+  goToYear(eras[nextIndex]?.dataset.year);
+ },{passive:true});
+ viewport.addEventListener("pointercancel",()=>{swipeStart=null;},{passive:true});
  orderSelect.addEventListener("change",()=>{
   const ordered=orderSelect.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));
   eras=ordered;
