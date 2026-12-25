@@ -431,7 +431,9 @@
  if(!viewport||!track||!range||!nav||!orderSelect)return;
  const originalEras=Array.from(track.querySelectorAll(".timeline-era"));
  const originalButtons=Array.from(nav.querySelectorAll("[data-era-index]"));
- let eras=originalEras.slice();
+ let eras=originalEras.slice().reverse();
+ orderSelect.value="desc";
+ eras.forEach(era=>track.appendChild(era));
  let distance=0;
  const yearOf=era=>era.dataset.year;
  const firstEraForYear=year=>eras.findIndex(era=>yearOf(era)===year);
