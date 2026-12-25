@@ -268,8 +268,16 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .timeline-progress-line{height:2px;background:var(--line);flex:1;overflow:hidden}
 .timeline-progress-line i{display:block;width:0;height:100%;background:var(--gold)}
 @media(max-width:700px){
- .timeline-scroll{height:700vh;margin-left:-22px;margin-right:-22px}
- .timeline-viewport{top:72px;height:calc(100svh - 92px);min-height:490px}
+ /* No celular, a barra precisa ficar logo abaixo dos cartões, sem um espaço vertical gigante. */
+ .timeline-scroll{height:auto;margin-left:-22px;margin-right:-22px}
+ .timeline-viewport{top:auto;height:clamp(620px,calc(100svh - 170px),760px);min-height:620px;touch-action:pan-y}
+ .timeline-slider-wrap{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin:18px 4px 0;padding:12px 4px 18px}
+ .timeline-range{display:block;min-height:18px;padding:0;touch-action:pan-y}
+ .timeline-range::-webkit-slider-thumb{width:54px;height:54px}
+ .timeline-range::-moz-range-thumb{width:54px;height:54px}
+ .timeline-range-hint{white-space:normal;max-width:112px;font-size:9px;line-height:1.35}
+ .timeline-progress{padding-top:10px}
+
  .timeline-era{grid-template-columns:1fr;grid-template-rows:auto minmax(170px,1fr);gap:8px;padding:22px 24px}
   .timeline-boon-mascot{width:clamp(112px,34vw,158px);right:8px;bottom:5px}
  .timeline-era:after{inset:10px}
