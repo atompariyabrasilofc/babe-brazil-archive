@@ -158,7 +158,8 @@
     const query = (workSearch?.value || "").trim().toLocaleLowerCase("pt-BR");
     let visible = 0;
     workCards.forEach(card => {
-      const categoryMatch = activeFilter === "todos" || card.dataset.category === activeFilter;
+      const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
+      const categoryMatch = activeFilter === "todos" || categories.includes(activeFilter);
       const textMatch = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("pt-BR").includes(query);
       const show = categoryMatch && textMatch;
       card.hidden = !show;
