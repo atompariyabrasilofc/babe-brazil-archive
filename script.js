@@ -569,6 +569,17 @@
   const root=document.getElementById("events-calendar");
   if(!root)return;
   const events=[
+    {date:"2025-12-11",title:"Live · Kathy Labz",time:"20:00",end:"21:00",place:"Kathy Labz",groups:["aoom"],people:"🌷",note:"Live com Kathy Labz. Horário informado na Tailândia.",timeNote:""},
+    {date:"2025-12-19",title:"Private Event · Atipa Fashion Show",time:"",end:"",place:"Evento privado",groups:["aoom"],people:"🌷",note:"Evento privado.",timeNote:""},
+    {date:"2025-12-19",title:"Live · Atipa",time:"18:00",end:"19:30",place:"Atipa",groups:["aoom"],people:"🌷",note:"Live com Atipa. Horário informado na Tailândia.",timeNote:""},
+    {date:"2025-12-20",title:"Grand Sport Day 2025 & Party Concert",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A partir das 10h, conforme a agenda oficial.",timeNote:""},
+    {date:"2025-12-21",title:"Open House MGI",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A partir das 10h, conforme a agenda oficial.",timeNote:""},
+    {date:"2026-05-01",title:"Live · 7th Street",time:"19:30",end:"20:30",place:"7th Street",groups:["aoom"],people:"🌷",note:"Live. Horário informado na Tailândia.",timeNote:""},
+    {date:"2026-05-14",title:"Kazz Awards 2026",time:"17:00",end:"",place:"BITEC Bangna",groups:["aoom"],people:"🌷",note:"A partir das 17h. A arte informa que fãs podem participar.",timeNote:""},
+    {date:"2026-05-18",title:"Charlotte Tilbury · Pillow Talk",time:"14:00",end:"15:00",place:"CentralWorld, Zone Beacon 3",groups:["aoom"],people:"🌷",note:"A arte informa que fãs podem participar.",timeNote:""},
+    {date:"2026-06-16",title:"Fitting · Under Her Rules The Series",time:"",end:"",place:"Não informado",groups:["aoom"],people:"🌷",note:"Fitting da série. Local e horário não divulgados na arte.",timeNote:""},
+    {date:"2026-06-25",title:"Private Shooting (Vlog)",time:"",end:"",place:"Não informado",groups:["aoom"],people:"🌷",note:"Sessão privada. Local e horário não divulgados na arte.",timeNote:""},
+
     {date:"2026-08-02",title:"Home Sweet Home · MeenBabe",time:"18:30",end:"",place:"Chapter Market, Sukhumvit 26",groups:["aoom","couple"],people:"🌷🌻",note:"Evento aberto para fãs; é permitido comparecer para apoiar as artistas.",timeNote:""},
     {date:"2026-08-05",title:"Cerimônia de bênção · Under Her Rules",time:"09:00",end:"",place:"CentralWorld",groups:["aoom","couple"],people:"🌷🌻",note:"É permitido comparecer para apoiar as artistas.",timeNote:""},
     {date:"2026-08-06",title:"Gravação · Under Her Rules",time:"",end:"",place:"Gravação",groups:["aoom","couple"],people:"🌷🌻",note:"Gravação privada. Não é permitido comparecer para apoiar as artistas.",timeNote:""},
