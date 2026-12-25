@@ -574,6 +574,7 @@
     {date:"2025-12-19",title:"Live · Atipa",time:"18:00",end:"19:30",place:"Atipa",groups:["aoom"],people:"🌷",note:"Live com Atipa. Horário informado na Tailândia.",timeNote:""},
     {date:"2025-12-20",title:"Grand Sport Day 2025 & Party Concert",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A partir das 10h, conforme a agenda oficial.",timeNote:""},
     {date:"2025-12-21",title:"Open House MGI",time:"10:00",end:"",place:"MGI Hall, Bravo BKK",groups:["aoom"],people:"🌷",note:"A partir das 10h, conforme a agenda oficial.",timeNote:""},
+    {date:"2025-12-22",title:"Aoomtwp Live no TikTok",time:"20:00",end:"21:00",place:"The Ritz",groups:["aoom"],people:"🌷",note:"Compromisso solo da Aoom. Horário informado na Tailândia.",timeNote:""},
     {date:"2026-05-01",title:"Live · 7th Street",time:"19:30",end:"20:30",place:"7th Street",groups:["aoom"],people:"🌷",note:"Live. Horário informado na Tailândia.",timeNote:""},
     {date:"2026-05-14",title:"Kazz Awards 2026",time:"17:00",end:"",place:"BITEC Bangna",groups:["aoom"],people:"🌷",note:"A partir das 17h. A arte informa que fãs podem participar.",timeNote:""},
     {date:"2026-05-18",title:"Charlotte Tilbury · Pillow Talk",time:"14:00",end:"15:00",place:"CentralWorld, Zone Beacon 3",groups:["aoom"],people:"🌷",note:"A arte informa que fãs podem participar.",timeNote:""},
