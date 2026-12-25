@@ -610,3 +610,8 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .era-copy li .event-photo-gallery{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;max-width:100%}
 .era-copy li .event-photo-gallery img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid rgba(228,196,180,.55);box-shadow:0 5px 18px rgba(0,0,0,.22)}
 @media(max-width:700px){.era-copy li .event-photo-gallery{gap:5px}.era-copy li .event-photo-gallery img{width:58px;height:58px}}
+
+
+/* Correção definitiva da navegação: somente a página ativa fica visível. */
+body.page-mode main>section:not(.page-active){display:none!important}
+body.page-mode main>section.page-active{display:block!important}
