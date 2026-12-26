@@ -1,0 +1,46 @@
+/* Babe Maze — jogo e autenticação */
+.babe-maze-shelf .maze-object{background:radial-gradient(circle,#f7d7d8,#b87988);color:#542c3b;font-size:46px}
+.babe-maze-dialog{width:min(960px,96vw);max-width:960px;max-height:92vh;overflow:auto;background:#151116;color:#f8eeee;border:1px solid #b98a83;border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 24px 90px #000b}
+.babe-maze-dialog::backdrop{background:#09070acc;backdrop-filter:blur(5px)}
+.babe-maze-dialog #babe-maze-title{font:500 clamp(32px,5vw,48px) var(--serif);color:#f2d5cf;margin:4px 0 18px}
+.maze-auth{max-width:460px;margin:0 auto;padding:10px 0 18px}
+.maze-auth>p{color:#cbb9bd;font-size:13px}
+.maze-auth-tabs{display:flex;gap:8px;margin:20px 0}
+.maze-auth-tabs button,.maze-google,.maze-game-actions button,.maze-playerbar button,.maze-skin-choice,.maze-controls button{background:#261d25;border:1px solid #73515e;color:#f7e9e8;border-radius:9px;padding:10px 14px;cursor:pointer}
+.maze-auth-tabs button.active{background:#754657;border-color:#d6a6a2}
+#maze-auth-form{display:grid;gap:12px}
+#maze-auth-form label{display:grid;gap:5px;font-size:12px;color:#dfc9cb}
+#maze-auth-form input{width:100%;background:#0f0c10;border:1px solid #684a57;border-radius:8px;color:white;padding:12px}
+.maze-primary{background:linear-gradient(110deg,#a66c79,#d3a58e)!important;color:#21141a!important;border:0!important;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}
+.maze-google{width:100%;margin-top:10px}
+#maze-auth-message,#maze-game-message{min-height:22px;color:#e6b8ad;font-size:12px}
+.maze-playerbar,.maze-stats,.maze-game-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.maze-playerbar{margin-bottom:10px;color:#e9c7c2;font-size:13px}
+.maze-stats{justify-content:flex-start;margin:10px 0 14px}
+.maze-stats span{background:#241b24;border:1px solid #624553;padding:7px 12px;border-radius:8px;color:#cdb8bd;font-size:12px}
+.maze-stats b{color:#f7d9ce;margin-left:5px}
+.maze-canvas-wrap{width:100%;background:#0b090d;border:1px solid #8e6674;border-radius:12px;overflow:hidden}
+#maze-canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain;touch-action:none}
+.maze-game-actions{justify-content:center;margin:14px 0}
+.maze-controls{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,45px);justify-content:center;gap:5px;margin:12px auto}
+.maze-controls button{font-size:20px;padding:4px;touch-action:manipulation}
+.maze-controls button[data-dir=up]{grid-column:2;grid-row:1}
+.maze-controls button[data-dir=left]{grid-column:1;grid-row:2}
+.maze-controls button[data-dir=down]{grid-column:2;grid-row:2}
+.maze-controls button[data-dir=right]{grid-column:3;grid-row:2}
+.maze-skins,.maze-powers,.maze-ranking{border-top:1px solid #493641;padding:14px 0;margin-top:12px}
+.maze-skins>strong,.maze-powers>strong{display:block;color:#e9c6bd;margin-bottom:8px}
+#maze-skin-list{display:flex;flex-wrap:wrap;gap:8px}
+.maze-skin-choice{display:grid;justify-items:center;gap:4px;min-width:72px;font-size:10px}
+.maze-skin-choice img{width:48px;height:48px;object-fit:contain}
+.maze-skin-choice.selected{border-color:#e8b9aa;background:#573a48}
+.maze-skin-choice:disabled{opacity:.35;cursor:not-allowed}
+.maze-skins small{display:block;color:#aa969c;margin-top:8px;font-size:11px}
+.maze-powers{display:flex;gap:8px;flex-wrap:wrap}
+.maze-powers strong{width:100%}
+.maze-powers span{font-size:11px;color:#ddc4c7;background:#211a22;padding:5px 8px;border-radius:7px}
+.maze-ranking h4{font:500 23px var(--serif);color:#e9c6bd;margin:0 0 8px}
+#maze-ranking-list{padding-left:22px;color:#e4c9c9;font-size:12px}
+#maze-ranking-list li{padding:4px 0}
+#maze-ranking-list b{color:#f3d4c8}
+@media(max-width:600px){.babe-maze-dialog{width:98vw;padding:15px;border-radius:12px}.maze-game-actions button{font-size:11px;padding:10px}.maze-controls{grid-template-columns:repeat(3,48px)}.maze-canvas-wrap{border-radius:8px}#maze-canvas{max-height:42vh}}
