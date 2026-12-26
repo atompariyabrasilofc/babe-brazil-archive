@@ -6,7 +6,6 @@
   puzzle:["Quebra-cabeça Babe","Monte a imagem peça por peça e escolha seu nível de dificuldade.","▧"],
   adventure:["Aventura do BoonBoem","Ajude BoonBoem a coletar tulipas, girassóis e estrelas pelo caminho.","🌷"],
   pet:["Cuide do BoonBoem","Alimente, dê carinho, brinque e acompanhe o humor do seu mascote.","🐈‍⬛"],
-  music:["BoonBoem Music","Acerte as notas no ritmo da música e faça a maior pontuação.","♫"],
   silhouette:["Desafio das Silhuetas","Observe a silhueta e descubra quem ou o que está escondido.","?"]
  };
  document.querySelectorAll(".shelf-game").forEach(button=>button.addEventListener("click",()=>{
