@@ -73,13 +73,13 @@ async function ensureProfile(){
   let nickname=user.user_metadata?.nickname;
   if(!nickname){nickname=window.prompt("Escolha seu apelido no Babe Maze (3 a 20 caracteres):");}
   if(!nickname){showAuth();setAuthMessage("Escolha um apelido para concluir seu cadastro.");return false;}
-  const {data:created,error:createError}=await supabase.from("player_profiles").insert({user_id:user.id,nickname:nickname.trim()}).select().single();
+  const {data:created,error:createError}=await supabase.from("player_profiles").upsert({user_id:user.id,nickname:nickname.trim()},{onConflict:"user_id"}).select().single();
   if(createError)throw createError;profile=created;
  }else profile=data;
  const {data:prog,error:progError}=await supabase.from("player_progress").select("*").eq("user_id",user.id).maybeSingle();
  if(progError)throw progError;
  if(!prog){
-  const {data:created,error:createError}=await supabase.from("player_progress").insert({user_id:user.id}).select().single();
+  const {data:created,error:createError}=await supabase.from("player_progress").upsert({user_id:user.id},{onConflict:"user_id"}).select().single();
   if(createError)throw createError;progress=created;
  }else progress=prog;
  level=Math.max(1,progress.highest_level||1);
@@ -233,7 +233,7 @@ let direction={x:0,y:0};
 function moveDirection(){if(direction.x||direction.y)move(direction.x,direction.y);}
 function startGame(){
  if(running){paused=false;draw();return;}
- score=0;lives=3;level=1;gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
+ score=0;lives=3;level=Math.max(1,progress?.highest_level||1);gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
  if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Use as setas ou WASD. Colete os pontos e fuja dos três perseguidores!");
 }
 function stopGame(){running=false;paused=false;if(interval)clearInterval(interval);interval=null;draw();}
