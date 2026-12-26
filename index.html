@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261226-1">\n  <link rel="stylesheet" href="babe-maze.css?v=20261226-1">
+  <link rel="stylesheet" href="puzzle.css?v=20261226-1">
 </head>
 <body class="page-mode home-active">
 <header class="site-header">
@@ -231,7 +232,7 @@
           <div class="shelf-label">♡ BABE PLAYROOM ♡</div>
           <div class="shelf-games">
             <button class="shelf-game" type="button" data-game="memory"><span class="game-object memory-object">♡<b>♡</b></span><strong>Memória de Fã</strong><small>Encontre os pares</small></button>
-            <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object">▧</span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
+            <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object">🧩</span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
             <button class="shelf-game" type="button" data-game="adventure"><span class="game-object adventure-object"><img src="assets/Canal%20MeenBabe.png" alt="Logo Babe Brasil" draggable="false"></span><strong>Aventura do BoonBoem</strong><small>Uma jornada divertida</small></button>
             <button class="shelf-game" type="button" data-game="pet"><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><strong>Cuide do BoonBoem</strong><small>Seu mascote virtual</small></button>
             <button class="shelf-game babe-maze-shelf" type="button" data-game="babe-maze"><span class="game-object maze-object">♡</span><strong>Babe Maze</strong><small>Ajude Aoom no labirinto</small></button>
@@ -246,6 +247,10 @@
       <div class="playroom-mascot"><img src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false"><span>Vamos brincar?</span></div>
     </div>
     <p class="playroom-hint">Toque em um jogo na prateleira para abrir. O quarto tem movimento suave e se adapta à tela do celular.</p>
+    <dialog class="puzzle-dialog" id="puzzle-dialog" aria-labelledby="puzzle-title"><button class="game-dialog-close" type="button" aria-label="Fechar">×</button><div id="puzzle-app">
+<section id="puzzle-setup"><p class="eyebrow">BABE PLAYROOM · SPIDER PACIÊNCIA</p><h3 id="puzzle-title">Quebra-cabeça Babe</h3><p class="puzzle-lead">Escolha a quantidade de naipes e as fotos. Organize as sequências do Rei ao Ás para revelar as imagens.</p>
+<div class="puzzle-mode-row"><button class="puzzle-mode active" type="button" data-puzzle-mode="1">Fácil · 1 naipe</button><button class="puzzle-mode" type="button" data-puzzle-mode="2">Médio · 2 naipes</button><button class="puzzle-mode" type="button" data-puzzle-mode="4">Difícil · 4 naipes</button></div><div id="puzzle-categories" class="puzzle-categories"></div><p class="puzzle-selection-count" id="puzzle-selection-count">0 / 1 imagem(ns) escolhida(s)</p><div class="puzzle-gallery" id="puzzle-gallery"></div><button class="puzzle-start" id="puzzle-start" type="button" disabled>Escolha 1 imagem</button></section>
+<section id="puzzle-board-wrap" hidden><p class="eyebrow">BABE PLAYROOM · MESA DE JOGO</p><h3>Spider Babe</h3><div class="puzzle-stats"><span class="puzzle-stat">Movimentos <b id="puzzle-moves">0</b></span><span class="puzzle-stat">Tentativas de encaixe <b id="puzzle-attempts">0</b></span><span class="puzzle-stat">Sequências <b id="puzzle-completed">0/8</b></span><span class="puzzle-stat">Reserva <b id="puzzle-stock-count">50</b></span></div><div class="puzzle-toolbar"><button class="puzzle-action" id="puzzle-deal" type="button">Distribuir cartas</button><button class="puzzle-action" id="puzzle-undo" type="button">Desfazer</button><button class="puzzle-action" id="puzzle-new" type="button">Escolher outras fotos</button></div><p class="puzzle-message" id="puzzle-message" aria-live="polite">Toque em uma sequência e depois na coluna de destino. No computador, também é possível arrastar.</p><div class="puzzle-board-scroll"><div class="puzzle-columns" id="puzzle-columns"></div></div><div class="puzzle-win" id="puzzle-win" hidden><strong>Parabéns!</strong><p id="puzzle-win-summary"></p></div></section></div></dialog>
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
       <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
       <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
@@ -477,7 +482,8 @@
 </aside>
 <script src="script.js?v=20261225-8"></script>
 <script src="navigation.js?v=20261225-3"></script>
-<script src="games.js?v=20261226-2"></script>
+<script src="games.js?v=20261226-3"></script>
+<script src="puzzle.js?v=20261226-1"></script>
 <script type="module" src="babe-maze.js?v=20261226-1"></script>
 </body>
 </html>
