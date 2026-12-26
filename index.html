@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261226-1">\n  <link rel="stylesheet" href="babe-maze.css?v=20261226-1">
+  <link rel="stylesheet" href="styles.css?v=20261226-1">\n  <link rel="stylesheet" href="babe-maze.css?v=20261226-2">
   <link rel="stylesheet" href="puzzle.css?v=20261226-1">
 </head>
 <body class="page-mode home-active">
@@ -263,20 +263,9 @@
       <button class="game-dialog-close" id="babe-maze-close" type="button" aria-label="Fechar">×</button>
       <div id="babe-maze-app">
         <p class="eyebrow">BABE PLAYROOM · JOGO 07</p><h3 id="babe-maze-title">Babe Maze</h3>
-        <div id="maze-auth" class="maze-auth">
-          <p>Entre na sua conta para salvar suas skins, seu progresso e competir no ranking.</p>
-          <div class="maze-auth-tabs"><button type="button" data-auth-tab="login" class="active">Entrar</button><button type="button" data-auth-tab="signup">Criar conta</button></div>
-          <form id="maze-auth-form">
-            <label id="maze-nickname-wrap" hidden>Apelido <input id="maze-nickname" maxlength="20" minlength="3" autocomplete="nickname" placeholder="Seu apelido no jogo"></label>
-            <label>E-mail <input id="maze-email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
-            <label>Senha <input id="maze-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label>
-            <button class="maze-primary" type="submit" id="maze-auth-submit">Entrar</button>
-          </form>
-          <button type="button" class="maze-google" id="maze-google">Continuar com Google</button>
-          <p id="maze-auth-message" role="status" aria-live="polite"></p>
-        </div>
-        <div id="maze-game-area" hidden>
-          <div class="maze-playerbar"><span id="maze-player-name"></span><button id="maze-logout" type="button">Sair</button></div>
+        <div id="maze-game-area">
+          <div class="maze-playerbar"><span id="maze-player-name">Modo visitante</span></div>
+          <form id="maze-nickname-form" class="maze-nickname-form"><label for="maze-nickname">Nome de usuário <small>opcional · para aparecer no ranking</small></label><div class="maze-nickname-row"><input id="maze-nickname" maxlength="20" minlength="3" autocomplete="nickname" placeholder="Escolha um nome (3 a 20 caracteres)"><button class="maze-primary" type="submit">Participar do ranking</button></div><p id="maze-nickname-message" role="status" aria-live="polite">Você pode jogar sem informar um nome.</p></form>
           <div class="maze-stats"><span>Pontos <b id="maze-score">0</b></span><span>Nível <b id="maze-level">1</b></span><span>Vidas <b id="maze-lives">♥♥♥</b></span></div>
           <div class="maze-canvas-wrap"><canvas id="maze-canvas" width="680" height="520" aria-label="Labirinto do Babe Maze"></canvas></div>
           <div class="maze-game-actions"><button id="maze-start" class="maze-primary" type="button">Começar partida</button><button id="maze-pause" type="button">Pausar</button><button id="maze-restart" type="button">Recomeçar</button></div>
