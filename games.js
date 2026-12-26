@@ -1,0 +1,21 @@
+(() => {
+ const dialog=document.getElementById("game-dialog");
+ if(!dialog)return;
+ const games={
+  memory:["Memória de Fã","Encontre os pares de cartas com Aoom, Meena e BoonBoem.","♡"],
+  puzzle:["Quebra-cabeça Babe","Monte a imagem peça por peça e escolha seu nível de dificuldade.","▧"],
+  adventure:["Aventura do BoonBoem","Ajude BoonBoem a coletar pêssegos, estrelas e corações pelo caminho.","🍑"],
+  pet:["Cuide do BoonBoem","Alimente, dê carinho, brinque e acompanhe o humor do seu mascote.","🍑"],
+  music:["BoonBoem Music","Acerte as notas no ritmo da música e faça a maior pontuação.","♫"],
+  silhouette:["Desafio das Silhuetas","Observe a silhueta e descubra quem ou o que está escondido.","?"]
+ };
+ document.querySelectorAll(".shelf-game").forEach(button=>button.addEventListener("click",()=>{
+  const game=games[button.dataset.game];if(!game)return;
+  document.getElementById("game-dialog-title").textContent=game[0];
+  document.getElementById("game-dialog-copy").textContent=game[1];
+  document.getElementById("game-dialog-art").textContent=game[2];
+  dialog.showModal();
+ }));
+ dialog.querySelector(".game-dialog-close").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+})();
