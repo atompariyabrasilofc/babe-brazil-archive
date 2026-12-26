@@ -9,6 +9,10 @@
   silhouette:["Desafio das Silhuetas","Observe a silhueta e descubra quem ou o que está escondido.","?"]
  };
  document.querySelectorAll(".shelf-game").forEach(button=>button.addEventListener("click",()=>{
+  if(button.dataset.game==="puzzle"){
+   window.dispatchEvent(new CustomEvent("babe-puzzle:open"));
+   return;
+  }
   if(button.dataset.game==="babe-maze"){
    document.getElementById("babe-maze-dialog")?.showModal();
    window.dispatchEvent(new CustomEvent("babe-maze:open"));
