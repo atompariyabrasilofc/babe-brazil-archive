@@ -234,7 +234,7 @@ function moveDirection(){if(direction.x||direction.y)move(direction.x,direction.
 function startGame(){
  if(running){paused=false;draw();return;}
  score=0;lives=3;level=Math.max(1,progress?.highest_level||1);gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
- if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Use as setas ou WASD. Colete os pontos e fuja dos três perseguidores!");
+ if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Deslize o dedo pelo labirinto para mover a Aoom. No computador, use as teclas direcionais ou WASD.");
 }
 function stopGame(){running=false;paused=false;if(interval)clearInterval(interval);interval=null;draw();}
 function completeLevel(){
@@ -245,7 +245,28 @@ function completeLevel(){
 $("maze-start").addEventListener("click",startGame);
 $("maze-pause").addEventListener("click",()=>{if(!running)return;paused=!paused;draw();});
 $("maze-restart").addEventListener("click",()=>{stopGame();startGame();});
-document.querySelectorAll(".maze-controls button").forEach(button=>button.addEventListener("pointerdown",event=>{event.preventDefault();const d=button.dataset.dir;direction=({up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}})[d];}));
+// Controle por gestos: um deslize no labirinto define a direção da Aoom.
+let swipeStart=null;
+if(canvas){
+ canvas.addEventListener("pointerdown",event=>{
+  if(!running||paused)return;
+  event.preventDefault();
+  swipeStart={x:event.clientX,y:event.clientY,pointerId:event.pointerId};
+  try{canvas.setPointerCapture(event.pointerId);}catch(_){}
+ });
+ canvas.addEventListener("pointerup",event=>{
+  if(!swipeStart||swipeStart.pointerId!==event.pointerId)return;
+  event.preventDefault();
+  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
+  swipeStart=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
+  if(Math.abs(dx)>Math.abs(dy))direction={x:dx>0?1:-1,y:0};
+  else direction={x:0,y:dy>0?1:-1};
+ });
+ const clearSwipe=()=>{swipeStart=null;};
+ canvas.addEventListener("pointercancel",clearSwipe);
+ canvas.addEventListener("lostpointercapture",clearSwipe);
+}
 window.addEventListener("keydown",event=>{
  const map={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};
  const next=map[event.key];if(next&&gameArea&&!gameArea.hidden){event.preventDefault();direction=next;}
