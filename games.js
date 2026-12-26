@@ -4,8 +4,8 @@
  const games={
   memory:["Memória de Fã","Encontre os pares de cartas com Aoom, Meena e BoonBoem.","♡"],
   puzzle:["Quebra-cabeça Babe","Monte a imagem peça por peça e escolha seu nível de dificuldade.","▧"],
-  adventure:["Aventura do BoonBoem","Ajude BoonBoem a coletar pêssegos, estrelas e corações pelo caminho.","🍑"],
-  pet:["Cuide do BoonBoem","Alimente, dê carinho, brinque e acompanhe o humor do seu mascote.","🍑"],
+  adventure:["Aventura do BoonBoem","Ajude BoonBoem a coletar tulipas, girassóis e estrelas pelo caminho.","🌷"],
+  pet:["Cuide do BoonBoem","Alimente, dê carinho, brinque e acompanhe o humor do seu mascote.","🐈‍⬛"],
   music:["BoonBoem Music","Acerte as notas no ritmo da música e faça a maior pontuação.","♫"],
   silhouette:["Desafio das Silhuetas","Observe a silhueta e descubra quem ou o que está escondido.","?"]
  };
