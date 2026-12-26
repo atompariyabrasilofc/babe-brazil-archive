@@ -665,3 +665,20 @@ body.page-mode main>section.page-active{display:block!important}
  .era-bubbles.has-dynamic-bubbles .bubble-dynamic:nth-child(5n){--photo-left:73%;--photo-top:60%;--photo-size:24%}
 }
 @media(prefers-reduced-motion:reduce){.era-bubbles.has-dynamic-bubbles .bubble-dynamic{animation:none}}
+
+
+/* Novas áreas: Armário da Moda e Estante da Fama */
+.fashion-closet-intro,.fame-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 38px;border:1px solid var(--line);background:linear-gradient(115deg,rgba(201,155,136,.09),rgba(255,255,255,.015));}
+.fashion-closet-intro h3,.fame-intro h3{font:500 clamp(25px,3vw,36px)/1.2 var(--serif);color:#f3e9e4;margin:8px 0 10px;}
+.fashion-closet-intro p:not(.eyebrow),.fame-intro p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--muted);max-width:620px;margin:0;}
+.fashion-hanger{width:92px;height:92px;flex:0 0 92px;border:1px solid rgba(201,155,136,.4);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font:400 52px var(--serif);}
+.fashion-empty-state{text-align:center;padding:54px 20px 24px;color:var(--muted);}
+.fashion-empty-state>span{display:block;color:var(--gold);font:32px var(--serif);margin-bottom:12px;}
+.fashion-empty-state p{font:500 20px var(--serif);color:#f3e9e4;margin:0 0 7px;}
+.fashion-empty-state small,.fame-shelf-caption{font-size:11px;color:var(--muted);}
+.fame-star{width:86px;height:86px;flex:0 0 86px;border:1px solid rgba(201,155,136,.4);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:42px;}
+.fame-shelf{max-width:760px;margin:44px auto 0;padding:12px 28px 0;}
+.fame-shelf-row{display:flex;align-items:flex-end;justify-content:space-around;gap:22px;min-height:78px;color:var(--gold-light);font-size:32px;}
+.fame-shelf-board{height:9px;background:linear-gradient(90deg,transparent,#9b7669 10%,#d0a995 50%,#9b7669 90%,transparent);box-shadow:0 8px 18px rgba(0,0,0,.28);border-radius:2px;}
+.fame-shelf-caption{text-align:center;padding:18px 10px 0;letter-spacing:.04em;}
+@media(max-width:640px){.fashion-closet-intro,.fame-intro{padding:25px 22px;gap:18px}.fashion-hanger,.fame-star{width:62px;height:62px;flex-basis:62px;font-size:32px}.fame-shelf{padding-inline:8px;margin-top:30px}.fame-shelf-row{min-height:58px;font-size:25px}}
