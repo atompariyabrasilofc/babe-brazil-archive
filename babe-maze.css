@@ -22,12 +22,8 @@
 .maze-canvas-wrap{width:100%;background:#0b090d;border:1px solid #8e6674;border-radius:12px;overflow:hidden}
 #maze-canvas{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain;touch-action:none}
 .maze-game-actions{justify-content:center;margin:14px 0}
-.maze-controls{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,45px);justify-content:center;gap:5px;margin:12px auto}
-.maze-controls button{font-size:20px;padding:4px;touch-action:manipulation}
-.maze-controls button[data-dir=up]{grid-column:2;grid-row:1}
-.maze-controls button[data-dir=left]{grid-column:1;grid-row:2}
-.maze-controls button[data-dir=down]{grid-column:2;grid-row:2}
-.maze-controls button[data-dir=right]{grid-column:3;grid-row:2}
+.maze-touch-hint{text-align:center;color:#d8b8bd;font-size:12px;margin:10px 0 4px;user-select:none}
+#maze-canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .maze-skins,.maze-powers,.maze-ranking{border-top:1px solid #493641;padding:14px 0;margin-top:12px}
 .maze-skins>strong,.maze-powers>strong{display:block;color:#e9c6bd;margin-bottom:8px}
 #maze-skin-list{display:flex;flex-wrap:wrap;gap:8px}
@@ -43,7 +39,7 @@
 #maze-ranking-list{padding-left:22px;color:#e4c9c9;font-size:12px}
 #maze-ranking-list li{padding:4px 0}
 #maze-ranking-list b{color:#f3d4c8}
-@media(max-width:600px){.babe-maze-dialog{width:98vw;padding:15px;border-radius:12px}.maze-game-actions button{font-size:11px;padding:10px}.maze-controls{grid-template-columns:repeat(3,48px)}.maze-canvas-wrap{border-radius:8px}#maze-canvas{max-height:42vh}}
+@media(max-width:600px){.babe-maze-dialog{width:98vw;padding:15px;border-radius:12px}.maze-game-actions button{font-size:11px;padding:10px}.maze-canvas-wrap{border-radius:8px}#maze-canvas{max-height:42vh}}
 
 /* Identidade Babe Brasil na decoração da Playroom */
 .adventure-object img{width:78%;height:78%;object-fit:contain;display:block}
