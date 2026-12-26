@@ -2,7 +2,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
 
 const SUPABASE_URL = "https://qqkgapwgtygovmvyttdd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_E90kC9anhVMDJGTzdOWbZg_t-sBXyO1";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
 
 const $ = (id) => document.getElementById(id);
 const authBox=$("maze-auth"), gameArea=$("maze-game-area"), authForm=$("maze-auth-form");
