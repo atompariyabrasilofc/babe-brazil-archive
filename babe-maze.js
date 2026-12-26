@@ -98,7 +98,7 @@ authForm.addEventListener("submit",async event=>{
   if(authMode==="signup"){
    const nickname=nicknameInput.value.trim();
    if(nickname.length<3||nickname.length>20)throw new Error("O apelido precisa ter de 3 a 20 caracteres.");
-   const {data,error}=await supabase.auth.signUp({email:emailInput.value.trim(),password:passwordInput.value,options:{data:{nickname}}});
+   const {data,error}=await supabase.auth.signUp({email:emailInput.value.trim(),password:passwordInput.value,options:{data:{nickname},emailRedirectTo:window.location.href.split("#")[0]}});
    if(error)throw error;
    if(!data.session){setAuthMessage("Cadastro iniciado! Confira seu e-mail para confirmar a conta e depois entre.");return;}
   }else{
