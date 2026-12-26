@@ -44,3 +44,8 @@
 #maze-ranking-list li{padding:4px 0}
 #maze-ranking-list b{color:#f3d4c8}
 @media(max-width:600px){.babe-maze-dialog{width:98vw;padding:15px;border-radius:12px}.maze-game-actions button{font-size:11px;padding:10px}.maze-controls{grid-template-columns:repeat(3,48px)}.maze-canvas-wrap{border-radius:8px}#maze-canvas{max-height:42vh}}
+
+/* Identidade Babe Brasil na decoração da Playroom */
+.adventure-object img{width:78%;height:78%;object-fit:contain;display:block}
+.playroom-plush.babe-playroom-logo{width:clamp(58px,8vw,92px);height:clamp(58px,8vw,92px);display:grid;place-items:center;filter:drop-shadow(0 8px 6px #0007);animation:plush-bob 3s ease-in-out infinite}
+.playroom-plush.babe-playroom-logo img{display:block;width:100%;height:100%;object-fit:contain}
