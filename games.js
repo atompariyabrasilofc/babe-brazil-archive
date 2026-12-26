@@ -10,6 +10,11 @@
   silhouette:["Desafio das Silhuetas","Observe a silhueta e descubra quem ou o que está escondido.","?"]
  };
  document.querySelectorAll(".shelf-game").forEach(button=>button.addEventListener("click",()=>{
+  if(button.dataset.game==="babe-maze"){
+   document.getElementById("babe-maze-dialog")?.showModal();
+   window.dispatchEvent(new CustomEvent("babe-maze:open"));
+   return;
+  }
   const game=games[button.dataset.game];if(!game)return;
   document.getElementById("game-dialog-title").textContent=game[0];
   document.getElementById("game-dialog-copy").textContent=game[1];
@@ -18,4 +23,7 @@
  }));
  dialog.querySelector(".game-dialog-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+ const mazeDialog=document.getElementById("babe-maze-dialog");
+ document.getElementById("babe-maze-close")?.addEventListener("click",()=>mazeDialog?.close());
+ mazeDialog?.addEventListener("click",event=>{if(event.target===mazeDialog)mazeDialog.close();});
 })();
