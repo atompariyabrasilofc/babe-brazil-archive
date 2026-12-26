@@ -235,6 +235,7 @@
             <button class="shelf-game" type="button" data-game="adventure"><span class="game-object adventure-object">🍑</span><strong>Aventura do BoonBoem</strong><small>Uma jornada divertida</small></button>
             <button class="shelf-game" type="button" data-game="pet"><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><strong>Cuide do BoonBoem</strong><small>Seu mascote virtual</small></button>
             <button class="shelf-game" type="button" data-game="music"><span class="game-object music-object">♫</span><strong>BoonBoem Music</strong><small>Sinta o ritmo</small></button>
+            <button class="shelf-game babe-maze-shelf" type="button" data-game="babe-maze"><span class="game-object maze-object">♡</span><strong>Babe Maze</strong><small>Ajude Aoom no labirinto</small></button>
             <button class="shelf-game" type="button" data-game="silhouette"><span class="game-object silhouette-object">?</span><strong>Desafio das Silhuetas</strong><small>Descubra quem é</small></button>
           </div>
           <div class="playroom-shelf-board"></div>
@@ -254,6 +255,35 @@
     </dialog>
   </section>
 
+    <dialog class="game-dialog babe-maze-dialog" id="babe-maze-dialog" aria-labelledby="babe-maze-title">
+      <button class="game-dialog-close" id="babe-maze-close" type="button" aria-label="Fechar">×</button>
+      <div id="babe-maze-app">
+        <p class="eyebrow">BABE PLAYROOM · JOGO 07</p><h3 id="babe-maze-title">Babe Maze</h3>
+        <div id="maze-auth" class="maze-auth">
+          <p>Entre na sua conta para salvar suas skins, seu progresso e competir no ranking.</p>
+          <div class="maze-auth-tabs"><button type="button" data-auth-tab="login" class="active">Entrar</button><button type="button" data-auth-tab="signup">Criar conta</button></div>
+          <form id="maze-auth-form">
+            <label id="maze-nickname-wrap" hidden>Apelido <input id="maze-nickname" maxlength="20" minlength="3" autocomplete="nickname" placeholder="Seu apelido no jogo"></label>
+            <label>E-mail <input id="maze-email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+            <label>Senha <input id="maze-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label>
+            <button class="maze-primary" type="submit" id="maze-auth-submit">Entrar</button>
+          </form>
+          <button type="button" class="maze-google" id="maze-google">Continuar com Google</button>
+          <p id="maze-auth-message" role="status" aria-live="polite"></p>
+        </div>
+        <div id="maze-game-area" hidden>
+          <div class="maze-playerbar"><span id="maze-player-name"></span><button id="maze-logout" type="button">Sair</button></div>
+          <div class="maze-stats"><span>Pontos <b id="maze-score">0</b></span><span>Nível <b id="maze-level">1</b></span><span>Vidas <b id="maze-lives">♥♥♥</b></span></div>
+          <div class="maze-canvas-wrap"><canvas id="maze-canvas" width="680" height="520" aria-label="Labirinto do Babe Maze"></canvas></div>
+          <div class="maze-game-actions"><button id="maze-start" class="maze-primary" type="button">Começar partida</button><button id="maze-pause" type="button">Pausar</button><button id="maze-restart" type="button">Recomeçar</button></div>
+          <div class="maze-controls" aria-label="Controles direcionais"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+          <div class="maze-skins"><strong>Skins da Aoom</strong><div id="maze-skin-list"></div><small>Uma nova skin é desbloqueada a cada 2 níveis concluídos.</small></div>
+          <div class="maze-powers"><strong>Poderes</strong><span>♡ Babe Heart</span><span>⚡ Supervelocidade</span><span>🍵 Poção Machat</span><span>✦ Stop</span><span>★ Booster</span><span>◎ Portal Mágico</span><span>◷ Slow</span></div>
+          <div class="maze-ranking"><h4>Ranking global</h4><ol id="maze-ranking-list"><li>Carregando ranking…</li></ol></div>
+          <p id="maze-game-message" role="status" aria-live="polite">Escolha sua skin e comece a jogar.</p>
+        </div>
+      </div>
+    </dialog>
   <section class="section-shell dictionary-section" id="dicionario">
     <div class="section-heading"><div><p class="eyebrow">EXPRESSÕES · REFERÊNCIAS · CONTEXTO</p><h2>Dicionário</h2><p class="section-lead">Um espaço para explicar termos, nomes e referências que aparecem nos conteúdos arquivados.</p></div></div>
     <label class="search-box dictionary-search"><span aria-hidden="true">⌕</span><input id="dictionary-search" type="search" placeholder="Buscar uma expressão..." autocomplete="off"></label>
@@ -448,6 +478,7 @@
 </aside>
 <script src="script.js?v=20261225-8"></script>
 <script src="navigation.js?v=20261225-3"></script>
-<script src="games.js?v=20261226-1"></script>
+<script src="games.js?v=20261226-2"></script>
+<script type="module" src="babe-maze.js?v=20261226-1"></script>
 </body>
 </html>
