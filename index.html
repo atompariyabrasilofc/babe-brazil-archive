@@ -18,7 +18,7 @@
   </a>
   <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
   <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
-    <a href="#inicio">Início</a><a href="#eventos">Agenda</a><a href="#projetos">Projetos</a><a href="#reboonbabe">ReBoonBabe</a><a href="#trajetoria">Trajetória</a><a href="#trabalhos">Trabalhos</a><a href="#armario-da-moda">Armário da Moda</a><a href="#estante-da-fama">Estante da Fama</a><a href="#dicionario">Dicionário</a>
+    <a href="#inicio">Início</a><a href="#eventos">Agenda</a><a href="#projetos">Projetos</a><a href="#reboonbabe">ReBoonBabe</a><a href="#trajetoria">Trajetória</a><a href="#trabalhos">Trabalhos</a><a href="#armario-da-moda">Armário da Moda</a><a href="#estante-da-fama">Estante da Fama</a><a href="#jogos">Jogos</a><a href="#dicionario">Dicionário</a>
   </nav>
   <label class="language-control"><span class="sr-only">Idioma</span><select id="language-select" aria-label="Selecionar idioma"><option value="pt">🇧🇷 PT-BR</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="th">🇹🇭 TH</option></select></label>
 </header>
@@ -218,6 +218,40 @@
     <div class="section-heading"><div><p class="eyebrow">CONQUISTAS · RECONHECIMENTOS · PRÊMIOS</p><h2>Estante da Fama</h2><p class="section-lead">Uma estante especial para reunir os prêmios e reconhecimentos conquistados pela Aoom ao longo de sua trajetória.</p></div></div>
     <div class="fame-intro"><div><p class="eyebrow">CADA CONQUISTA TEM SEU LUGAR</p><h3>Uma coleção de momentos para celebrar.</h3><p>Os prêmios serão apresentados em uma estante visual, com espaço para fotos, nomes das premiações e datas.</p></div><div class="fame-star" aria-hidden="true">✧</div></div>
     <div class="fame-shelf" aria-label="Estante de prêmios em preparação"><div class="fame-shelf-row"><span>✧</span><span>✧</span><span>✧</span></div><div class="fame-shelf-board"></div><div class="fame-shelf-caption">A estante está sendo preparada para receber os prêmios da Aoom.</div></div>
+  </section>
+
+  <section class="section-shell games-section" id="jogos">
+    <div class="section-heading"><div><p class="eyebrow">UM CANTINHO PARA BRINCAR</p><h2>Babe Playroom</h2><p class="section-lead">Entre no quarto da diversão e escolha um jogo na prateleira.</p></div></div>
+    <div class="playroom-scene" aria-label="Quarto 3D da Babe Playroom">
+      <div class="playroom-ceiling-light"></div>
+      <div class="playroom-back-wall">
+        <div class="playroom-window"><span></span><i></i></div>
+        <div class="playroom-wall-art"><span>♡</span><small>HAVE FUN</small></div>
+        <div class="playroom-shelf">
+          <div class="shelf-label">♡ BABE PLAYROOM ♡</div>
+          <div class="shelf-games">
+            <button class="shelf-game" type="button" data-game="memory"><span class="game-object memory-object">♡<b>♡</b></span><strong>Memória de Fã</strong><small>Encontre os pares</small></button>
+            <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object">▧</span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
+            <button class="shelf-game" type="button" data-game="adventure"><span class="game-object adventure-object">🍑</span><strong>Aventura do BoonBoem</strong><small>Uma jornada divertida</small></button>
+            <button class="shelf-game" type="button" data-game="pet"><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><strong>Cuide do BoonBoem</strong><small>Seu mascote virtual</small></button>
+            <button class="shelf-game" type="button" data-game="music"><span class="game-object music-object">♫</span><strong>BoonBoem Music</strong><small>Sinta o ritmo</small></button>
+            <button class="shelf-game" type="button" data-game="silhouette"><span class="game-object silhouette-object">?</span><strong>Desafio das Silhuetas</strong><small>Descubra quem é</small></button>
+          </div>
+          <div class="playroom-shelf-board"></div>
+        </div>
+        <div class="playroom-low-cabinet"><span>✿</span><span>♡</span><span>✿</span></div>
+      </div>
+      <div class="playroom-side-wall"></div>
+      <div class="playroom-floor"><div class="playroom-rug"><span>BABE</span><small>♡</small></div><div class="playroom-plush">🍑</div></div>
+      <div class="playroom-mascot"><img src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false"><span>Vamos brincar?</span></div>
+    </div>
+    <p class="playroom-hint">Toque em um jogo na prateleira para abrir. O quarto tem movimento suave e se adapta à tela do celular.</p>
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+      <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
+      <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
+      <div class="game-dialog-art" id="game-dialog-art">♡</div>
+      <p class="game-dialog-note">Este jogo está na prateleira e será desenvolvido como uma experiência interativa.</p>
+    </dialog>
   </section>
 
   <section class="section-shell dictionary-section" id="dicionario">
