@@ -11,10 +11,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 });
 
 const $ = (id) => document.getElementById(id);
-const authBox=$("maze-auth"), gameArea=$("maze-game-area"), authForm=$("maze-auth-form");
-const authMessage=$("maze-auth-message"), authSubmit=$("maze-auth-submit");
-const nicknameWrap=$("maze-nickname-wrap"), nicknameInput=$("maze-nickname");
-const emailInput=$("maze-email"), passwordInput=$("maze-password");
+const gameArea=$("maze-game-area"), nicknameForm=$("maze-nickname-form");
+const nicknameInput=$("maze-nickname"), nicknameMessage=$("maze-nickname-message");
 const canvas=$("maze-canvas"), ctx=canvas?.getContext("2d");
 const playerImg=new Image(), enemyImgs=[new Image(),new Image(),new Image()];
 const skins=Array.from({length:7},(_,i)=>{const img=new Image();img.src="assets/Jogos/Babe-Maze/Aoom/Aoom%20pac%20man%20"+(i+1)+".png";return img;});
@@ -50,7 +48,8 @@ const powerDefs=[
  {id:"portal",label:"Portal Mágico",icon:"◎",duration:0},
  {id:"slow",label:"Slow",icon:"◷",duration:5000}
 ];
-let user=null,profile=null,progress=null,authMode="login",nicknameSetup=false;
+const STORAGE_KEY="babeMazeGuestV1";
+let guestId="",nickname="",registered=false,progress={highest_level:1,best_score:0,unlocked_skins:[1],selected_skin:1};
 let level=1,score=0,lives=3,player={...start},enemies=[],pellets=new Set(),powerups=[],running=false,paused=false,interval=null,tick=0;
 let selectedSkin=1,unlockedSkins=[1],effects={heart:0,speed:0,machat:0,stop:0,slow:0};
 let gameSaved=false;
@@ -59,85 +58,57 @@ function wall(x,y){return !MAP[y]||MAP[y][x]==="#";}
 function key(x,y){return x+","+y;}
 function now(){return Date.now();}
 function setMessage(message){$("maze-game-message").textContent=message;}
-function setAuthMessage(message){authMessage.textContent=message;}
-function setAuthMode(mode){
- authMode=mode;nicknameSetup=false;nicknameWrap.hidden=mode!=="signup";
- document.querySelectorAll("[data-auth-tab]").forEach(b=>b.classList.toggle("active",b.dataset.authTab===mode));
- authSubmit.textContent=mode==="signup"?"Criar conta":"Entrar";
- setAuthMessage("");
+function showGame(){if(gameArea)gameArea.hidden=false;}
+function saveLocal(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({guestId,nickname,registered,progress}));}catch(_){}
 }
-document.querySelectorAll("[data-auth-tab]").forEach(b=>b.addEventListener("click",()=>setAuthMode(b.dataset.authTab)));
-function showAuth(){authBox.hidden=false;gameArea.hidden=true;}
-function showGame(){authBox.hidden=true;gameArea.hidden=false;}
-
-async function ensureProfile(){
- const {data:{user:current}}=await supabase.auth.getUser();
- user=current;if(!user)return false;
- const {data,error}=await supabase.from("player_profiles").select("*").eq("user_id",user.id).maybeSingle();
- if(error)throw error;
- if(!data){
-  let nickname=user.user_metadata?.nickname;
-  if(!nickname){nickname=window.prompt("Escolha seu apelido no Babe Maze (3 a 20 caracteres):");}
-  if(!nickname){showAuth();setAuthMessage("Escolha um apelido para concluir seu cadastro.");return false;}
-  const {data:created,error:createError}=await supabase.from("player_profiles").upsert({user_id:user.id,nickname:nickname.trim()},{onConflict:"user_id"}).select().single();
-  if(createError)throw createError;profile=created;
- }else profile=data;
- const {data:prog,error:progError}=await supabase.from("player_progress").select("*").eq("user_id",user.id).maybeSingle();
- if(progError)throw progError;
- if(!prog){
-  const {data:created,error:createError}=await supabase.from("player_progress").upsert({user_id:user.id},{onConflict:"user_id"}).select().single();
-  if(createError)throw createError;progress=created;
- }else progress=prog;
- level=Math.max(1,progress.highest_level||1);
- score=Number(progress.best_score||0);
- unlockedSkins=progress.unlocked_skins?.length?progress.unlocked_skins:[1];
- selectedSkin=progress.selected_skin||1;
- if(!unlockedSkins.includes(selectedSkin))selectedSkin=unlockedSkins[0];
- $("maze-player-name").textContent="Olá, "+profile.nickname+"!";
- renderSkins();await loadRanking();showGame();
- return true;
-}
-
-authForm.addEventListener("submit",async event=>{
- event.preventDefault();authSubmit.disabled=true;setAuthMessage("Aguarde…");
+function loadLocal(){
  try{
-  if(authMode==="signup"){
-   const nickname=nicknameInput.value.trim();
-   if(nickname.length<3||nickname.length>20)throw new Error("O apelido precisa ter de 3 a 20 caracteres.");
-   const {data,error}=await supabase.auth.signUp({email:emailInput.value.trim(),password:passwordInput.value,options:{data:{nickname},emailRedirectTo:window.location.href.split("#")[0]}});
-   if(error)throw error;
-   if(!data.session){setAuthMessage("Cadastro iniciado! Confira seu e-mail para confirmar a conta e depois entre.");return;}
-  }else{
-   const {error}=await supabase.auth.signInWithPassword({email:emailInput.value.trim(),password:passwordInput.value});
-   if(error)throw error;
-  }
-  await ensureProfile();
- }catch(error){setAuthMessage(error.message||"Não foi possível entrar. Confira os dados e tente novamente.");}
- finally{authSubmit.disabled=false;}
-});
-$("maze-google").addEventListener("click",async()=>{
- setAuthMessage("Abrindo o Google…");
- const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.href.split("#")[0]+"#jogos"}});
- if(error)setAuthMessage(error.message);
-});
-$("maze-logout").addEventListener("click",async()=>{stopGame();await supabase.auth.signOut();user=null;profile=null;progress=null;showAuth();setAuthMessage("Você saiu da sua conta.");});
-supabase.auth.onAuthStateChange(async(_event,session)=>{
- if(session?.user){try{await ensureProfile();}catch(error){showAuth();setAuthMessage(error.message);}}
- else if(!user)showAuth();
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(saved){guestId=saved.guestId||"";nickname=saved.nickname||"";registered=!!saved.registered;progress={...progress,...(saved.progress||{})};}
+ }catch(_){}
+ if(!guestId){guestId=crypto.randomUUID?crypto.randomUUID():("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));}
+ level=Math.max(1,Number(progress.highest_level)||1);
+ score=Number(progress.best_score)||0;
+ unlockedSkins=Array.isArray(progress.unlocked_skins)&&progress.unlocked_skins.length?progress.unlocked_skins:[1];
+ selectedSkin=Number(progress.selected_skin)||1;
+ if(!unlockedSkins.includes(selectedSkin))selectedSkin=unlockedSkins[0];
+ if(nicknameInput)nicknameInput.value=nickname;
+ updateNicknameStatus();
+ saveLocal();
+}
+function updateNicknameStatus(){
+ const label=$("maze-player-name");
+ if(label)label.textContent=registered&&nickname?"Jogando como "+nickname:"Modo visitante";
+ if(nicknameMessage)nicknameMessage.textContent=registered?"Seu nome está no ranking global.": "Jogue sem cadastro. Informe um nome para participar do ranking.";
+ if(nicknameForm){const input=nicknameForm.querySelector("input");if(input)input.disabled=registered;const button=nicknameForm.querySelector("button");if(button)button.disabled=registered;}
+}
+nicknameForm?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const name=nicknameInput.value.trim();
+ if(name.length<3||name.length>20){nicknameMessage.textContent="Use um nome de 3 a 20 caracteres.";return;}
+ const button=nicknameForm.querySelector("button");button.disabled=true;nicknameMessage.textContent="Salvando nome…";
+ try{
+  const {error}=await supabase.from("player_profiles").insert({user_id:guestId,nickname:name});
+  if(error)throw error;
+  nickname=name;registered=true;saveLocal();updateNicknameStatus();await loadRanking();
+ }catch(error){
+  nicknameMessage.textContent=error.code==="23505"?"Esse nome já está sendo usado. Escolha outro.":(error.message||"Não foi possível registrar o nome.");
+  button.disabled=false;
+ }
 });
 
 async function saveProgress(){
- if(!user||!progress)return;
- const payload={user_id:user.id,highest_level:Math.max(progress.highest_level||1,level),best_score:Math.max(Number(progress.best_score||0),score),unlocked_skins:unlockedSkins,selected_skin:selectedSkin,updated_at:new Date().toISOString()};
- const {data,error}=await supabase.from("player_progress").upsert(payload,{onConflict:"user_id"}).select().single();
- if(error){setMessage("Não foi possível salvar seu progresso: "+error.message);return;}
- progress=data;
+ progress={highest_level:Math.max(Number(progress.highest_level)||1,level),best_score:Math.max(Number(progress.best_score)||0,score),unlocked_skins:[...unlockedSkins],selected_skin:selectedSkin};
+ saveLocal();
 }
 async function saveScore(){
- if(!user||gameSaved)return;gameSaved=true;
- const {error}=await supabase.from("game_scores").insert({user_id:user.id,score,level_reached:level});
- if(error)setMessage("Sua pontuação não foi enviada ao ranking: "+error.message);
- await saveProgress();await loadRanking();
+ if(gameSaved)return;gameSaved=true;
+ await saveProgress();
+ if(!registered||!nickname){setMessage("Partida salva neste dispositivo. Informe um nome de usuário para entrar no ranking.");return;}
+ const {error}=await supabase.from("game_scores").insert({user_id:guestId,score,level_reached:level});
+ if(error)setMessage("Não foi possível enviar sua pontuação ao ranking: "+error.message);
+ else{setMessage("Pontuação enviada ao ranking!");await loadRanking();}
 }
 async function loadRanking(){
  const {data,error}=await supabase.from("global_leaderboard").select("nickname,best_score,highest_level,games_played").order("best_score",{ascending:false}).order("highest_level",{ascending:false}).limit(10);
@@ -239,7 +210,7 @@ let direction={x:0,y:0};
 function moveDirection(){if(direction.x||direction.y)move(direction.x,direction.y);}
 function startGame(){
  if(running){paused=false;draw();return;}
- score=0;lives=3;level=Math.max(1,progress?.highest_level||1);gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
+ score=0;lives=3;level=Math.max(1,Number(progress.highest_level)||1);gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
  if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Deslize o dedo pelo labirinto para mover a Aoom. No computador, use as teclas direcionais ou WASD.");
 }
 function stopGame(){running=false;paused=false;if(interval)clearInterval(interval);interval=null;draw();}
@@ -279,11 +250,8 @@ window.addEventListener("keydown",event=>{
  if(event.key===" "&&running&&!gameArea.hidden){event.preventDefault();paused=!paused;draw();}
 });
 async function openMaze(){
- if(user){try{await ensureProfile();}catch(error){showAuth();setAuthMessage(error.message);}}
- else{const {data:{session}}=await supabase.auth.getSession();if(session?.user){try{await ensureProfile();}catch(error){showAuth();setAuthMessage(error.message);}}else showAuth();}
- if(gameArea&&!gameArea.hidden){renderSkins();updateStats();draw();}
+ showGame();renderSkins();updateStats();draw();await loadRanking();
 }
 window.addEventListener("babe-maze:open",openMaze);
-window.addEventListener("load",async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user){try{await ensureProfile();}catch(error){showAuth();setAuthMessage(error.message);}}});
 playerImg.onload=()=>draw();skins.forEach(img=>img.onload=()=>draw());enemyImgs.forEach(img=>img.onload=()=>draw());
-showAuth();buildLevel();updateStats();
+loadLocal();showGame();buildLevel();renderSkins();updateStats();loadRanking();
