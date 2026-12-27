@@ -656,6 +656,11 @@
   };
   // Complete a navegação e os controles que não estavam no dicionário inicial.
   Object.assign(dictionaries.en, {
+    "All Looks":"All Looks","Events":"Events","Casual":"Casual","Airport":"Airport","Brand Events":"Brand Events","Accessories":"Accessories","Brand Directory":"Brand Directory",
+    "Explore as produções da Aoom por categoria e descubra as referências de moda de cada momento.":"Explore Aoom's looks by category and discover the fashion references behind each moment.",
+    "Todos os looks":"All looks","O catálogo está sendo preparado.":"The catalog is being prepared.","Os looks serão adicionados e organizados aqui em ordem cronológica.":"Looks will be added and organized here in chronological order."
+  });
+  Object.assign(dictionaries.en, {
     "Agenda":"Schedule","Armário da Moda":"Fashion Closet","Estante da Fama":"Hall of Fame","Jogos":"Games",
     "Navegação principal":"Main navigation","Selecionar idioma":"Select language","Abrir menu":"Open menu",
     "Ordem de exibição da trajetória":"Journey display order","Navegar pelos anos da trajetória":"Browse the journey by year",
@@ -670,6 +675,11 @@
     "3ª colocada (3rd runner-up) e vencedora do prêmio Best National Costume, representando a Tailândia.":"3rd runner-up and winner of the Best National Costume award, representing Thailand."
   });
 
+  Object.assign(dictionaries.es, {
+    "All Looks":"Todos los looks","Events":"Eventos","Casual":"Casual","Airport":"Aeropuerto","Brand Events":"Eventos de marcas","Accessories":"Accesorios","Brand Directory":"Directorio de marcas",
+    "Explore as produções da Aoom por categoria e descubra as referências de moda de cada momento.":"Explora los looks de Aoom por categoría y descubre las referencias de moda de cada momento.",
+    "Todos os looks":"Todos los looks","O catálogo está sendo preparado.":"El catálogo está en preparación.","Os looks serão adicionados e organizados aqui em ordem cronológica.":"Los looks se añadirán y organizarán aquí en orden cronológico."
+  });
   Object.assign(dictionaries.es, {
     "Agenda":"Agenda","Armário da Moda":"Armario de moda","Estante da Fama":"Galería de reconocimientos","Jogos":"Juegos",
     "Navegação principal":"Navegación principal","Selecionar idioma":"Seleccionar idioma","Abrir menu":"Abrir menú",
@@ -1143,3 +1153,36 @@
  order.addEventListener("change",()=>{ordered=order.value==="desc"?eras.slice().reverse():eras.slice().sort((a,b)=>Number(a.dataset.year)-Number(b.dataset.year));ordered.forEach(era=>track.appendChild(era));ordered.forEach(era=>{const button=buttonByYear.get(era.dataset.year);if(button)nav.appendChild(button);});range.value="0";measure();});
  window.addEventListener("resize",measure);measure();
 })();
+
+
+/* Navegação do Armário da Moda */
+document.addEventListener("DOMContentLoaded", () => {
+  const fashionNav = document.querySelector(".fashion-category-nav");
+  const fashionContent = document.getElementById("fashion-category-content");
+  if (!fashionNav || !fashionContent) return;
+  const categoryInfo = {
+    all: { eyebrow: "ALL LOOKS", title: "Todos os looks", detail: "Os looks serão adicionados e organizados aqui em ordem cronológica." },
+    events: { eyebrow: "EVENTS", title: "Events", detail: "As produções usadas em eventos serão reunidas nesta categoria." },
+    casual: { eyebrow: "CASUAL", title: "Casual", detail: "Os looks casuais da Aoom serão reunidos nesta categoria." },
+    airport: { eyebrow: "AIRPORT", title: "Airport", detail: "Os looks de aeroporto serão reunidos nesta categoria." },
+    "brand-events": { eyebrow: "BRAND EVENTS", title: "Brand Events", detail: "As produções e aparições em eventos de marcas serão reunidas aqui." },
+    accessories: { eyebrow: "ACCESSORIES", title: "Accessories", detail: "Acessórios e detalhes dos looks serão organizados nesta categoria." },
+    brands: { eyebrow: "BRAND DIRECTORY", title: "Brand Directory", detail: "Um índice das marcas identificadas nas produções da Aoom será organizado aqui." }
+  };
+  fashionNav.addEventListener("click", event => {
+    const button = event.target.closest("[data-fashion-category]");
+    if (!button) return;
+    const info = categoryInfo[button.dataset.fashionCategory];
+    if (!info) return;
+    fashionNav.querySelectorAll("[data-fashion-category]").forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    fashionContent.innerHTML = '<div class="fashion-category-heading"><p class="eyebrow"></p><h3></h3></div><div class="fashion-empty-state"><span>✧</span><p></p><small></small></div>';
+    fashionContent.querySelector(".eyebrow").textContent = info.eyebrow;
+    fashionContent.querySelector("h3").textContent = info.title;
+    fashionContent.querySelector(".fashion-empty-state p").textContent = info.title === "Todos os looks" ? "O catálogo está sendo preparado." : info.title;
+    fashionContent.querySelector(".fashion-empty-state small").textContent = info.detail;
+  });
+});
