@@ -232,7 +232,6 @@
           <div class="shelf-games">
             <button class="shelf-game" type="button" data-game="memory"><span class="game-object memory-object"><img src="assets/Jogos/Capas-dos-Jogos/Memoria-de-Fa/Boonboem%202.png" alt="Capa do jogo Memória de Fã" draggable="false"></span><strong>Memória de Fã</strong><small>Encontre os pares</small></button>
             <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object">🧩</span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
-            <button class="shelf-game" type="button" data-game="adventure"><span class="game-object adventure-object"><img src="assets/Canal%20MeenBabe.png" alt="Logo Babe Brasil" draggable="false"></span><strong>Aventura do BoonBoem</strong><small>Uma jornada divertida</small></button>
             <button class="shelf-game" type="button" data-game="pet"><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><strong>Cuide do BoonBoem</strong><small>Seu mascote virtual</small></button>
             <button class="shelf-game babe-maze-shelf" type="button" data-game="babe-maze"><span class="game-object maze-object">♡</span><strong>Babe Maze</strong><small>Ajude Aoom no labirinto</small></button>
             
@@ -251,6 +250,13 @@
 <div class="puzzle-levels" id="puzzle-levels"></div><div id="puzzle-categories" class="puzzle-categories"></div><div class="puzzle-gallery" id="puzzle-gallery"></div><button class="puzzle-start" id="puzzle-start" type="button" disabled>Escolha uma foto</button>
 <div class="puzzle-player"><h4>Ranking de jogadores</h4><p id="puzzle-player-status"></p><div class="puzzle-register-row"><input id="puzzle-nickname" maxlength="20" minlength="3" placeholder="Seu apelido (3 a 20 caracteres)" autocomplete="nickname"><button id="puzzle-register" type="button">Participar do ranking</button></div><p id="puzzle-nickname-message" aria-live="polite"></p><div class="puzzle-ranking-head"><strong id="puzzle-ranking-title">Melhores resultados</strong><span id="puzzle-ranking-level"></span></div><ol id="puzzle-ranking-list" class="puzzle-ranking-list"></ol></div></section>
 <section id="puzzle-board-wrap" hidden><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3>Monte a imagem</h3><div class="puzzle-stats"><span class="puzzle-stat">Dificuldade <b id="puzzle-current-level">Fácil · 3×3</b></span><span class="puzzle-stat">Movimentos <b id="puzzle-moves">0</b></span><span class="puzzle-stat">Tempo <b id="puzzle-timer">0:00</b></span></div><div class="puzzle-toolbar"><button class="puzzle-action" id="puzzle-new" type="button">Escolher outra foto</button></div><p class="puzzle-message" id="puzzle-message" aria-live="polite"></p><div class="puzzle-board" id="puzzle-board"></div><div class="puzzle-win" id="puzzle-win" hidden><strong>Quebra-cabeça concluído!</strong><img id="puzzle-win-image" alt="Imagem montada"><p id="puzzle-win-summary"></p><p id="puzzle-save-status" aria-live="polite"></p></div></section></div></dialog>
+    <dialog class="pet-dialog" id="pet-dialog" aria-labelledby="pet-title">
+      <button class="game-dialog-close" id="pet-close" type="button" aria-label="Fechar">×</button>
+      <div id="pet-app"><p class="eyebrow">BABE PLAYROOM · MASCOTE VIRTUAL</p><h3 id="pet-title">Cuide do BoonBoem</h3>
+      <div class="pet-tabs"><button type="button" class="pet-tab active" data-pet-tab="care">Cuidar</button><button type="button" class="pet-tab" data-pet-tab="adventure">Aventura</button></div>
+      <section id="pet-care-panel" class="pet-panel"><div class="pet-mascot"><img src="assets/BoonBoem/1.png" alt="BoonBoem"><div><strong id="pet-mood">BoonBoem está feliz!</strong><p id="pet-status">Cuide dele todos os dias.</p></div></div><div class="pet-needs"><label>Fome <meter id="pet-hunger" min="0" max="100" value="75"></meter></label><label>Carinho <meter id="pet-love" min="0" max="100" value="75"></meter></label><label>Energia <meter id="pet-energy" min="0" max="100" value="75"></meter></label></div><div class="pet-actions"><button type="button" data-pet-action="feed">🍲 Alimentar</button><button type="button" data-pet-action="love">♡ Dar carinho</button><button type="button" data-pet-action="play">🎾 Brincar</button></div></section>
+      <section id="pet-adventure-panel" class="pet-panel" hidden><p class="pet-instructions">Ajude BoonBoem a explorar o jardim e coletar tulipas, girassóis e estrelas. Use as setas para se movimentar.</p><div class="pet-adventure-stats"><span>🌷 <b id="pet-tulips">0</b></span><span>🌻 <b id="pet-sunflowers">0</b></span><span>⭐ <b id="pet-stars">0</b></span></div><div class="pet-adventure-board" id="pet-adventure-board" role="grid" aria-label="Jardim da aventura"></div><div class="pet-controls"><button type="button" data-move="up" aria-label="Cima">↑</button><div><button type="button" data-move="left" aria-label="Esquerda">←</button><button type="button" data-move="down" aria-label="Baixo">↓</button><button type="button" data-move="right" aria-label="Direita">→</button></div></div><p id="pet-adventure-message" aria-live="polite">Colete os itens do jardim!</p><button type="button" id="pet-adventure-reset" class="pet-reset">Começar nova aventura</button></section>
+      </div></dialog>
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
       <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
       <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
@@ -471,8 +477,9 @@
 </aside>
 <script src="script.js?v=20261225-8"></script>
 <script src="navigation.js?v=20261225-3"></script>
-<script src="games.js?v=20261226-3"></script>
+<script src="games.js?v=20261226-4"></script>
 <script src="puzzle.js?v=20261226-3"></script>
 <script type="module" src="babe-maze.js?v=20261226-2"></script>
+  <script src="pet.js?v=20261226-1"></script>
 </body>
 </html>
