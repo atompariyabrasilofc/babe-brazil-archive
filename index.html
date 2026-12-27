@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261227-projects-vertical-boon-scroll">
+  <link rel="stylesheet" href="styles.css?v=20261227-projects-horizontal-boon-slider">
   <link rel="stylesheet" href="babe-maze.css?v=20261226-2">
   <link rel="stylesheet" href="puzzle.css?v=20261226-3">
 </head>
@@ -123,7 +123,9 @@
 
   <section class="section-shell projects-page" id="projetos">
     <div class="section-heading"><div><p class="eyebrow">INICIATIVAS E CELEBRAÇÕES</p><h2>Projetos</h2><p class="section-lead">Cada iniciativa tem seu próprio espaço para apresentar a ação, as fotos e os comprovantes.</p></div></div>
-    <div class="projects-scroll-viewport" tabindex="0" aria-label="Lista de projetos. Role verticalmente para navegar entre as iniciativas.">
+    <div class="projects-timeline-scroll" id="projects-timeline-scroll">
+      <div class="projects-timeline-viewport" id="projects-timeline-viewport" tabindex="0" aria-label="Painel horizontal de projetos. Deslize para navegar entre as iniciativas.">
+        <div class="projects-timeline-track" id="projects-timeline-track">
       <div class="projects-card-grid">
       <article class="project-card" data-project-year="2025">
         <header class="project-card-heading"><span class="project-card-year">2025</span><div><h3>Food Support Unlimited Love</h3><p class="eyebrow">🇧🇷 PROJETO DO FANCLUBE BRASILEIRO</p><p>15/07/2025 · Iniciativa de apoio ao projeto Unlimited Love.</p></div></header>
@@ -170,12 +172,7 @@
         <section class="project-unlimited-gallery project-receipts" aria-label="Comprovante da ação de divulgação com tuk-tuk"><h4>Comprovante da ação</h4><div class="project-receipt-grid">
           <figure><img src="assets/Projetos/2026-Project-Promote-Under-Her-Rules/Comprovantes/Aoomtwp%20official%20TH%2009%3A07%3A2026.png" alt="Comprovante publicado por Aoomtwp Official em 09/07/2026"><figcaption>09/07/2026</figcaption></figure>
         </div></section>
-        <section class="project-unlimited-gallery project-receipts" aria-label="Comprovantes do projeto de telão de promoção"><h4>Comprovantes do projeto</h4><div class="project-receipt-grid">
-          <figure><img src="assets/Projetos/2026-Project-Promote-Under-Her-Rules/Comprovantes-do-Telao/Aoomtwp%20Official%20%F0%9F%87%B9%F0%9F%87%AD%2008%3A04%3A2026.png " alt="Comprovante publicado por Aoomtwp Official em 08/04/2026"><figcaption>08/04/2026</figcaption></figure>
-          <figure><img src="assets/Projetos/2026-Project-Promote-Under-Her-Rules/Comprovantes-do-Telao/Aoomtwp%20official%20TH%2026%3A06%3A2026.png " alt="Comprovante publicado por Aoomtwp Official em 26/06/2026"><figcaption>26/06/2026</figcaption></figure>
-          <figure><img src="assets/Projetos/2026-Project-Promote-Under-Her-Rules/Comprovantes-do-Telao/Aoomtwp%20official%20%F0%9F%87%B9%F0%9F%87%AD%2005%3A05%3A2026.png " alt="Comprovante publicado por Aoomtwp Official em 05/05/2026"><figcaption>05/05/2026</figcaption></figure>
-          <figure><img src="assets/Projetos/2026-Project-Promote-Under-Her-Rules/Comprovantes-do-Telao/Aoomtwp%20official%20%F0%9F%87%B9%F0%9F%87%AD19%3A04%3A2026.png " alt="Comprovante publicado por Aoomtwp Official em 19/04/2026"><figcaption>19/04/2026</figcaption></figure>
-          </div></section></div></div>
+        </div></div>
       </article>
       <article class="project-card" data-project-year="2026">
         <header class="project-card-heading"><span class="project-card-year">2026</span><div><h3>Food Support Grand Sport Day 2026 🇧🇷</h3><p class="eyebrow">🇧🇷 PROJETO DA CASA BRASILEIRA</p></div></header>
@@ -201,7 +198,10 @@
           </div></section>
         </div></div>
       </article>
+        </div>
       </div>
+      <div class="timeline-slider-wrap projects-slider-wrap"><span class="timeline-range-hint">Deslize para explorar os projetos</span><input class="timeline-range projects-range" id="projects-range" type="range" min="0" max="1" value="0" aria-label="Navegar horizontalmente pelos projetos"></div>
+      <div class="timeline-progress projects-progress"><span id="projects-progress-label">Food Support Unlimited Love</span><span class="timeline-progress-line"><i id="projects-progress-fill"></i></span><span id="projects-progress-count">01 / 04</span></div>
     </div>
   </section>
 
@@ -588,7 +588,7 @@
     <img id="boon-image" src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false">
   </button>
 </aside>
-<script src="script.js?v=20261227-projects-under-her-rules-1"></script>
+<script src="script.js?v=20261227-projects-horizontal-boon-slider"></script>
 <script src="navigation.js?v=20261225-3"></script>
 <script src="games.js?v=20261226-5"></script>
 <script src="puzzle.js?v=20261227-1"></script>
