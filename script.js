@@ -1513,13 +1513,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: slider idêntico à navegação da Trajetória. */
+/* Projetos: slider horizontal sincronizado com os quatro cards. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
  const range=document.getElementById("projects-range");
  if(!viewport||!track||!range)return;
- const cards=Array.from(track.querySelectorAll(":scope > .project-card"));
+ const cards=Array.from(track.children).filter(el=>el.classList.contains("project-card"));
  if(!cards.length)return;
  let distance=0;
  const updateActive=value=>{
@@ -1528,57 +1528,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const label=document.getElementById("projects-progress-label");
   const count=document.getElementById("projects-progress-count");
   const fill=document.getElementById("projects-progress-fill");
-  if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
+  if(label)label.textContent=cards[index].querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
   if(fill)fill.style.width=(progress*100)+"%";
  };
  const moveTo=value=>{
   const next=Math.max(0,Math.min(distance,Number(value)||0));
   range.value=String(Math.round(next));
-  track.style.transform="translate3d("+(-next)+"px,0,0)";
+  track.style.transform="translateX("+(-next)+"px)";
   updateActive(next);
  };
  const measure=()=>{
-  if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
-  const oldDistance=distance;
+  if(!viewport.getClientRects().length||viewport.clientWidth<1)return;
+  const oldMax=Number(range.max)||0;
   const oldValue=Number(range.value)||0;
-  const progress=oldDistance>0?oldValue/oldDistance:0;
-  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  const ratio=oldMax>0?oldValue/oldMax:0;
+  distance=Math.max(0,viewport.clientWidth*(cards.length-1));
   range.min="0";
-  range.max=String(Math.max(1,Math.ceil(distance)));
-  range.disabled=distance<=1;
-  moveTo(distance*progress);
+  range.max=String(Math.max(1,Math.round(distance)));
+  range.disabled=distance<2;
+  moveTo(distance*ratio);
  };
- const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
+ const schedule=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
  range.addEventListener("input",()=>moveTo(range.value));
- let touchStart=null;
- viewport.addEventListener("pointerdown",event=>{
-  if(event.pointerType==="mouse"||event.target.closest("a,button,input,select"))return;
-  touchStart={x:event.clientX,y:event.clientY};
- },{passive:true});
- viewport.addEventListener("pointerup",event=>{
-  if(!touchStart)return;
-  const dx=event.clientX-touchStart.x,dy=event.clientY-touchStart.y;
-  touchStart=null;
-  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;
-  const current=Math.round((Number(range.value)||0)/Math.max(1,distance)*(cards.length-1));
-  const next=Math.max(0,Math.min(cards.length-1,current+(dx<0?1:-1)));
-  moveTo(distance*next/Math.max(1,cards.length-1));
- },{passive:true});
- viewport.addEventListener("pointercancel",()=>{touchStart=null;},{passive:true});
- if("ResizeObserver"in window){
-  const ro=new ResizeObserver(scheduleMeasure);
-  ro.observe(viewport);
-  ro.observe(document.getElementById("projetos"));
- }
- if("MutationObserver"in window){
-  const mo=new MutationObserver(scheduleMeasure);
-  mo.observe(document.body,{attributes:true,attributeFilter:["class","style"]});
-  mo.observe(document.getElementById("projetos"),{attributes:true,attributeFilter:["class","style"]});
- }
- window.addEventListener("resize",scheduleMeasure);
- window.addEventListener("hashchange",scheduleMeasure);
- window.addEventListener("pageshow",scheduleMeasure);
- if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
- scheduleMeasure();
-})();;
+ range.addEventListener("change",()=>moveTo(range.value));
+ window.addEventListener("resize",schedule);
+ window.addEventListener("pageshow",schedule);
+ window.addEventListener("hashchange",schedule);
+ if("ResizeObserver"in window){const ro=new ResizeObserver(schedule);ro.observe(viewport);}
+ if(document.fonts?.ready)document.fonts.ready.then(schedule);
+ schedule();
+})();;;
