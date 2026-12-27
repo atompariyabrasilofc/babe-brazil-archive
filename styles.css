@@ -1231,3 +1231,7 @@ body.page-mode main>section.page-active{display:block!important}
 .fame-award-copy p{font-size:11px;color:var(--muted);margin:7px 0 0}
 @media(max-width:800px){.fame-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px}.fame-award-card{padding:15px 11px}.fame-award-card img{height:190px}.fame-award-copy h3{font-size:16px}}
 @media(max-width:480px){.fame-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 9px}.fame-award-card{padding:12px 8px}.fame-award-card img{height:145px}.fame-award-copy h3{font-size:14px}.fame-award-copy p{font-size:10px}}
+
+/* Eleva mais duas etapas a prateleira inferior, sem mexer no quarto ou na prateleira superior */
+.playroom-shelf-secondary{top:32%!important}
+@media(max-width:650px){.playroom-shelf-secondary{top:32%!important}}
