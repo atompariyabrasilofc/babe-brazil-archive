@@ -1161,7 +1161,6 @@ body.page-mode main>section.page-active{display:block!important}
 }
 
 /* Ajuste final da Playroom: remover o espaço vertical excessivo e igualar os cards */
-.playroom-scene{height:clamp(470px,58vw,690px)!important;min-height:470px!important;background-size:100% 100%!important;background-position:center center!important}
 .playroom-shelf:not(.playroom-shelf-secondary){left:34%!important;right:20%!important;top:13%!important;height:23%!important;padding:0 4px 12px!important}
 .playroom-shelf:not(.playroom-shelf-secondary) .shelf-games{height:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:1fr!important;gap:5px!important;align-items:stretch!important}
 .playroom-shelf:not(.playroom-shelf-secondary) .shelf-game{width:100%!important;height:100%!important;min-height:0!important;box-sizing:border-box!important;padding:0 2px 5px!important;gap:3px!important}
@@ -1170,7 +1169,6 @@ body.page-mode main>section.page-active{display:block!important}
 .playroom-shelf-secondary .shelf-game{width:100%!important;height:100%!important;min-height:0!important;box-sizing:border-box!important;padding:0 2px 5px!important;gap:3px!important}
 .playroom-shelf-secondary .maze-object{width:clamp(36px,5vw,58px)!important;height:clamp(40px,5.8vw,66px)!important}
 @media(max-width:650px){
-.playroom-scene{height:520px!important;min-height:520px!important;background-size:100% 100%!important;background-position:center center!important}
 .playroom-shelf:not(.playroom-shelf-secondary){left:34%!important;right:20%!important;top:13%!important;height:23%!important;padding:0 2px 10px!important}
 .playroom-shelf:not(.playroom-shelf-secondary) .shelf-games{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important}
 .playroom-shelf:not(.playroom-shelf-secondary) .shelf-game{height:100%!important;padding:0 1px 4px!important;gap:2px!important}
