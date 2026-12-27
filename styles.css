@@ -1214,3 +1214,7 @@ body.page-mode main>section.page-active{display:block!important}
  .playroom-shelf:not(.playroom-shelf-secondary) .shelf-game,
  .playroom-shelf-secondary .shelf-game{height:auto!important;min-height:0!important;padding:5px 2px 4px!important;gap:2px!important}
 }
+
+/* Ajuste fino: elevar discretamente a prateleira inferior sem alterar a superior */
+.playroom-shelf-secondary{top:34%!important}
+@media(max-width:650px){.playroom-shelf-secondary{top:34%!important}}
