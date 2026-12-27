@@ -731,7 +731,7 @@ body.page-mode main>section.page-active{display:block!important}
 
 /* Babe Playroom: use the uploaded room artwork as the scene */
 .playroom-scene{
-  background:#211820 url("assets/Jogos/Babe-Playroom/Fundo-do-Quarto/Canal%20MeenBabe%202.png") center center/cover no-repeat;
+  background:#211820 url("assets/Jogos/Babe-Playroom/Fundo-do-Quarto/Canal%20MeenBabe%203.png") center center/cover no-repeat;
   perspective:none;
   box-shadow:0 28px 80px #0008;
 }
