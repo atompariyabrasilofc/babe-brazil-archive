@@ -24,6 +24,26 @@
     }, 6000);
   }
 
+
+  // Fotos da Trajetória carregadas do HTML local, mesmo se a API externa falhar.
+  document.querySelectorAll(".timeline-era").forEach((era, eraIndex) => {
+    const panel = era.querySelector(".era-bubbles");
+    if (!panel || panel.dataset.photosReady === "true") return;
+    const photos = [...era.querySelectorAll(".event-photo-gallery img")];
+    photos.forEach((source, photoIndex) => {
+      const photo = source.cloneNode(false);
+      photo.className = "era-bubble bubble-dynamic";
+      photo.alt = source.alt;
+      photo.loading = "lazy";
+      photo.draggable = false;
+      photo.style.setProperty("--bubble-slot", String(photoIndex % 5));
+      photo.style.setProperty("--bubble-delay", String(-((eraIndex * 2 + photoIndex) % 9)) + "s");
+      panel.append(photo);
+    });
+    if (photos.length) panel.classList.add("has-dynamic-bubbles");
+    panel.dataset.photosReady = "true";
+  });
+
   // Carrega automaticamente as fotos adicionadas às pastas individuais no GitHub.
   async function loadWorkGalleries() {
     const cards = [...document.querySelectorAll(".work-card[data-folder]")];
@@ -54,23 +74,6 @@
           image.draggable = false;
           gallery.append(image);
         });
-      });
-      // Reúne as fotos de cada acontecimento no painel visual da própria etapa.
-      document.querySelectorAll(".timeline-era").forEach((era, eraIndex) => {
-        const panel = era.querySelector(".era-bubbles");
-        if (!panel) return;
-        const photos = [...era.querySelectorAll(".event-photo-gallery img")];
-        photos.forEach((source, photoIndex) => {
-          const photo = source.cloneNode(false);
-          photo.className = "era-bubble bubble-dynamic";
-          photo.alt = source.alt;
-          photo.loading = "lazy";
-          photo.draggable = false;
-          photo.style.setProperty("--bubble-slot", String(photoIndex % 5));
-          photo.style.setProperty("--bubble-delay", String(-((eraIndex * 2 + photoIndex) % 9)) + "s");
-          panel.append(photo);
-        });
-        if (photos.length) panel.classList.add("has-dynamic-bubbles");
       });
       cards.forEach(card => {
         const folder = card.dataset.folder + "/";
