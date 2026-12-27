@@ -55,3 +55,16 @@
 .maze-nickname-row button{white-space:nowrap}
 #maze-nickname-message{margin:8px 0 0;color:#cbb9bd;font-size:11px;min-height:16px}
 @media(max-width:520px){.maze-nickname-row{flex-direction:column}.maze-nickname-row button{width:100%}}
+
+
+/* Babe Maze — mapas progressivos e comemoração de fase */
+.maze-canvas-wrap{position:relative}
+.maze-celebration{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;background:rgba(18,10,19,.72);backdrop-filter:blur(2px);animation:maze-celebrate-in .22s ease-out}
+.maze-celebration img{width:clamp(76px,17vw,132px);height:clamp(76px,17vw,132px);object-fit:contain;filter:drop-shadow(0 0 18px #f6c5d8);animation:maze-hero-pop .65s cubic-bezier(.2,1.5,.4,1) both}
+.maze-celebration strong{position:relative;z-index:2;color:#ffe3e5;font:600 clamp(16px,3vw,24px) var(--serif);text-align:center;text-shadow:0 2px 12px #000}
+.maze-confetti{position:absolute;inset:0;pointer-events:none}
+.maze-confetti i{position:absolute;left:var(--x);bottom:-18px;width:7px;height:12px;border-radius:2px;background:#f4b7ca;animation:maze-confetti-rise 1.65s ease-out var(--delay) both}
+.maze-confetti i:nth-child(3n){background:#f6d9a7}.maze-confetti i:nth-child(3n+1){background:#d9b8ef}.maze-confetti i:nth-child(4n){width:5px;height:8px}
+@keyframes maze-celebrate-in{from{opacity:0}to{opacity:1}}
+@keyframes maze-hero-pop{0%{transform:scale(.35) rotate(-14deg)}55%{transform:scale(1.16) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes maze-confetti-rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),-110vh,0) rotate(620deg);opacity:0}}
