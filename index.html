@@ -266,8 +266,37 @@
       <p>Então, ReBoonBabe é mais que um nome: é uma paráfrase do ato de guardar, cuidar e reviver momentos especiais e ordinários da nossa artista, do casal dela, dos negócios dela e do mascote delas!</p>
     </article>
     <div class="reboonbabe-lives">
-      <div class="section-heading"><div><p class="eyebrow">LIVES · TRADUÇÕES · RESUMOS</p><h3>Arquivo de lives</h3><p class="section-lead">Aqui serão adicionados os links das lives, acompanhados das traduções e de um resumo do conteúdo.</p></div></div>
-      <div class="empty-panel"><span>✧</span><h3>Novos registros em breve</h3><p>As lives serão organizadas individualmente, com acesso à gravação, às legendas traduzidas e ao respectivo resumo.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">LIVES · VÍDEOS · MOMENTOS</p><h3>Arquivo ReBoonBabe</h3><p class="section-lead">Encontre cada registro por categoria, plataforma, período ou palavra-chave.</p></div></div>
+      <div class="reboon-toolbar">
+        <div class="reboon-categories" role="group" aria-label="Filtrar registros por categoria">
+          <button type="button" class="reboon-filter active" data-reboon-category="all" aria-pressed="true">Todos</button>
+          <button type="button" class="reboon-filter" data-reboon-category="aoom" aria-pressed="false">Aoom</button>
+          <button type="button" class="reboon-filter" data-reboon-category="couple" aria-pressed="false">MeenBabe</button>
+          <button type="button" class="reboon-filter" data-reboon-category="business" aria-pressed="false">Negócios</button>
+          <button type="button" class="reboon-filter" data-reboon-category="boonboem" aria-pressed="false">BoonBoem</button>
+        </div>
+        <div class="reboon-view-switch" role="group" aria-label="Modo de exibição">
+          <button type="button" class="reboon-view active" data-reboon-view="cards" aria-pressed="true">Cards</button>
+          <button type="button" class="reboon-view" data-reboon-view="table" aria-pressed="false">Tabela</button>
+        </div>
+      </div>
+      <div class="reboon-filter-panel">
+        <p class="reboon-filter-title">Filtros</p>
+        <div class="reboon-filter-controls">
+          <label class="reboon-control"><span>Plataforma</span><select id="reboon-platform"><option value="all">Todas</option></select></label>
+          <label class="reboon-control reboon-search"><span>Buscar no arquivo</span><input id="reboon-search" type="search" placeholder="Título, descrição, tradução, tags..."></label>
+          <label class="reboon-control"><span>Período</span><select id="reboon-period"><option value="all">Qualquer data</option><option value="30d">Últimos 30 dias</option><option value="90d">Últimos 3 meses</option><option value="year">Este ano</option><option value="custom">Período personalizado</option></select></label>
+          <label class="reboon-control"><span>Ordem</span><select id="reboon-sort"><option value="newest">Mais recentes</option><option value="oldest">Mais antigos</option></select></label>
+        </div>
+        <div class="reboon-custom-dates" id="reboon-custom-dates">
+          <label class="reboon-control"><span>De</span><input id="reboon-from" type="date"></label>
+          <label class="reboon-control"><span>Até</span><input id="reboon-to" type="date"></label>
+        </div>
+        <p class="reboon-results-count" id="reboon-results-count" aria-live="polite">0 registros</p>
+      </div>
+      <div class="reboon-card-grid" id="reboon-card-grid" aria-live="polite">
+        <div class="empty-panel reboon-empty"><span>✧</span><h3>Novos registros em breve</h3><p>Os cards aparecerão aqui conforme as lives, vídeos e momentos forem adicionados ao arquivo.</p></div>
+      </div>
     </div>
   </section>
 
