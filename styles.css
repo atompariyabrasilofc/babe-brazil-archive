@@ -1241,3 +1241,15 @@ body.page-mode main>section.page-active{display:block!important}
 /* Desce apenas um pouco a prateleira superior, preservando a inferior */
 .playroom-shelf:not(.playroom-shelf-secondary){top:14%!important}
 @media(max-width:650px){.playroom-shelf:not(.playroom-shelf-secondary){top:14%!important}}
+
+
+/* Armário da Moda — navegação por categorias */
+.fashion-category-nav{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 0;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.fashion-category{appearance:none;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);padding:10px 17px;font:500 11px/1.2 var(--sans);letter-spacing:.045em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.fashion-category:hover,.fashion-category:focus-visible{border-color:var(--gold-light);color:#f3e9e4;outline:none}
+.fashion-category.active{background:rgba(201,155,136,.16);border-color:rgba(201,155,136,.65);color:#f3e9e4}
+.fashion-category-content{min-height:230px;padding:28px 4px 10px}
+.fashion-category-heading .eyebrow{margin:0 0 7px}
+.fashion-category-heading h3{font:500 clamp(22px,2.6vw,30px)/1.2 var(--serif);color:#f3e9e4;margin:0}
+.fashion-category-content .fashion-empty-state{padding-top:30px}
+@media(max-width:640px){.fashion-category-nav{gap:7px}.fashion-category{padding:9px 13px;font-size:10px}.fashion-category-content{padding-top:23px}}
