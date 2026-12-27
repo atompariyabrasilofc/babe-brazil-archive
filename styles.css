@@ -727,3 +727,36 @@ body.page-mode main>section.page-active{display:block!important}
 @keyframes mascot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:700px){.playroom-scene{height:520px;min-height:520px}.playroom-back-wall{inset:0 7% 16% 3%}.playroom-shelf{left:4%;right:4%;top:36%;height:39%;padding:18px 7px 0}.shelf-games{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:5px}.shelf-game{min-height:0;padding:5px 2px 7px;gap:3px}.game-object{width:38px;height:40px;font-size:27px;margin:0}.music-object{font-size:36px}.silhouette-object{font-size:30px}.shelf-game strong{font-size:9px}.shelf-game small{font-size:7px}.playroom-window{left:5%;top:7%;width:22%;height:20%}.playroom-wall-art{right:5%;width:19%;height:16%}.playroom-mascot{left:1%;bottom:2%}.playroom-low-cabinet{left:37%;width:35%;height:10%}.playroom-rug{left:25%;width:50%}}
 @media(prefers-reduced-motion:reduce){.playroom-scene *{animation:none!important;transition:none!important}}
+
+
+/* Babe Playroom: use the uploaded room artwork as the scene */
+.playroom-scene{
+  background:#211820 url("assets/Jogos/Babe-Playroom/Fundo-do-Quarto/Canal%20MeenBabe.png") center center/cover no-repeat;
+  perspective:none;
+  box-shadow:0 28px 80px #0008;
+}
+.playroom-back-wall{display:contents}
+.playroom-ceiling-light,.playroom-window,.playroom-wall-art,.playroom-low-cabinet,
+.playroom-side-wall,.playroom-floor,.playroom-mascot{display:none!important}
+.playroom-shelf{
+  left:8%;right:8%;top:49%;height:34%;
+  padding:18px 16px 0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  transform:none;
+  animation:none;
+}
+.shelf-label{
+  top:-30px;
+  background:rgba(35,23,31,.88);
+  color:#f6e6e3;
+  border-color:#d7a9ad;
+}
+.shelf-game{backdrop-filter:blur(3px)}
+@media(max-width:650px){
+  .playroom-scene{height:clamp(420px,112vw,590px);min-height:420px;background-position:center}
+  .playroom-shelf{left:3%;right:3%;top:49%;height:37%;padding:12px 5px 0}
+  .shelf-games{gap:5px}
+  .shelf-game{padding:7px 2px 9px}
+}
