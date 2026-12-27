@@ -661,7 +661,13 @@
     "Ordem de exibição da trajetória":"Journey display order","Navegar pelos anos da trajetória":"Browse the journey by year",
     "Fotos deste acontecimento":"Photos from this event","Fotografias desta etapa":"Photos from this chapter",
     "Nenhum termo encontrado.":"No terms found.","Nenhum trabalho encontrado.":"No projects found.",
-    "Fechar":"Close","Foto anterior":"Previous photo","Próxima foto":"Next photo","Visualizador de fotos":"Photo viewer"
+    "Fechar":"Close","Foto anterior":"Previous photo","Próxima foto":"Next photo","Visualizador de fotos":"Photo viewer",
+    "Reconhecimento da Kazz Magazine.":"Recognition by Kazz Magazine.",
+    "Reconhecimento da Howe Awards.":"Recognition by the HOWE Awards.",
+    "Reconhecimento da Sanook.":"Recognition by Sanook.",
+    "Fevereiro de 2024":"February 2024","3ª colocada no Miss Grand Thailand.":"3rd place at Miss Grand Thailand.",
+    "5ª colocada (5th runner-up).":"5th runner-up.","Título de 2017.":"2017 title.",
+    "3ª colocada (3rd runner-up) e vencedora do prêmio Best National Costume, representando a Tailândia.":"3rd runner-up and winner of the Best National Costume award, representing Thailand."
   });
 
   const original = new Map();
@@ -674,6 +680,10 @@
 
   const registerTree = root => {
     if (!root) return;
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (root.nodeValue.trim() && !original.has(root) && !root.parentElement?.closest("script,style,.language-control,[data-no-translate]")) original.set(root, root.nodeValue);
+      return;
+    }
     const scope = root.nodeType === Node.ELEMENT_NODE ? root : root.parentElement;
     if (scope && (ignored.has(scope.tagName) || scope.closest("script,style,.language-control,[data-no-translate]"))) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
