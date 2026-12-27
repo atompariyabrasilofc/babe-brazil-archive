@@ -1510,3 +1510,69 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   renderFashionCategory("all", categoryInfo.all);
 });
+
+
+/* Projetos: navegação horizontal com a arte do BoonBoem no controle deslizante. */
+(() => {
+ const viewport=document.getElementById("projects-timeline-viewport");
+ const track=document.getElementById("projects-timeline-track");
+ const range=document.getElementById("projects-range");
+ if(!viewport||!track||!range)return;
+ const cards=Array.from(track.querySelectorAll(".project-card"));
+ if(!cards.length)return;
+ let distance=0;
+ const updateThumb=index=>{
+  const src="assets/BoonBoem/"+(Math.min(13,index+1))+".png";
+  range.style.setProperty("--boon-thumb-image","url('"+src+"')");
+ };
+ const updateActive=value=>{
+  const index=Math.min(cards.length-1,Math.max(0,Math.round(distance?value/distance*(cards.length-1):0)));
+  updateThumb(index);
+  const label=document.getElementById("projects-progress-label");
+  const count=document.getElementById("projects-progress-count");
+  const fill=document.getElementById("projects-progress-fill");
+  if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
+  if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+  if(fill)fill.style.width=(cards.length>1?index/(cards.length-1)*100:100)+"%";
+ };
+ const measure=()=>{
+  if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
+  const progress=distance>0?Math.min(1,Math.max(0,(Number(range.value)||0)/distance)):0;
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  range.min="0";range.max=String(Math.max(1,Math.ceil(distance)));
+  const value=Math.round(distance*progress);
+  range.value=String(value);
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ };
+ const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
+ range.addEventListener("input",()=>{
+  const value=Number(range.value);
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ });
+ let swipeStart=null;
+ viewport.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse"||event.target.closest("a,button,input,select"))return;
+  swipeStart={x:event.clientX,y:event.clientY};
+ },{passive:true});
+ viewport.addEventListener("pointerup",event=>{
+  if(!swipeStart)return;
+  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;swipeStart=null;
+  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  const current=Math.round((Number(range.value)||0)/Math.max(1,distance)*(cards.length-1));
+  const next=Math.max(0,Math.min(cards.length-1,current+(dx<0?1:-1)));
+  range.value=String(Math.round(distance*next/Math.max(1,cards.length-1)));
+  track.style.transform="translate3d("+(-Number(range.value))+"px,0,0)";
+  updateActive(Number(range.value));
+ },{passive:true});
+ viewport.addEventListener("pointercancel",()=>{swipeStart=null},{passive:true});
+ const section=document.getElementById("projetos");
+ if(section&&"ResizeObserver"in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(section);observer.observe(viewport)}
+ if(section&&"MutationObserver"in window){const observer=new MutationObserver(scheduleMeasure);observer.observe(section,{attributes:true,attributeFilter:["class","style"]})}
+ window.addEventListener("resize",scheduleMeasure);
+ window.addEventListener("hashchange",scheduleMeasure);
+ window.addEventListener("pageshow",scheduleMeasure);
+ if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
+ scheduleMeasure();
+})();
