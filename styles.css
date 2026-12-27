@@ -1424,8 +1424,35 @@ body.page-mode main>section.page-active{display:block!important}
 }
 .projects-timeline-track>.project-card .project-card-content{grid-template-columns:minmax(190px,.72fr) minmax(0,1.5fr)}
 .projects-timeline-track>.project-card .project-card-media{max-height:calc(100% - 10px);overflow-y:auto;padding-right:6px}
-.projects-slider-wrap{margin:20px 2px 0}
-.projects-range{--boon-thumb-image:url('assets/BoonBoem/1.png')}
+.projects-slider-wrap{
+ display:flex;align-items:center;gap:14px;width:100%;min-height:58px;
+ margin:20px 2px 0;padding:10px 4px;overflow:visible;
+}
+.projects-slider-wrap .projects-range{
+ --boon-thumb-image:url('assets/BoonBoem/1.png');
+ display:block;flex:1 1 auto;width:100%;min-width:0;height:8px;min-height:8px;
+ margin:0;padding:0;border:0;border-radius:99px;
+ appearance:none;-webkit-appearance:none;
+ background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
+ cursor:grab;touch-action:pan-y;
+}
+.projects-slider-wrap .projects-range:active{cursor:grabbing}
+.projects-slider-wrap .projects-range::-webkit-slider-runnable-track{
+ height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
+}
+.projects-slider-wrap .projects-range::-moz-range-track{
+ height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
+}
+.projects-slider-wrap .projects-range::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:52px;height:52px;margin-top:-22px;
+ border:0;border-radius:0;background:transparent var(--boon-thumb-image) center/contain no-repeat;
+ filter:drop-shadow(0 3px 7px #0009);
+}
+.projects-slider-wrap .projects-range::-moz-range-thumb{
+ width:52px;height:52px;border:0;border-radius:0;
+ background:transparent var(--boon-thumb-image) center/contain no-repeat;
+ filter:drop-shadow(0 3px 7px #0009);
+}
 .projects-progress{display:flex;align-items:center;gap:14px;padding:14px 4px 0;color:var(--gold-light);font-size:10px;letter-spacing:.08em}
 .projects-progress>span:first-child{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .projects-progress .timeline-progress-line{height:2px;background:var(--line);flex:1;overflow:hidden}
