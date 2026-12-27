@@ -1203,9 +1203,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const caption = document.createElement("div");
         caption.className = "fashion-look-caption";
         const title = document.createElement("strong");
-        title.textContent = "Casual Look " + String(index + 1).padStart(2, "0");
+        title.textContent = "LOOK " + String(index + 1).padStart(2, "0");
         const note = document.createElement("small");
-        note.textContent = "Aoom Thaweeporn · Outfit details in image";
+        note.textContent = "AOOM THAWEEPORN";
         caption.append(title, note);
         card.append(image, caption);
         grid.append(card);
