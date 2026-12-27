@@ -21,26 +21,35 @@ enemyImgs[0].src="assets/Jogos/Babe-Maze/Bombay/Bombay.png";
 enemyImgs[1].src="assets/Jogos/Babe-Maze/Jerry/Jerry.png";
 enemyImgs[2].src="assets/Jogos/Babe-Maze/BoonBoem/BoonBoem%20.png";
 
-const MAP=[
-"#################",
-"#.......#.......#",
-"#.###.#.#.#.###.#",
-"#.....#...#.....#",
-"###.#.#####.#.###",
-"#...#...#...#...#",
-"#.#####...#####.#",
-"#...............#",
-"#.###.#####.###.#",
-"#...#...#...#...#",
-"###.#.#.#.#.#.###",
-"#...............#",
-"#################"
-];
-const W=17,H=13,CW=40,CH=40;
+let MAP=[],W=9,H=9,CW=40,CH=40;
 const start={x:1,y:1};
-const prisonCells=[{x:7,y:7},{x:8,y:7},{x:9,y:7}];
-const prisonGate={x:8,y:6};
-const enemyStarts=prisonCells;
+let prisonCells=[],prisonGate={x:4,y:3},enemyStarts=[];
+function generateMaze(){
+ const sizeByLevel=[
+  [9,9],[11,11],[13,11],[13,13],[15,13],[15,15],[17,15],[19,15],[19,17],[21,17]
+ ];
+ const [rawW,rawH]=sizeByLevel[Math.min(level-1,sizeByLevel.length-1)];
+ W=rawW;H=rawH;CW=40;CH=40;
+ MAP=Array.from({length:H},()=>Array(W).fill("#"));
+ const carve=(x,y)=>{if(x>=1&&y>=1&&x<W-1&&y<H-1)MAP[y][x]=".";};
+ const stack=[[1,1]];carve(1,1);const visited=new Set(["1,1"]);
+ while(stack.length){
+  const [x,y]=stack[stack.length-1];
+  const choices=[[0,-2],[2,0],[0,2],[-2,0]].map(([dx,dy])=>[x+dx,y+dy,dx,dy]).filter(([nx,ny])=>nx>0&&ny>0&&nx<W-1&&ny<H-1&&!visited.has(nx+","+ny));
+  if(!choices.length){stack.pop();continue;}
+  const [nx,ny,dx,dy]=choices[Math.floor(Math.random()*choices.length)];
+  carve(x+dx/2,y+dy/2);carve(nx,ny);visited.add(nx+","+ny);stack.push([nx,ny]);
+ }
+ const cx=Math.floor(W/2),cy=Math.floor(H/2);
+ prisonCells=[{x:cx-1,y:cy},{x:cx,y:cy},{x:cx+1,y:cy}];
+ prisonCells.forEach(cell=>carve(cell.x,cell.y));
+ prisonGate={x:cx,y:cy-1};carve(prisonGate.x,prisonGate.y);
+ // Garante acesso à prisão e mantém o corredor de entrada conectado ao labirinto.
+ carve(cx,cy-2);carve(cx,cy-3);
+ enemyStarts=prisonCells.map(cell=>({...cell}));
+ MAP=MAP.map(row=>row.join(""));
+ canvas.width=W*CW;canvas.height=H*CH;
+}
 const powerDefs=[
  {id:"heart",label:"Babe Heart",icon:"♡",duration:6000},
  {id:"speed",label:"Supervelocidade",icon:"⚡",duration:7000},
@@ -56,7 +65,7 @@ let level=1,score=0,lives=3,player={...start},enemies=[],pellets=new Set(),power
 let selectedSkin=1,unlockedSkins=[1],effects={heart:0,speed:0,machat:0,stop:0,slow:0,portal:0};
 let gameSaved=false;
 
-function wall(x,y){return !MAP[y]||MAP[y][x]==="#";}
+function wall(x,y){return x<0||y<0||x>=W||y>=H||!MAP[y]||MAP[y][x]==="#";}
 function inPrison(x,y){return prisonCells.some(cell=>cell.x===x&&cell.y===y);}
 function playerBlocked(x,y){return wall(x,y)||inPrison(x,y);}
 function key(x,y){return x+","+y;}
@@ -147,12 +156,44 @@ function renderSkins(){
   list.append(button);
  }
 }
+function randomOpenCell(){
+ const candidates=[];
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+  if(wall(x,y)||inPrison(x,y)||(x===start.x&&y===start.y)|| (player.x===x&&player.y===y))continue;
+  if(enemies.some(e=>e.x===x&&e.y===y&&!e.inPrison))continue;
+  if(powerups.some(p=>p.x===x&&p.y===y))continue;
+  candidates.push({x,y});
+ }
+ return candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:null;
+}
+function spawnPower(index){
+ const cell=randomOpenCell();if(!cell)return;
+ powerups.push({...powerDefs[index],...cell,expiresAt:level>=5?now()+8000:0});
+ pellets.delete(key(cell.x,cell.y));
+}
+let nextPowerSpawn=0;
+function updatePowerups(){
+ if(level<5)return;
+ const time=now();
+ powerups=powerups.filter(power=>power.expiresAt>time);
+ if(time>=nextPowerSpawn&&powerups.length<4){
+  const available=powerDefs.map((_,i)=>i).filter(i=>!powerups.some(p=>p.id===powerDefs[i].id));
+  if(available.length)spawnPower(available[Math.floor(Math.random()*available.length)]);
+  nextPowerSpawn=time+2500+Math.random()*1800;
+ }
+}
 function buildLevel(){
+ generateMaze();
  pellets=new Set();powerups=[];
- for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!wall(x,y)&&!(x===start.x&&y===start.y)&&!enemyStarts.some(e=>e.x===x&&e.y===y))pellets.add(key(x,y));
- const spots=[[3,1,0],[13,1,1],[8,3,2],[2,9,3],[14,9,4],[5,11,5],[11,11,6]];
- spots.forEach(([x,y,index])=>{if(!wall(x,y)){powerups.push({...powerDefs[index],x,y});pellets.delete(key(x,y));}});
  player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i,inPrison:true,releaseAt:35+i*55,scared:false}));
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!wall(x,y)&&!(x===start.x&&y===start.y)&&!inPrison(x,y))pellets.add(key(x,y));
+ if(level<5){
+  const initial=powerDefs.map((_,i)=>i);
+  initial.forEach(index=>spawnPower(index));
+ }else{
+  for(let i=0;i<3;i++)spawnPower(Math.floor(Math.random()*powerDefs.length));
+  nextPowerSpawn=now()+3000;
+ }
  tick=0;effects={heart:0,speed:0,machat:0,stop:0,slow:0,portal:0};draw();
 }
 function draw(){
@@ -172,7 +213,7 @@ function draw(){
  ctx.fillStyle="#f3d5c7";ctx.font="bold 10px sans-serif";ctx.textAlign="center";ctx.fillText("PRISÃO",prisonX+1.5*CW,prisonY+CH-9);ctx.restore();
  // Portão da prisão.
  ctx.save();ctx.strokeStyle="#f1c6cd";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(8*CW+8,6*CH+4);ctx.lineTo(8*CW+CW-8,6*CH+4);ctx.stroke();ctx.restore();
- powerups.forEach(p=>{ctx.font="23px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.icon,p.x*CW+CW/2,p.y*CH+CH/2);});
+ powerups.forEach(p=>{ctx.save();if(p.expiresAt){ctx.globalAlpha=Math.max(.35,Math.min(1,(p.expiresAt-now())/8000));}ctx.font="23px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.icon,p.x*CW+CW/2,p.y*CH+CH/2);ctx.restore();});
  drawSprite(skins[selectedSkin-1],player.x,player.y,"#f5d2ca");
  enemies.forEach((e,i)=>drawSprite(enemyImgs[i],e.x,e.y,["#d77b92","#9d9bd5","#d4a46e"][i]));
  if(paused||!running){ctx.fillStyle="#0c0910a8";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#fff0ec";ctx.font="600 28px Georgia";ctx.textAlign="center";ctx.fillText(paused?"PAUSADO": "B A B E   M A Z E",canvas.width/2,canvas.height/2);}
@@ -236,6 +277,7 @@ function checkCollision(){
 function step(){
  if(!running||paused)return;
  tick++;
+ updatePowerups();
  const moves=effects.speed>now()?2:1;
  for(let i=0;i<moves;i++)moveDirection();
  const enemyCadence=Math.max(3,8-Math.floor((level-1)/2))+(effects.slow>now()?4:0);
@@ -259,10 +301,24 @@ function startGame(){
  if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Deslize o dedo pelo labirinto para mover a Aoom. No computador, use as teclas direcionais ou WASD.");
 }
 function stopGame(){running=false;paused=false;if(interval)clearInterval(interval);interval=null;draw();}
+function celebrateLevel(skinNumber,isNewSkin){
+ const wrap=document.querySelector(".maze-canvas-wrap");if(!wrap)return;
+ wrap.querySelector(".maze-celebration")?.remove();
+ const overlay=document.createElement("div");overlay.className="maze-celebration";
+ const icon=document.createElement("img");icon.src=skins[(skinNumber||selectedSkin)-1].src;icon.alt=isNewSkin?"Nova skin desbloqueada":"Aoom comemorando";
+ const title=document.createElement("strong");title.textContent=isNewSkin?"Nova Aoom desbloqueada!":"Nível concluído!";
+ const confetti=document.createElement("div");confetti.className="maze-confetti";
+ for(let i=0;i<28;i++){const piece=document.createElement("i");piece.style.setProperty("--x",Math.random()*100+"%");piece.style.setProperty("--delay",Math.random()*.55+"s");piece.style.setProperty("--drift",(Math.random()*100-50)+"px");confetti.append(piece);}
+ overlay.append(confetti,icon,title);wrap.append(overlay);
+ window.setTimeout(()=>overlay.remove(),2100);
+}
 function completeLevel(){
  const completed=level;score+=100*level;
- if(completed%2===0){const newSkin=Math.min(7,completed/2+1);if(!unlockedSkins.includes(newSkin)){unlockedSkins.push(newSkin);unlockedSkins.sort((a,b)=>a-b);setMessage("Parabéns! Skin Aoom "+newSkin+" desbloqueada!");renderSkins();}}
- level++;direction={x:0,y:0};queuedDirection={x:0,y:0};buildLevel();updateStats();saveProgress();setMessage("Nível "+completed+" concluído! Vamos para o nível "+level+".");
+ let unlockedSkin=null;
+ if(completed%2===0){const newSkin=Math.min(7,completed/2+1);if(!unlockedSkins.includes(newSkin)){unlockedSkins.push(newSkin);unlockedSkins.sort((a,b)=>a-b);unlockedSkin=newSkin;renderSkins();}}
+ celebrateLevel(unlockedSkin||selectedSkin,!!unlockedSkin);
+ level++;direction={x:0,y:0};queuedDirection={x:0,y:0};buildLevel();updateStats();saveProgress();
+ setMessage(unlockedSkin?"Parabéns! Uma nova Aoom foi desbloqueada!":"Nível "+completed+" concluído! Vamos para o nível "+level+".");
 }
 $("maze-start").addEventListener("click",startGame);
 $("maze-pause").addEventListener("click",()=>{if(!running)return;paused=!paused;draw();});
