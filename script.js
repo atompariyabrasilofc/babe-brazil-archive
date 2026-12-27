@@ -1572,3 +1572,88 @@ document.addEventListener("DOMContentLoaded", () => {
  });
  scheduleMeasure();
 })();
+
+/* ReBoonBabe archive — data model ready for future manual records. */
+(()=>{
+ const grid=document.getElementById("reboon-card-grid");
+ if(!grid)return;
+ const buttons=[...document.querySelectorAll("[data-reboon-category]")];
+ const viewButtons=[...document.querySelectorAll("[data-reboon-view]")];
+ const platform=document.getElementById("reboon-platform");
+ const search=document.getElementById("reboon-search");
+ const period=document.getElementById("reboon-period");
+ const sort=document.getElementById("reboon-sort");
+ const from=document.getElementById("reboon-from");
+ const to=document.getElementById("reboon-to");
+ const custom=document.getElementById("reboon-custom-dates");
+ const count=document.getElementById("reboon-results-count");
+ const labels={
+  pt:{all:"Todos",aoom:"Aoom",couple:"MeenBabe",business:"Negócios",boonboem:"BoonBoem",cards:"Cards",table:"Tabela",platform:"Todas",search:"Título, descrição, tradução, tags...",any:"Qualquer data",d30:"Últimos 30 dias",d90:"Últimos 3 meses",year:"Este ano",custom:"Período personalizado",newest:"Mais recentes",oldest:"Mais antigos",count:"registros",empty:"Nenhum registro encontrado",soon:"Novos registros em breve",emptyText:"Os cards aparecerão aqui conforme as lives, vídeos e momentos forem adicionados ao arquivo.",date:"Data",category:"Categoria",type:"Tipo",title:"Título",open:"Abrir registro",watch:"Assistir",translation:"Tradução"},
+  en:{all:"All",aoom:"Aoom",couple:"MeenBabe",business:"Businesses",boonboem:"BoonBoem",cards:"Cards",table:"Table",platform:"All platforms",search:"Title, description, translation, tags...",any:"Any date",d30:"Last 30 days",d90:"Last 3 months",year:"This year",custom:"Custom range",newest:"Newest first",oldest:"Oldest first",count:"records",empty:"No records found",soon:"New entries coming soon",emptyText:"Cards will appear here as livestreams, videos and moments are added to the archive.",date:"Date",category:"Category",type:"Type",title:"Title",open:"Open entry",watch:"Watch",translation:"Translation"},
+  es:{all:"Todos",aoom:"Aoom",couple:"MeenBabe",business:"Negocios",boonboem:"BoonBoem",cards:"Tarjetas",table:"Tabla",platform:"Todas las plataformas",search:"Título, descripción, traducción, etiquetas...",any:"Cualquier fecha",d30:"Últimos 30 días",d90:"Últimos 3 meses",year:"Este año",custom:"Período personalizado",newest:"Más recientes",oldest:"Más antiguos",count:"registros",empty:"No se encontraron registros",soon:"Nuevos registros próximamente",emptyText:"Las tarjetas aparecerán aquí cuando se añadan transmisiones, vídeos y momentos al archivo.",date:"Fecha",category:"Categoría",type:"Tipo",title:"Título",open:"Abrir registro",watch:"Ver",translation:"Traducción"},
+  th:{all:"ทั้งหมด",aoom:"Aoom",couple:"MeenBabe",business:"ธุรกิจ",boonboem:"BoonBoem",cards:"การ์ด",table:"ตาราง",platform:"ทุกแพลตฟอร์ม",search:"ชื่อเรื่อง คำอธิบาย คำแปล แท็ก...",any:"ทุกวัน",d30:"30 วันที่ผ่านมา",d90:"3 เดือนที่ผ่านมา",year:"ปีนี้",custom:"กำหนดช่วงเวลา",newest:"ใหม่ล่าสุดก่อน",oldest:"เก่าที่สุดก่อน",count:"รายการ",empty:"ไม่พบรายการ",soon:"เร็ว ๆ นี้จะมีรายการใหม่",emptyText:"การ์ดจะแสดงที่นี่เมื่อมีการเพิ่มไลฟ์ วิดีโอ และช่วงเวลาต่าง ๆ ลงในคลัง",date:"วันที่",category:"หมวดหมู่",type:"ประเภท",title:"ชื่อเรื่อง",open:"เปิดรายการ",watch:"รับชม",translation:"คำแปล"},
+  ja:{all:"すべて",aoom:"Aoom",couple:"MeenBabe",business:"ビジネス",boonboem:"BoonBoem",cards:"カード",table:"表",platform:"すべてのプラットフォーム",search:"タイトル、説明、翻訳、タグ...",any:"すべての日付",d30:"過去30日",d90:"過去3か月",year:"今年",custom:"期間を指定",newest:"新しい順",oldest:"古い順",count:"件",empty:"記録が見つかりません",soon:"新しい記録を近日追加",emptyText:"ライブ配信、動画、思い出が追加されると、ここにカードが表示されます。",date:"日付",category:"カテゴリー",type:"種類",title:"タイトル",open:"記録を開く",watch:"視聴",translation:"翻訳"},
+  zh:{all:"全部",aoom:"Aoom",couple:"MeenBabe",business:"商业",boonboem:"BoonBoem",cards:"卡片",table:"表格",platform:"所有平台",search:"标题、描述、翻译、标签...",any:"不限日期",d30:"最近30天",d90:"最近三个月",year:"今年",custom:"自定义日期",newest:"最新优先",oldest:"最早优先",count:"条记录",empty:"没有找到记录",soon:"即将添加新记录",emptyText:"添加直播、视频和精彩时刻后，卡片将在此显示。",date:"日期",category:"类别",type:"类型",title:"标题",open:"打开记录",watch:"观看",translation:"翻译"}
+ };
+ const lang=()=>{const raw=(document.documentElement.lang||"pt").toLowerCase();return raw.startsWith("pt")?"pt":raw.startsWith("es")?"es":raw.startsWith("th")?"th":raw.startsWith("ja")?"ja":raw.startsWith("zh")?"zh":"en"};
+ const t=k=>labels[lang()][k]||labels.pt[k]||k;
+ let entries=[];
+ let activeCategory="all",activeView="cards";
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dateOf=e=>String(e.date||e.published_at||"").slice(0,10);
+ function refreshLabels(){
+  buttons.forEach(b=>b.textContent=t(b.dataset.reboonCategory));
+  viewButtons.forEach(b=>b.textContent=t(b.dataset.reboonView));
+  if(search)search.placeholder=t("search");
+  if(platform&&platform.options.length)platform.options[0].textContent=t("platform");
+  const opts=period?.options||[];
+  if(opts.length){opts[0].textContent=t("any");opts[1].textContent=t("d30");opts[2].textContent=t("d90");opts[3].textContent=t("year");opts[4].textContent=t("custom")}
+  if(sort?.options.length){sort.options[0].textContent=t("newest");sort.options[1].textContent=t("oldest")}
+  render();
+ }
+ function populatePlatforms(){
+  if(!platform)return;
+  const selected=platform.value||"all";
+  const all=[...new Set(entries.map(e=>e.platform).filter(Boolean))].sort();
+  platform.innerHTML='<option value="all">'+esc(t("platform"))+'</option>'+all.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+  platform.value=all.includes(selected)?selected:"all";
+ }
+ function render(){
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let start="",end="";
+  if(period?.value==="30d"){const d=new Date(today);d.setDate(d.getDate()-29);start=d.toISOString().slice(0,10);end=today.toISOString().slice(0,10)}
+  if(period?.value==="90d"){const d=new Date(today);d.setDate(d.getDate()-89);start=d.toISOString().slice(0,10);end=today.toISOString().slice(0,10)}
+  if(period?.value==="year"){start=today.getFullYear()+"-01-01";end=today.toISOString().slice(0,10)}
+  if(period?.value==="custom"){start=from?.value||"";end=to?.value||""}
+  const q=(search?.value||"").trim().toLocaleLowerCase();
+  let list=entries.filter(e=>{
+   if(activeCategory!=="all"&&e.category!==activeCategory)return false;
+   if(platform?.value&&platform.value!=="all"&&e.platform!==platform.value)return false;
+   const hay=[e.title,e.description,e.translation,e.summary,e.platform,e.type,e.category,...(e.tags||[])].join(" ").toLocaleLowerCase();
+   if(q&&!hay.includes(q))return false;
+   const d=dateOf(e);if(start&&(!d||d<start))return false;if(end&&(!d||d>end))return false;
+   return true;
+  });
+  list.sort((a,b)=>sort?.value==="oldest"?dateOf(a).localeCompare(dateOf(b)):dateOf(b).localeCompare(dateOf(a)));
+  if(count)count.textContent=list.length+" "+t("count");
+  if(!list.length){grid.innerHTML='<div class="empty-panel reboon-empty"><span>✧</span><h3>'+esc(entries.length?t("empty"):t("soon"))+'</h3><p>'+esc(t("emptyText"))+'</p></div>';return}
+  if(activeView==="table"){
+   grid.innerHTML='<div class="reboon-table-wrap"><table class="reboon-table"><thead><tr><th>'+t("date")+'</th><th>'+t("category")+'</th><th>'+t("type")+'</th><th>'+t("title")+'</th><th>'+t("platform")+'</th></tr></thead><tbody>'+list.map(e=>'<tr><td>'+esc(dateOf(e))+'</td><td>'+esc(e.category)+'</td><td>'+esc(e.type)+'</td><td>'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.title)+'</a>':esc(e.title))+'</td><td>'+esc(e.platform||"—")+'</td></tr>').join("")+'</tbody></table></div>';
+   return;
+  }
+  grid.innerHTML=list.map(e=>{
+   const cover=e.thumbnail?'<img src="'+esc(e.thumbnail)+'" alt="'+esc(e.title)+'" loading="lazy">':'<div class="reboon-card-placeholder">♡</div>';
+   const tags=(e.tags||[]).map(x=>'<span>'+esc(x)+'</span>').join("");
+   const links=[e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.type==="live"?t("watch"):t("open"))+' ↗</a>':"",e.translation_url?'<a href="'+esc(e.translation_url)+'" target="_blank" rel="noopener noreferrer">'+esc(t("translation"))+' ↗</a>':""].filter(Boolean).join("");
+   return '<article class="reboon-card"><a class="reboon-card-cover" href="'+esc(e.url||"#")+'" '+(e.url?'target="_blank" rel="noopener noreferrer"':'')+'>'+cover+'</a><div class="reboon-card-body"><div class="reboon-card-meta"><span>'+esc(e.category||"")+'</span><span>'+esc(dateOf(e))+'</span></div><h4>'+esc(e.title)+'</h4><p class="reboon-card-description">'+esc(e.description||e.summary||"")+'</p><div class="reboon-card-tags">'+tags+'</div><div class="reboon-card-links">'+links+'</div></div></article>';
+  }).join("");
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.reboonCategory;buttons.forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});render()}));
+ viewButtons.forEach(b=>b.addEventListener("click",()=>{activeView=b.dataset.reboonView;viewButtons.forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});render()}));
+ [search,platform,period,sort,from,to].forEach(el=>{el?.addEventListener("input",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()});el?.addEventListener("change",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()})});
+ const section=document.getElementById("reboonbabe");
+ const observer=new MutationObserver(()=>refreshLabels());
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ fetch("data/reboonbabe.json").then(r=>{if(!r.ok)throw new Error("ReBoonBabe data not created");return r.json()}).then(data=>{entries=Array.isArray(data)?data:[];populatePlatforms();render()}).catch(()=>{entries=[];render()});
+ refreshLabels();
+})();
