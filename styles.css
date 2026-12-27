@@ -1002,3 +1002,16 @@ body.page-mode main>section.page-active{display:block!important}
   backdrop-filter:blur(3px)!important;
   -webkit-backdrop-filter:blur(3px)!important;
 }
+
+
+/* Playroom: desloca a prateleira para a direita sem ampliar sua área e mantém os cartões translúcidos */
+.playroom-shelf{left:34%!important;right:6%!important;}
+.shelf-game,.shelf-game:hover,.shelf-game:focus-visible{
+  background:linear-gradient(145deg,rgba(217,181,176,.58),rgba(167,124,137,.54) 70%,rgba(118,85,99,.58))!important;
+  border:1px solid rgba(228,196,180,.32)!important;
+  border-radius:5px 5px 0 0!important;
+  box-shadow:0 5px 10px rgba(19,13,18,.22)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+@media(max-width:650px){.playroom-shelf{left:34%!important;right:6%!important;}}
