@@ -1408,66 +1408,51 @@ body.page-mode main>section.page-active{display:block!important}
 
 
 
-/* Projetos: carrossel horizontal no mesmo padrão de navegação da Trajetória. */
+/* Projetos: rolagem horizontal real com barra persistente e sincronizada. */
 .projects-timeline-scroll{position:relative;margin-top:22px}
 .projects-timeline-viewport{
- position:relative;height:clamp(620px,76vh,900px);overflow:hidden;
+ position:relative;height:clamp(620px,76vh,900px);overflow-x:auto;overflow-y:hidden;
  border:1px solid var(--line);
  background:radial-gradient(ellipse at 72% 48%,rgba(125,78,91,.16),transparent 48%),linear-gradient(135deg,#151115,#1b151a);
- touch-action:pan-y;
+ scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+ scrollbar-width:none;touch-action:pan-x pan-y;
 }
-.projects-timeline-track{height:100%;display:flex;align-items:stretch;will-change:transform;transition:transform .08s linear}
+.projects-timeline-viewport::-webkit-scrollbar{display:none}
+.projects-timeline-track{height:100%;width:100%;display:flex;align-items:stretch}
 .projects-timeline-track>.project-card{
- flex:0 0 100%;width:100%;height:100%;min-width:0;overflow-y:auto;
+ flex:0 0 100%;width:100%;height:100%;min-width:0;overflow-y:auto;scroll-snap-align:start;
  border:0;border-radius:0;box-shadow:none;background:transparent;
  padding:clamp(22px,4vw,48px);
 }
 .projects-timeline-track>.project-card .project-card-content{grid-template-columns:minmax(190px,.72fr) minmax(0,1.5fr)}
 .projects-timeline-track>.project-card .project-card-media{max-height:calc(100% - 10px);overflow-y:auto;padding-right:6px}
-.projects-slider-wrap{
- display:flex;align-items:center;gap:14px;width:100%;min-height:58px;
- margin:20px 2px 0;padding:10px 4px;overflow:visible;
+.projects-scrollbar-wrap{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;margin:18px 2px 0;padding:10px 4px}
+.projects-scrollbar{
+ position:relative;display:block;flex:1 1 auto;height:12px;min-width:0;border-radius:99px;
+ background:rgba(201,155,136,.22);border:1px solid rgba(201,155,136,.28);
+ cursor:pointer;touch-action:pan-y;outline-offset:5px;
 }
-.projects-slider-wrap .projects-range{
- --boon-thumb-image:url('assets/BoonBoem/1.png');
- display:block;flex:1 1 auto;width:100%;min-width:0;height:8px;min-height:8px;
- margin:0;padding:0;border:0;border-radius:99px;
- appearance:none;-webkit-appearance:none;
- background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
- cursor:grab;touch-action:pan-y;
+.projects-scrollbar-thumb{
+ position:absolute;left:0;top:0;height:100%;width:25%;min-width:34px;border-radius:99px;
+ background:linear-gradient(90deg,var(--gold),#e8b9a8);box-shadow:0 1px 7px #0008;
+ cursor:grab;touch-action:none;
 }
-.projects-slider-wrap .projects-range:active{cursor:grabbing}
-.projects-slider-wrap .projects-range::-webkit-slider-runnable-track{
- height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
-}
-.projects-slider-wrap .projects-range::-moz-range-track{
- height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold),rgba(201,155,136,.28));
-}
-.projects-slider-wrap .projects-range::-webkit-slider-thumb{
- appearance:none;-webkit-appearance:none;width:52px;height:52px;margin-top:-22px;
- border:0;border-radius:0;background:transparent var(--boon-thumb-image) center/contain no-repeat;
- filter:drop-shadow(0 3px 7px #0009);
-}
-.projects-slider-wrap .projects-range::-moz-range-thumb{
- width:52px;height:52px;border:0;border-radius:0;
- background:transparent var(--boon-thumb-image) center/contain no-repeat;
- filter:drop-shadow(0 3px 7px #0009);
-}
+.projects-scrollbar-thumb:active{cursor:grabbing}
 .projects-progress{display:flex;align-items:center;gap:14px;padding:14px 4px 0;color:var(--gold-light);font-size:10px;letter-spacing:.08em}
 .projects-progress>span:first-child{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .projects-progress .timeline-progress-line{height:2px;background:var(--line);flex:1;overflow:hidden}
 .projects-progress .timeline-progress-line i{display:block;width:0;height:100%;background:var(--gold)}
 @media(max-width:760px){
  .projects-timeline-scroll{margin-left:-22px;margin-right:-22px}
- .projects-timeline-viewport{height:clamp(700px,calc(100svh - 210px),900px);min-height:650px;touch-action:pan-y}
+ .projects-timeline-viewport{height:clamp(700px,calc(100svh - 210px),900px);min-height:650px}
  .projects-timeline-track>.project-card{padding:18px 22px}
  .projects-timeline-track>.project-card .project-card-content{grid-template-columns:minmax(0,1fr)}
  .projects-timeline-track>.project-card .project-card-media{max-height:48%;overflow-y:auto}
- .projects-slider-wrap{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin:18px 4px 0;padding:12px 4px 18px}
- .projects-range{display:block;min-height:18px;padding:0;touch-action:pan-y}
+ .projects-scrollbar-wrap{position:relative;z-index:3;gap:10px;margin:14px 4px 0;padding:12px 8px}
+ .projects-scrollbar{height:14px}
  .projects-progress{padding-top:8px}
 }
-@media(prefers-reduced-motion:reduce){.projects-timeline-track{transition:none}}
+@media(prefers-reduced-motion:reduce){.projects-timeline-viewport{scroll-behavior:auto}}
 
 
 /* Projetos: cada quadrante exibe até seis miniaturas; extras ficam no lightbox. */
