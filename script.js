@@ -1513,49 +1513,57 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: slider horizontal sincronizado com os quatro cards. */
+/* Projetos: mesmo controlador horizontal usado em Trajetória. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
  const range=document.getElementById("projects-range");
  if(!viewport||!track||!range)return;
- const cards=Array.from(track.children).filter(el=>el.classList.contains("project-card"));
+ const cards=Array.from(track.querySelectorAll(":scope > .project-card"));
  if(!cards.length)return;
  let distance=0;
  const updateActive=value=>{
   const progress=distance>0?Math.max(0,Math.min(1,value/distance)):0;
-  const index=Math.min(cards.length-1,Math.round(progress*(cards.length-1)));
+  const index=Math.min(cards.length-1,Math.max(0,Math.round(progress*(cards.length-1))));
   const label=document.getElementById("projects-progress-label");
   const count=document.getElementById("projects-progress-count");
   const fill=document.getElementById("projects-progress-fill");
-  if(label)label.textContent=cards[index].querySelector("h3")?.textContent||"Projeto";
+  if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
   if(fill)fill.style.width=(progress*100)+"%";
  };
- const moveTo=value=>{
-  const next=Math.max(0,Math.min(distance,Number(value)||0));
-  range.value=String(Math.round(next));
-  track.style.transform="translateX("+(-next)+"px)";
-  updateActive(next);
- };
  const measure=()=>{
-  if(!viewport.getClientRects().length||viewport.clientWidth<1)return;
-  const oldMax=Number(range.max)||0;
-  const oldValue=Number(range.value)||0;
-  const ratio=oldMax>0?oldValue/oldMax:0;
-  distance=Math.max(0,viewport.clientWidth*(cards.length-1));
+  if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
+  const previousDistance=distance;
+  const previousValue=Number(range.value)||0;
+  const progress=previousDistance>0?Math.min(1,Math.max(0,previousValue/previousDistance)):0;
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
   range.min="0";
-  range.max=String(Math.max(1,Math.round(distance)));
-  range.disabled=distance<2;
-  moveTo(distance*ratio);
+  range.max=String(Math.max(1,Math.ceil(distance)));
+  const value=Math.round(distance*progress);
+  range.value=String(value);
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
  };
- const schedule=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
- range.addEventListener("input",()=>moveTo(range.value));
- range.addEventListener("change",()=>moveTo(range.value));
- window.addEventListener("resize",schedule);
- window.addEventListener("pageshow",schedule);
- window.addEventListener("hashchange",schedule);
- if("ResizeObserver"in window){const ro=new ResizeObserver(schedule);ro.observe(viewport);}
- if(document.fonts?.ready)document.fonts.ready.then(schedule);
- schedule();
-})();;;
+ const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
+ const projectsSection=document.getElementById("projetos");
+ if(projectsSection&&"ResizeObserver"in window){
+  const resizeObserver=new ResizeObserver(scheduleMeasure);
+  resizeObserver.observe(projectsSection);
+  resizeObserver.observe(viewport);
+ }
+ if(projectsSection&&"MutationObserver"in window){
+  const visibilityObserver=new MutationObserver(scheduleMeasure);
+  visibilityObserver.observe(projectsSection,{attributes:true,attributeFilter:["class","style"]});
+ }
+ window.addEventListener("resize",scheduleMeasure);
+ window.addEventListener("hashchange",scheduleMeasure);
+ window.addEventListener("pageshow",scheduleMeasure);
+ if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
+ range.addEventListener("input",()=>{
+  const value=Math.max(0,Math.min(distance,Number(range.value)||0));
+  track.style.transform="translate3d("+(-value)+"px,0,0)";
+  updateActive(value);
+ });
+ scheduleMeasure();
+})();
