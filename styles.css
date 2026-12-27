@@ -739,7 +739,7 @@ body.page-mode main>section.page-active{display:block!important}
 .playroom-ceiling-light,.playroom-window,.playroom-wall-art,.playroom-low-cabinet,
 .playroom-side-wall,.playroom-floor,.playroom-mascot{display:none!important}
 .playroom-shelf{
-  left:8%;right:8%;top:49%;height:34%;
+  left:8%;right:8%;top:39%;height:34%;
   padding:18px 16px 0;
   background:transparent;
   border:0;
@@ -756,7 +756,7 @@ body.page-mode main>section.page-active{display:block!important}
 .shelf-game{backdrop-filter:blur(3px)}
 @media(max-width:650px){
   .playroom-scene{height:clamp(420px,112vw,590px);min-height:420px;background-position:center}
-  .playroom-shelf{left:3%;right:3%;top:49%;height:37%;padding:12px 5px 0}
+  .playroom-shelf{left:3%;right:3%;top:39%;height:37%;padding:12px 5px 0}
   .shelf-games{gap:5px}
   .shelf-game{padding:7px 2px 9px}
 }
