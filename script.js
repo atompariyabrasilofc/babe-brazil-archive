@@ -1513,66 +1513,70 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: navegação horizontal com a arte do BoonBoem no controle deslizante. */
-(() => {
+/* Projetos: rolagem horizontal nativa com indicador persistente. */
+(()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
- const range=document.getElementById("projects-range");
- if(!viewport||!track||!range)return;
+ const bar=document.getElementById("projects-scrollbar");
+ const thumb=document.getElementById("projects-scrollbar-thumb");
+ if(!viewport||!track||!bar||!thumb)return;
  const cards=Array.from(track.querySelectorAll(".project-card"));
  if(!cards.length)return;
- let distance=0;
- const updateThumb=index=>{
-  const src="assets/BoonBoem/"+(Math.min(13,index+1))+".png";
-  range.style.setProperty("--boon-thumb-image","url('"+src+"')");
- };
- const updateActive=value=>{
-  const index=Math.min(cards.length-1,Math.max(0,Math.round(distance?value/distance*(cards.length-1):0)));
-  updateThumb(index);
+ let maxScroll=0,travel=0,drag=null;
+ const updateActive=()=>{
+  const index=Math.min(cards.length-1,Math.max(0,Math.round(viewport.scrollLeft/Math.max(1,viewport.clientWidth))));
   const label=document.getElementById("projects-progress-label");
   const count=document.getElementById("projects-progress-count");
   const fill=document.getElementById("projects-progress-fill");
   if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
-  if(fill)fill.style.width=(cards.length>1?index/(cards.length-1)*100:100)+"%";
+  if(fill)fill.style.width+(cards.length>1?index/(cards.length-1)*100:100)+"%";
+  bar.setAttribute("aria-valuemax",String(cards.length));
+  bar.setAttribute("aria-valuenow",String(index+1));
  };
  const measure=()=>{
-  if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
-  const progress=distance>0?Math.min(1,Math.max(0,(Number(range.value)||0)/distance)):0;
-  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
-  range.min="0";range.max=String(Math.max(1,Math.ceil(distance)));
-  const value=Math.round(distance*progress);
-  range.value=String(value);
-  track.style.transform="translate3d("+(-value)+"px,0,0)";
-  updateActive(value);
+  const visible=bar.clientWidth;
+  maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+  const ratio=viewport.scrollWidth>0?viewport.clientWidth/viewport.scrollWidth:1;
+  const thumbWidth=Math.max(34,visible*ratio);
+  travel=Math.max(0,visible-thumbWidth);
+  thumb.style.width=Math.min(visible,thumbWidth)+"px";
+  const progress=maxScroll>0?viewport.scrollLeft/maxScroll:0;
+  thumb.style.transform="translate3d("+travel*progress+"px,0,0)";
+  updateActive();
  };
  const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
- range.addEventListener("input",()=>{
-  const value=Number(range.value);
-  track.style.transform="translate3d("+(-value)+"px,0,0)";
-  updateActive(value);
+ viewport.addEventListener("scroll",measure,{passive:true});
+ const setFromPointer=x=>{
+  const rect=bar.getBoundingClientRect();
+  const ratio=Math.max(0,Math.min(1,(x-rect.left-(thumb.offsetWidth/2))/Math.max(1,travel)));
+  viewport.scrollLeft=ratio*maxScroll;
+ };
+ bar.addEventListener("pointerdown",event=>{
+  if(event.target===thumb){
+   drag={id:event.pointerId,startX:event.clientX,startScroll:viewport.scrollLeft};
+   thumb.setPointerCapture?.(event.pointerId);
+  }else{setFromPointer(event.clientX)}
  });
- let swipeStart=null;
- viewport.addEventListener("pointerdown",event=>{
-  if(event.pointerType==="mouse"||event.target.closest("a,button,input,select"))return;
-  swipeStart={x:event.clientX,y:event.clientY};
- },{passive:true});
- viewport.addEventListener("pointerup",event=>{
-  if(!swipeStart)return;
-  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;swipeStart=null;
-  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.25)return;
-  const current=Math.round((Number(range.value)||0)/Math.max(1,distance)*(cards.length-1));
-  const next=Math.max(0,Math.min(cards.length-1,current+(dx<0?1:-1)));
-  range.value=String(Math.round(distance*next/Math.max(1,cards.length-1)));
-  track.style.transform="translate3d("+(-Number(range.value))+"px,0,0)";
-  updateActive(Number(range.value));
- },{passive:true});
- viewport.addEventListener("pointercancel",()=>{swipeStart=null},{passive:true});
+ thumb.addEventListener("pointermove",event=>{
+  if(!drag||drag.id!==event.pointerId)return;
+  viewport.scrollLeft=drag.startScroll+(event.clientX-drag.startX)*maxScroll/Math.max(1,travel);
+ });
+ const endDrag=event=>{if(drag&&drag.id===event.pointerId)drag=null};
+ thumb.addEventListener("pointerup",endDrag);
+ thumb.addEventListener("pointercancel",endDrag);
+ bar.addEventListener("keydown",event=>{
+  let next=viewport.scrollLeft;
+  if(event.key==="ArrowRight")next+=viewport.clientWidth;
+  else if(event.key==="ArrowLeft")next-=viewport.clientWidth;
+  else if(event.key==="Home")next=0;
+  else if(event.key==="End")next=maxScroll;
+  else return;
+  event.preventDefault();viewport.scrollTo({left:next,behavior:"smooth"});
+ });
  const section=document.getElementById("projetos");
  if(section&&"ResizeObserver"in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(section);observer.observe(viewport)}
- if(section&&"MutationObserver"in window){const observer=new MutationObserver(scheduleMeasure);observer.observe(section,{attributes:true,attributeFilter:["class","style"]})}
  window.addEventListener("resize",scheduleMeasure);
- window.addEventListener("hashchange",scheduleMeasure);
  window.addEventListener("pageshow",scheduleMeasure);
  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
  scheduleMeasure();
