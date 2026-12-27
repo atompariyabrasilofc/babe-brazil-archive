@@ -1513,16 +1513,15 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: rolagem horizontal nativa com indicador persistente. */
+/* Projetos: navegação horizontal com slider BoonBoem, no padrão da Trajetória. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
- const bar=document.getElementById("projects-scrollbar");
- const thumb=document.getElementById("projects-scrollbar-thumb");
- if(!viewport||!track||!bar||!thumb)return;
+ const range=document.getElementById("projects-range");
+ if(!viewport||!track||!range)return;
  const cards=Array.from(track.querySelectorAll(".project-card"));
  if(!cards.length)return;
- let maxScroll=0,travel=0,drag=null;
+ let maxScroll=0;
  const updateActive=()=>{
   const index=Math.min(cards.length-1,Math.max(0,Math.round(viewport.scrollLeft/Math.max(1,viewport.clientWidth))));
   const label=document.getElementById("projects-progress-label");
@@ -1531,52 +1530,36 @@ document.addEventListener("DOMContentLoaded", () => {
   if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
   if(fill)fill.style.width=(cards.length>1?index/(cards.length-1)*100:100)+"%";
-  bar.setAttribute("aria-valuemax",String(cards.length));
-  bar.setAttribute("aria-valuenow",String(index+1));
  };
  const measure=()=>{
-  const visible=bar.clientWidth;
+  if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
+  const previousMax=Number(range.max)||1000;
+  const previousValue=Number(range.value)||0;
+  const progress=previousMax>0?previousValue/previousMax:0;
   maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
-  const ratio=viewport.scrollWidth>0?viewport.clientWidth/viewport.scrollWidth:1;
-  const thumbWidth=Math.max(34,visible*ratio);
-  travel=Math.max(0,visible-thumbWidth);
-  thumb.style.width=Math.min(visible,thumbWidth)+"px";
-  const progress=maxScroll>0?viewport.scrollLeft/maxScroll:0;
-  thumb.style.transform="translate3d("+travel*progress+"px,0,0)";
+  range.min="0";range.max="1000";
+  range.value=String(Math.round(maxScroll*progress/Math.max(1,maxScroll)*1000));
+  range.disabled=maxScroll<=0;
+  if(maxScroll===0)range.value="0";
+  updateActive();
+ };
+ const syncFromScroll=()=>{
+  if(maxScroll<=0)maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+  range.value=String(Math.round((maxScroll?viewport.scrollLeft/maxScroll:0)*1000));
   updateActive();
  };
  const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
- viewport.addEventListener("scroll",measure,{passive:true});
- const setFromPointer=x=>{
-  const rect=bar.getBoundingClientRect();
-  const ratio=Math.max(0,Math.min(1,(x-rect.left-(thumb.offsetWidth/2))/Math.max(1,travel)));
-  viewport.scrollLeft=ratio*maxScroll;
- };
- bar.addEventListener("pointerdown",event=>{
-  if(event.target===thumb){
-   drag={id:event.pointerId,startX:event.clientX,startScroll:viewport.scrollLeft};
-   thumb.setPointerCapture?.(event.pointerId);
-  }else{setFromPointer(event.clientX)}
+ range.addEventListener("input",()=>{
+  const ratio=(Number(range.value)||0)/1000;
+  viewport.scrollTo({left:ratio*maxScroll,behavior:"auto"});
+  updateActive();
  });
- thumb.addEventListener("pointermove",event=>{
-  if(!drag||drag.id!==event.pointerId)return;
-  viewport.scrollLeft=drag.startScroll+(event.clientX-drag.startX)*maxScroll/Math.max(1,travel);
- });
- const endDrag=event=>{if(drag&&drag.id===event.pointerId)drag=null};
- thumb.addEventListener("pointerup",endDrag);
- thumb.addEventListener("pointercancel",endDrag);
- bar.addEventListener("keydown",event=>{
-  let next=viewport.scrollLeft;
-  if(event.key==="ArrowRight")next+=viewport.clientWidth;
-  else if(event.key==="ArrowLeft")next-=viewport.clientWidth;
-  else if(event.key==="Home")next=0;
-  else if(event.key==="End")next=maxScroll;
-  else return;
-  event.preventDefault();viewport.scrollTo({left:next,behavior:"smooth"});
- });
+ viewport.addEventListener("scroll",syncFromScroll,{passive:true});
  const section=document.getElementById("projetos");
- if(section&&"ResizeObserver"in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(section);observer.observe(viewport)}
+ if(section&&"ResizeObserver"in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(section);observer.observe(viewport);}
+ if(section&&"MutationObserver"in window){const observer=new MutationObserver(scheduleMeasure);observer.observe(section,{attributes:true,attributeFilter:["class","style"]});}
  window.addEventListener("resize",scheduleMeasure);
+ window.addEventListener("hashchange",scheduleMeasure);
  window.addEventListener("pageshow",scheduleMeasure);
  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
  scheduleMeasure();
