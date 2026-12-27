@@ -219,9 +219,21 @@
     <div class="section-heading"><div><p class="eyebrow">ESTILO · PRODUÇÕES · MEMÓRIAS</p><h2>Armário da Moda</h2><p class="section-lead">Um espaço para reunir os looks da Aoom, registrar cada produção e guardar as referências de estilo.</p></div></div>
     <div class="fashion-closet-intro">
       <div class="fashion-hanger" aria-hidden="true">♧</div>
-      <div><p class="eyebrow">COLEÇÃO DE LOOKS</p><h3>Cada look conta uma história.</h3><p>As produções da Aoom serão organizadas aqui em uma galeria própria, para explorar roupas, acessórios e momentos especiais.</p></div>
+      <div><p class="eyebrow">COLEÇÃO DE LOOKS</p><h3>Cada look conta uma história.</h3><p>Explore as produções da Aoom por categoria e descubra as referências de moda de cada momento.</p></div>
     </div>
-    <div class="fashion-empty-state"><span>✧</span><p>O armário está sendo preparado.</p><small>Os looks serão adicionados aqui.</small></div>
+    <nav class="fashion-category-nav" aria-label="Categorias do Armário da Moda">
+      <button type="button" class="fashion-category active" data-fashion-category="all" aria-pressed="true">All Looks</button>
+      <button type="button" class="fashion-category" data-fashion-category="events" aria-pressed="false">Events</button>
+      <button type="button" class="fashion-category" data-fashion-category="casual" aria-pressed="false">Casual</button>
+      <button type="button" class="fashion-category" data-fashion-category="airport" aria-pressed="false">Airport</button>
+      <button type="button" class="fashion-category" data-fashion-category="brand-events" aria-pressed="false">Brand Events</button>
+      <button type="button" class="fashion-category" data-fashion-category="accessories" aria-pressed="false">Accessories</button>
+      <button type="button" class="fashion-category" data-fashion-category="brands" aria-pressed="false">Brand Directory</button>
+    </nav>
+    <div class="fashion-category-content" id="fashion-category-content" aria-live="polite">
+      <div class="fashion-category-heading"><p class="eyebrow">ALL LOOKS</p><h3>Todos os looks</h3></div>
+      <div class="fashion-empty-state"><span>✧</span><p>O catálogo está sendo preparado.</p><small>Os looks serão adicionados e organizados aqui em ordem cronológica.</small></div>
+    </div>
   </section>
 
   <section class="section-shell fame-section" id="estante-da-fama">
