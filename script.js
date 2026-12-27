@@ -794,8 +794,7 @@
     if (hasNewContent) apply(currentLanguage);
   });
   translationObserver.observe(document.body, {childList:true, subtree:true});
-;
-
+})();
 
 /* Calendário funcional da agenda Aoom — horários da Tailândia e de Brasília. */
 (() => {
