@@ -989,3 +989,16 @@ body.page-mode main>section.page-active{display:block!important}
   .shelf-game small{font-size:clamp(5px,1.3vw,6.5px)!important;line-height:1.05!important}
   .playroom-shelf-board{bottom:-7px!important;height:9px!important}
 }
+
+
+/* Restaura o acabamento translúcido dos cartões sem alterar suas dimensões */
+.shelf-game,
+.shelf-game:hover,
+.shelf-game:focus-visible{
+  background:linear-gradient(145deg,rgba(217,181,176,.58),rgba(167,124,137,.54) 70%,rgba(118,85,99,.58))!important;
+  border:1px solid rgba(228,196,180,.32)!important;
+  border-radius:5px 5px 0 0!important;
+  box-shadow:0 5px 10px rgba(19,13,18,.22)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
