@@ -1169,51 +1169,42 @@ document.addEventListener("DOMContentLoaded", () => {
     accessories: { eyebrow: "ACCESSORIES", title: "Accessories", detail: "Acessórios e detalhes dos looks serão organizados nesta categoria." },
     brands: { eyebrow: "BRAND DIRECTORY", title: "Brand Directory", detail: "Um índice das marcas identificadas nas produções da Aoom será organizado aqui." }
   };
-  let fashionTreePromise;
-  async function renderFashionCategory(key, info) {
+  const casualLooks = [
+    "IMG_5376.jpeg", "IMG_5373.jpeg", "IMG_5370.jpeg", "IMG_5367.jpeg",
+    "IMG_5364.jpeg", "IMG_5361.jpeg", "IMG_5359.jpeg", "IMG_5355.jpeg",
+    "IMG_5354.jpeg", "IMG_5351.jpeg", "IMG_5350.jpeg", "IMG_5347.jpeg",
+    "IMG_5344.jpeg"
+  ];
+  function renderFashionCategory(key, info) {
     fashionContent.innerHTML = '<div class="fashion-category-heading"><p class="eyebrow"></p><h3></h3></div><div class="fashion-empty-state"><span>✧</span><p></p><small></small></div>';
     fashionContent.querySelector(".eyebrow").textContent = info.eyebrow;
     fashionContent.querySelector("h3").textContent = info.title;
     fashionContent.querySelector(".fashion-empty-state p").textContent = info.title === "Todos os looks" ? "O catálogo está sendo preparado." : info.title;
     fashionContent.querySelector(".fashion-empty-state small").textContent = info.detail;
     if (key !== "all" && key !== "casual") return;
-    try {
-      fashionTreePromise ||= fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1").then(response => {
-        if (!response.ok) throw new Error("Não foi possível carregar o catálogo de moda.");
-        return response.json();
-      });
-      const tree = await fashionTreePromise;
-      if (!fashionContent.isConnected || !fashionNav.querySelector('[data-fashion-category].active')) return;
-      const folder = "assets/Armario-da-Moda/Casual/";
-      const images = (tree.tree || [])
-        .filter(item => item.type === "blob" && item.path.startsWith(folder) && /\.(avif|gif|jpe?g|png|webp)$/i.test(item.path))
-        .sort((a,b) => b.path.localeCompare(a.path, "en"));
-      if (!images.length) return;
-      fashionContent.querySelector(".fashion-empty-state")?.remove();
-      const grid = document.createElement("div");
-      grid.className = "fashion-look-grid";
-      images.forEach((item, index) => {
-        const card = document.createElement("article");
-        card.className = "fashion-look-card";
-        const image = document.createElement("img");
-        image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path;
-        image.alt = "Look casual " + String(index + 1).padStart(2, "0") + " de Aoom Thaweeporn";
-        image.loading = "lazy";
-        image.draggable = false;
-        const caption = document.createElement("div");
-        caption.className = "fashion-look-caption";
-        const title = document.createElement("strong");
-        title.textContent = "LOOK " + String(index + 1).padStart(2, "0");
-        const note = document.createElement("small");
-        note.textContent = "AOOM THAWEEPORN";
-        caption.append(title, note);
-        card.append(image, caption);
-        grid.append(card);
-      });
-      fashionContent.append(grid);
-    } catch (error) {
-      console.warn("Armário da Moda:", error);
-    }
+    const folder = "assets/Armario-da-Moda/Casual/";
+    fashionContent.querySelector(".fashion-empty-state")?.remove();
+    const grid = document.createElement("div");
+    grid.className = "fashion-look-grid";
+    casualLooks.forEach((filename, index) => {
+      const card = document.createElement("article");
+      card.className = "fashion-look-card";
+      const image = document.createElement("img");
+      image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + folder + filename;
+      image.alt = "Look casual " + String(index + 1).padStart(2, "0") + " de Aoom Thaweeporn";
+      image.loading = "lazy";
+      image.draggable = false;
+      const caption = document.createElement("div");
+      caption.className = "fashion-look-caption";
+      const title = document.createElement("strong");
+      title.textContent = "LOOK " + String(index + 1).padStart(2, "0");
+      const note = document.createElement("small");
+      note.textContent = "AOOM THAWEEPORN";
+      caption.append(title, note);
+      card.append(image, caption);
+      grid.append(card);
+    });
+    fashionContent.append(grid);
   }
   fashionNav.addEventListener("click", event => {
     const button = event.target.closest("[data-fashion-category]");
