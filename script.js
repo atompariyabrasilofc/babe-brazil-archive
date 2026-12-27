@@ -1513,7 +1513,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: cards com altura uniforme e navegação horizontal da Trajetória. */
+/* Projetos: cards com altura uniforme; navegação isolada abaixo da exibição. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
@@ -1536,8 +1536,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
   const previousProgress=distance>0?(Number(range.value)||0)/distance:0;
   cards.forEach(card=>card.style.setProperty("--projects-card-height","auto"));
-  const maxHeight=Math.ceil(Math.max(...cards.map(card=>card.getBoundingClientRect().height)));
+  const mobile=window.matchMedia("(max-width:760px)").matches;
+  const minHeight=mobile?820:720;
+  const maxHeight=Math.max(minHeight,...cards.map(card=>Math.ceil(Math.max(card.scrollHeight,card.getBoundingClientRect().height))));
   cards.forEach(card=>card.style.setProperty("--projects-card-height",maxHeight+"px"));
+  viewport.style.height=maxHeight+"px";
+  track.style.height=maxHeight+"px";
   distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
   range.min="0";
   range.max=String(Math.max(1,Math.ceil(distance)));
