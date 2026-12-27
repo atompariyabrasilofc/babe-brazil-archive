@@ -1530,7 +1530,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fill=document.getElementById("projects-progress-fill");
   if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
-  if(fill)fill.style.width+(cards.length>1?index/(cards.length-1)*100:100)+"%";
+  if(fill)fill.style.width=(cards.length>1?index/(cards.length-1)*100:100)+"%";
   bar.setAttribute("aria-valuemax",String(cards.length));
   bar.setAttribute("aria-valuenow",String(index+1));
  };
