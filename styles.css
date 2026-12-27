@@ -1235,3 +1235,7 @@ body.page-mode main>section.page-active{display:block!important}
 /* Eleva mais uma etapa a prateleira inferior, sem alterar os demais elementos */
 .playroom-shelf-secondary{top:29%!important}
 @media(max-width:650px){.playroom-shelf-secondary{top:29%!important}}
+
+/* Desce apenas um pouco a prateleira superior, preservando a inferior */
+.playroom-shelf:not(.playroom-shelf-secondary){top:14%!important}
+@media(max-width:650px){.playroom-shelf:not(.playroom-shelf-secondary){top:14%!important}}
