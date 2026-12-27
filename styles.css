@@ -1115,3 +1115,29 @@ body.page-mode main>section.page-active{display:block!important}
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
   }
 }
+
+/* Mascote virtual BoonBoem — cômodos, necessidades e interação */
+.boem-topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;margin:12px 0;background:#30232e;border:1px solid #795466;border-radius:10px;color:#f6dce5;font-weight:700}
+.boem-needs{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;padding:12px;background:#241b24;border:1px solid #624653;border-radius:10px}
+.boem-needs label{display:grid;grid-template-columns:1fr;gap:4px;font-size:11px;color:#f0dbe2}
+.boem-needs meter{width:100%;height:12px;accent-color:#d7a8b6}
+.boem-room-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:13px 0}
+.boem-room-nav button{padding:9px 3px;border:1px solid #805b6c;border-radius:8px;background:#2b2029;color:#f5e8ec;font-size:12px;cursor:pointer}
+.boem-room-nav button.active{background:#d7a8b6;color:#281b23;border-color:#d7a8b6}
+.boem-room{position:relative;min-height:350px;overflow:hidden;padding:15px 12px 18px;border:1px solid #8b6878;border-radius:13px;background:radial-gradient(ellipse at 50% 75%,#f2d5df 0 24%,transparent 25%),linear-gradient(180deg,#d7b8c6 0%,#e8ced7 62%,#b88e9e 62%,#a77d8e 100%);text-align:center;color:#392631}
+.boem-room-label{font-size:10px;letter-spacing:2px;font-weight:800;color:#654655}
+.boem-speech{display:table;margin:14px auto 3px;padding:9px 14px;max-width:90%;border-radius:15px;background:#fff7f5;color:#593b4a;font-size:13px;box-shadow:0 3px 10px #593b4a22}
+.boem-character-wrap{position:relative;display:grid;place-items:center;width:190px;height:180px;margin:0 auto;animation:boem-bob 2.5s ease-in-out infinite}
+.boem-character-wrap img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #563d4b44);user-select:none}
+.boem-character-wrap.sleeping{animation:boem-sleep 3.5s ease-in-out infinite;filter:saturate(.75)}
+.boem-character-wrap.tired{animation:boem-tired 3s ease-in-out infinite}
+.boem-heart{position:absolute;right:18px;top:20px;color:#d56e91;font-size:24px;animation:boem-heart 1.5s ease-in-out infinite}
+.boem-mood{margin:0;font-weight:800;color:#553747}.boem-status{margin:3px 0 10px;font-size:12px;color:#654c59}
+.boem-room-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.boem-room-actions button{padding:10px 13px;border:1px solid #805b6c;border-radius:9px;background:#fff1f4;color:#583747;font-weight:700;cursor:pointer}
+.boem-note{min-height:20px;text-align:center;font-size:12px;color:#e4c7d2}
+@keyframes boem-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes boem-sleep{0%,100%{transform:translateY(3px) scale(.97)}50%{transform:translateY(7px) scale(.97)}}
+@keyframes boem-tired{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes boem-heart{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+@media(max-width:500px){.boem-room{min-height:320px;padding:12px 8px}.boem-character-wrap{width:160px;height:155px}.boem-room-nav{gap:4px}.boem-room-nav button{font-size:10px;padding:9px 1px}.boem-needs{gap:8px}.boem-room-actions button{font-size:12px;padding:9px}}
