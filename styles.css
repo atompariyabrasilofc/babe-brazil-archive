@@ -1470,10 +1470,13 @@ body.page-mode main>section.page-active{display:block!important}
 @media(prefers-reduced-motion:reduce){.projects-timeline-track{transition:none}}
 
 
-/* Grand Sport Day: uma única capa visível; todos os registros extras ficam no visualizador. */
-.project-photo-stack{position:relative;display:block;width:100%;max-width:360px;aspect-ratio:4/3;margin:8px auto 18px;cursor:zoom-in}
-.project-photo-stack figure{position:absolute;inset:0;display:none;margin:0;width:100%;height:100%;padding:7px;background:#211a1e;border:1px solid rgba(228,196,180,.48);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.38)}
-.project-photo-stack figure:first-child{display:block}
-.project-photo-stack img{display:block;width:100%;height:calc(100% - 25px);object-fit:cover;border-radius:7px}
-.project-photo-stack figcaption{height:22px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#e7d5ce}
-@media(max-width:700px){.project-photo-stack{max-width:100%;margin:8px 0 18px}}
+/* Projetos: cada quadrante exibe até seis miniaturas; extras ficam no lightbox. */
+.projects-page .project-photo-bubbles,
+.projects-page .project-receipt-grid{
+  max-height:none!important;
+  overflow:visible!important;
+}
+.projects-page .project-photo-bubbles figure:nth-child(n+7),
+.projects-page .project-receipt-grid figure:nth-child(n+7){
+  display:none!important;
+}
