@@ -1199,3 +1199,18 @@ body.page-mode main>section.page-active{display:block!important}
     background-size:100% 100%!important;
   }
 }
+
+/* Cards da Playroom: remover a área vazia acima dos títulos */
+.playroom-shelf:not(.playroom-shelf-secondary) .shelf-games,
+.playroom-shelf-secondary .shelf-games{align-items:end!important}
+.playroom-shelf:not(.playroom-shelf-secondary) .shelf-game,
+.playroom-shelf-secondary .shelf-game{
+ height:auto!important;min-height:0!important;align-self:end!important;
+ justify-content:flex-end!important;padding:6px 2px 5px!important;gap:3px!important
+}
+.playroom-shelf:not(.playroom-shelf-secondary) .shelf-game .game-object,
+.playroom-shelf-secondary .shelf-game .game-object{margin-top:0!important;margin-bottom:0!important}
+@media(max-width:650px){
+ .playroom-shelf:not(.playroom-shelf-secondary) .shelf-game,
+ .playroom-shelf-secondary .shelf-game{height:auto!important;min-height:0!important;padding:5px 2px 4px!important;gap:2px!important}
+}
