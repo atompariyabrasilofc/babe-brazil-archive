@@ -816,3 +816,65 @@ body.page-mode main>section.page-active{display:block!important}
 @media(max-width:500px){.memory-dialog{padding:18px 12px}.memory-levels{grid-template-columns:1fr}.memory-board{gap:5px}.memory-register-row{display:grid;grid-template-columns:1fr}}
 
 .puzzle-object img{width:100%;height:100%;object-fit:contain;display:block}
+
+
+/* Ajuste da composição do quarto: imagem maior e jogos concentrados na área central marcada */
+@media(min-width:651px){
+  .playroom-scene{
+    height:clamp(650px,70vw,820px)!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+  }
+  .playroom-shelf{
+    left:20%!important;
+    right:20%!important;
+    top:22%!important;
+    height:25%!important;
+    padding:4px 5px 11px!important;
+  }
+  .shelf-games{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  .shelf-game{
+    min-height:70%!important;
+    padding:5px 3px 6px!important;
+  }
+}
+@media(max-width:650px){
+  .playroom-scene{
+    height:clamp(650px,94vw,780px)!important;
+    min-height:650px!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+  }
+  .playroom-shelf{
+    left:20%!important;
+    right:20%!important;
+    top:22%!important;
+    height:25%!important;
+    padding:4px 3px 10px!important;
+  }
+  .shelf-games{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-rows:1fr!important;
+    gap:3px!important;
+    align-items:end!important;
+  }
+  .shelf-game{
+    min-height:70%!important;
+    padding:4px 2px 5px!important;
+    gap:2px!important;
+  }
+  .game-object{
+    width:clamp(25px,6vw,34px)!important;
+    height:clamp(28px,7vw,38px)!important;
+    margin:0 auto 2px!important;
+  }
+  .shelf-game strong{font-size:clamp(6px,1.5vw,8px)!important;line-height:1.08!important}
+  .shelf-game small{font-size:clamp(5px,1.2vw,6.5px)!important;line-height:1.05!important}
+  .playroom-shelf-board{
+    bottom:-7px!important;
+    height:10px!important;
+  }
+}
