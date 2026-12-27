@@ -739,14 +739,17 @@ body.page-mode main>section.page-active{display:block!important}
 .playroom-ceiling-light,.playroom-window,.playroom-wall-art,.playroom-low-cabinet,
 .playroom-side-wall,.playroom-floor,.playroom-mascot{display:none!important}
 .playroom-shelf{
-  left:8%;right:8%;top:calc(39% - 30px);height:34%;
-  padding:18px 16px 0;
+  left:9%;right:9%;top:40%;height:26%;
+  padding:8px 10px 0;
   background:transparent;
   border:0;
   box-shadow:none;
   transform:none;
   animation:none;
 }
+.playroom-shelf-board{display:none!important}
+.shelf-games{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.shelf-game{min-height:78%;padding:6px 4px 8px;gap:4px}
 .shelf-label{
   top:-30px;
   background:rgba(35,23,31,.88);
@@ -756,7 +759,9 @@ body.page-mode main>section.page-active{display:block!important}
 .shelf-game{backdrop-filter:blur(3px)}
 @media(max-width:650px){
   .playroom-scene{height:clamp(420px,112vw,590px);min-height:420px;background-position:center}
-  .playroom-shelf{left:3%;right:3%;top:calc(39% - 30px);height:37%;padding:12px 5px 0}
-  .shelf-games{gap:5px}
-  .shelf-game{padding:7px 2px 9px}
+  .playroom-shelf{left:7%;right:7%;top:40%;height:26%;padding:6px 4px 0}
+  .shelf-games{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .shelf-game{min-height:76%;padding:5px 2px 7px;gap:3px}
+  .shelf-game strong{font-size:clamp(7px,1.8vw,9px)}
+  .shelf-game small{font-size:clamp(6px,1.45vw,7px)}
 }
