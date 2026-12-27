@@ -878,3 +878,114 @@ body.page-mode main>section.page-active{display:block!important}
     height:10px!important;
   }
 }
+
+
+/* Correção definitiva da prateleira: posição mais alta e capas sem cartões esfumaçados */
+.playroom-scene{
+  height:clamp(720px,88vw,900px)!important;
+  min-height:720px!important;
+  background-size:100% 100%!important;
+  background-position:center center!important;
+}
+.playroom-shelf{
+  position:absolute!important;
+  left:20%!important;
+  right:20%!important;
+  top:13%!important;
+  height:23%!important;
+  padding:0 4px 12px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.shelf-games{
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:1fr!important;
+  align-items:end!important;
+  gap:5px!important;
+}
+.shelf-game,
+.shelf-game:hover,
+.shelf-game:focus-visible{
+  min-width:0!important;
+  min-height:0!important;
+  padding:0 2px 5px!important;
+  gap:3px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  transform:none!important;
+}
+.game-object,
+.memory-object,
+.puzzle-object,
+.pet-object,
+.maze-object{
+  display:grid!important;
+  place-items:center!important;
+  width:clamp(36px,5vw,58px)!important;
+  height:clamp(40px,5.8vw,66px)!important;
+  margin:0 auto 2px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  overflow:visible!important;
+}
+.game-object img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.shelf-game strong{
+  color:#392631!important;
+  text-shadow:0 1px 3px #fff9!important;
+}
+.shelf-game small{
+  color:#513a43!important;
+  text-shadow:0 1px 3px #fff9!important;
+}
+.playroom-shelf-board{
+  display:block!important;
+  bottom:-8px!important;
+  height:11px!important;
+  box-shadow:0 7px 12px #160e1466!important;
+}
+@media(max-width:650px){
+  .playroom-scene{
+    height:clamp(720px,112vw,850px)!important;
+    min-height:720px!important;
+    background-size:100% 100%!important;
+  }
+  .playroom-shelf{
+    left:20%!important;
+    right:20%!important;
+    top:13%!important;
+    height:23%!important;
+    padding:0 2px 10px!important;
+  }
+  .shelf-games{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important}
+  .shelf-game{padding:0 1px 4px!important;gap:2px!important}
+  .game-object,.memory-object,.puzzle-object,.pet-object,.maze-object{
+    width:clamp(30px,8vw,42px)!important;
+    height:clamp(34px,9vw,48px)!important;
+    margin:0 auto 1px!important;
+  }
+  .shelf-game strong{font-size:clamp(6px,1.65vw,8px)!important;line-height:1.08!important}
+  .shelf-game small{font-size:clamp(5px,1.3vw,6.5px)!important;line-height:1.05!important}
+  .playroom-shelf-board{bottom:-7px!important;height:9px!important}
+}
