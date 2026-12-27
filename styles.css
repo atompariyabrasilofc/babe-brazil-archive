@@ -671,7 +671,7 @@ body.page-mode main>section.page-active{display:block!important}
 .fashion-closet-intro,.fame-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:34px 38px;border:1px solid var(--line);background:linear-gradient(115deg,rgba(201,155,136,.09),rgba(255,255,255,.015));}
 .fashion-closet-intro h3,.fame-intro h3{font:500 clamp(25px,3vw,36px)/1.2 var(--serif);color:#f3e9e4;margin:8px 0 10px;}
 .fashion-closet-intro p:not(.eyebrow),.fame-intro p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--muted);max-width:620px;margin:0;}
-.fashion-hanger{width:92px;height:92px;flex:0 0 92px;border:1px solid rgba(201,155,136,.4);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font:400 52px var(--serif);}
+.fashion-hanger{width:92px;height:92px;flex:0 0 92px;border:1px solid rgba(201,155,136,.4);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#211820;}.fashion-hanger.fashion-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%;}
 .fashion-empty-state{text-align:center;padding:54px 20px 24px;color:var(--muted);}
 .fashion-empty-state>span{display:block;color:var(--gold);font:32px var(--serif);margin-bottom:12px;}
 .fashion-empty-state p{font:500 20px var(--serif);color:#f3e9e4;margin:0 0 7px;}
