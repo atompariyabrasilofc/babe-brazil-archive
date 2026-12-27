@@ -23,7 +23,7 @@ enemyImgs[2].src="assets/Jogos/Babe-Maze/BoonBoem/BoonBoem%20.png";
 
 let MAP=[],W=9,H=9,CW=40,CH=40;
 const start={x:1,y:1};
-let prisonCells=[],prisonGate={x:4,y:3},enemyStarts=[];
+let prisonCells=[],prisonExits=[],prisonGate={x:4,y:3},enemyStarts=[];
 function generateMaze(){
  const sizeByLevel=[
   [9,9],[11,11],[13,11],[13,13],[15,13],[15,15],[17,15],[19,15],[19,17],[21,17]
@@ -43,9 +43,13 @@ function generateMaze(){
  const cx=Math.floor(W/2),cy=Math.floor(H/2);
  prisonCells=[{x:cx-1,y:cy},{x:cx,y:cy},{x:cx+1,y:cy}];
  prisonCells.forEach(cell=>carve(cell.x,cell.y));
- prisonGate={x:cx,y:cy-1};carve(prisonGate.x,prisonGate.y);
- // Garante acesso à prisão e mantém o corredor de entrada conectado ao labirinto.
- carve(cx,cy-2);carve(cx,cy-3);
+ // Cada cela ganha uma casa de saída; as três saídas se unem ao corredor central.
+ prisonExits=prisonCells.map(cell=>({x:cell.x,y:cy-1}));
+ prisonExits.forEach(cell=>carve(cell.x,cell.y));
+ prisonGate={x:cx,y:cy-1};
+ for(let y=1;y<=cy-1;y++)carve(cx,y);
+ // Liga o corredor central ao caminho inicial do labirinto para garantir conectividade.
+ for(let x=1;x<=cx;x++)carve(x,1);
  enemyStarts=prisonCells.map(cell=>({...cell}));
  MAP=MAP.map(row=>row.join(""));
  canvas.width=W*CW;canvas.height=H*CH;
@@ -205,14 +209,14 @@ function draw(){
   if(wall(x,y)){ctx.fillStyle="#5e344e";ctx.strokeStyle="#c28b91";ctx.lineWidth=1.5;roundRect(ctx,px+2,py+2,CW-4,CH-4,8);ctx.fill();ctx.stroke();}
   else if(pellets.has(key(x,y))){ctx.fillStyle="#f3d5c7";ctx.beginPath();ctx.arc(px+CW/2,py+CH/2,3.1,0,Math.PI*2);ctx.fill();}
  }
- // Prisão central: os antagonistas aguardam aqui e saem pela passagem superior.
- const prisonX=7*CW,prisonY=7*CH;
+ // Prisão central: posicionada de acordo com o tamanho do labirinto atual.
+ const prisonX=prisonCells[0].x*CW,prisonY=prisonCells[0].y*CH;
  ctx.save();ctx.fillStyle="#21121f";ctx.strokeStyle="#e5a9b5";ctx.lineWidth=3;
  ctx.fillRect(prisonX+3,prisonY+3,3*CW-6,CH-6);ctx.strokeRect(prisonX+3,prisonY+3,3*CW-6,CH-6);
  for(let bar=1;bar<6;bar++){const bx=prisonX+bar*(3*CW/6);ctx.beginPath();ctx.moveTo(bx,prisonY+5);ctx.lineTo(bx,prisonY+CH-5);ctx.stroke();}
  ctx.fillStyle="#f3d5c7";ctx.font="bold 10px sans-serif";ctx.textAlign="center";ctx.fillText("PRISÃO",prisonX+1.5*CW,prisonY+CH-9);ctx.restore();
- // Portão da prisão.
- ctx.save();ctx.strokeStyle="#f1c6cd";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(8*CW+8,6*CH+4);ctx.lineTo(8*CW+CW-8,6*CH+4);ctx.stroke();ctx.restore();
+ // Portão central entre a prisão e as três casas de saída.
+ ctx.save();ctx.strokeStyle="#f1c6cd";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(prisonGate.x*CW+8,prisonCells[0].y*CH+3);ctx.lineTo(prisonGate.x*CW+CW-8,prisonCells[0].y*CH+3);ctx.stroke();ctx.restore();
  powerups.forEach(p=>{ctx.save();if(p.expiresAt){ctx.globalAlpha=Math.max(.35,Math.min(1,(p.expiresAt-now())/8000));}ctx.font="23px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.icon,p.x*CW+CW/2,p.y*CH+CH/2);ctx.restore();});
  drawSprite(skins[selectedSkin-1],player.x,player.y,"#f5d2ca");
  enemies.forEach((e,i)=>drawSprite(enemyImgs[i],e.x,e.y,["#d77b92","#9d9bd5","#d4a46e"][i]));
@@ -249,12 +253,14 @@ function enemyMove(enemy){
  if(effects.stop>now())return;
  if(enemy.inPrison){
   if(tick<enemy.releaseAt)return;
+  const exit=prisonExits[enemy.id]||prisonGate;
+  enemy.x=exit.x;enemy.y=exit.y;
   enemy.inPrison=false;
-  setMessage("Um antagonista foi libertado da prisão central!");
+  setMessage("Um antagonista saiu da prisão e entrou no labirinto!");
  }
  const candidates=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dy])=>({x:enemy.x+dx,y:enemy.y+dy})).filter(p=>!wall(p.x,p.y)&&!inPrison(p.x,p.y));
  if(!candidates.length)return;
- const headingHome=enemy.x>=6&&enemy.x<=10&&enemy.y>=5&&enemy.y<=7;
+ const headingHome=Math.abs(enemy.x-prisonGate.x)<=2&&Math.abs(enemy.y-prisonGate.y)<=2;
  candidates.sort((a,b)=>{
   const target=headingHome?prisonGate:player;
   const da=Math.abs(a.x-target.x)+Math.abs(a.y-target.y),db=Math.abs(b.x-target.x)+Math.abs(b.y-target.y);
