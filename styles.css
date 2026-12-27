@@ -552,6 +552,25 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .agenda-year-range{--boon-thumb-image:url('assets/BoonBoem/1.png')}
 @media(max-width:600px){.agenda-timeline-controls{padding:15px 12px 8px}.agenda-timeline-heading{align-items:flex-start;flex-direction:column;gap:8px}.agenda-slider-wrap{gap:8px}.agenda-slider-wrap .timeline-range-hint{white-space:normal;font-size:9px}}
 
+
+
+/* Projetos: informações à esquerda; fotos do projeto acima e comprovantes abaixo à direita. */
+.project-era{grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);align-items:stretch}
+.project-era .era-copy{grid-column:1;grid-row:1}
+.project-unlimited-layout{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);align-content:stretch;gap:10px;overflow-y:auto}
+.project-unlimited-gallery{justify-content:center}
+.project-unlimited-gallery:first-child{grid-row:1}
+.project-unlimited-gallery.project-receipts{grid-row:2}
+.project-record-group .project-records{grid-template-columns:minmax(0,1fr);gap:8px}
+.project-record-group .project-record{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.project-record-group .project-photo-placeholder{width:100%;max-width:100%}
+.project-record-group .project-record figcaption{width:100%;text-align:center}
+@media(max-width:700px){
+ .project-era{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .project-era .era-copy{grid-column:1;grid-row:1}
+ .project-unlimited-layout{grid-column:1;grid-row:2;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+}
+
 /* Projetos — seis registros de Unlimited Love, em dois grupos visíveis. */
 .projects-page{scroll-margin-top:90px}
 .projects-page .section-heading{align-items:flex-end;gap:22px;flex-wrap:wrap}
