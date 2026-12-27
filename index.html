@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261226-7">\n  <link rel="stylesheet" href="babe-maze.css?v=20261226-2">
-  <link rel="stylesheet" href="puzzle.css?v=20261226-1">
+  <link rel="stylesheet" href="puzzle.css?v=20261226-3">
 </head>
 <body class="page-mode home-active">
 <header class="site-header">
@@ -247,9 +247,10 @@
     </div>
     <p class="playroom-hint">Toque em um jogo na prateleira para abrir. O quarto tem movimento suave e se adapta à tela do celular.</p>
     <dialog class="puzzle-dialog" id="puzzle-dialog" aria-labelledby="puzzle-title"><button class="game-dialog-close" type="button" aria-label="Fechar">×</button><div id="puzzle-app">
-<section id="puzzle-setup"><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3 id="puzzle-title">Quebra-cabeça Babe</h3><p class="puzzle-lead">Escolha uma foto e a dificuldade. Depois, organize as peças para reconstruir a imagem.</p>
-<div class="puzzle-mode-row"><button class="puzzle-mode active" type="button" data-puzzle-size="3">Fácil · 3 × 3</button><button class="puzzle-mode" type="button" data-puzzle-size="4">Médio · 4 × 4</button><button class="puzzle-mode" type="button" data-puzzle-size="5">Difícil · 5 × 5</button></div><div id="puzzle-categories" class="puzzle-categories"></div><div class="puzzle-gallery" id="puzzle-gallery"></div><button class="puzzle-start" id="puzzle-start" type="button" disabled>Escolha uma foto</button></section>
-<section id="puzzle-board-wrap" hidden><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3>Monte a imagem</h3><div class="puzzle-stats"><span class="puzzle-stat">Movimentos <b id="puzzle-moves">0</b></span></div><div class="puzzle-toolbar"><button class="puzzle-action" id="puzzle-new" type="button">Escolher outra foto</button></div><p class="puzzle-message" id="puzzle-message" aria-live="polite">Selecione uma peça e depois o espaço onde deseja colocá-la.</p><div class="puzzle-board" id="puzzle-board"></div><div class="puzzle-win" id="puzzle-win" hidden><strong>Parabéns!</strong><p id="puzzle-win-summary"></p></div></section></div></dialog>
+<section id="puzzle-setup"><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3 id="puzzle-title">Quebra-cabeça Babe</h3><p class="puzzle-lead">Escolha uma foto e a dificuldade. Monte a imagem peça por peça e entre no ranking.</p>
+<div class="puzzle-levels" id="puzzle-levels"></div><div id="puzzle-categories" class="puzzle-categories"></div><div class="puzzle-gallery" id="puzzle-gallery"></div><button class="puzzle-start" id="puzzle-start" type="button" disabled>Escolha uma foto</button>
+<div class="puzzle-player"><h4>Ranking de jogadores</h4><p id="puzzle-player-status"></p><div class="puzzle-register-row"><input id="puzzle-nickname" maxlength="20" minlength="3" placeholder="Seu apelido (3 a 20 caracteres)" autocomplete="nickname"><button id="puzzle-register" type="button">Participar do ranking</button></div><p id="puzzle-nickname-message" aria-live="polite"></p><div class="puzzle-ranking-head"><strong id="puzzle-ranking-title">Melhores resultados</strong><span id="puzzle-ranking-level"></span></div><ol id="puzzle-ranking-list" class="puzzle-ranking-list"></ol></div></section>
+<section id="puzzle-board-wrap" hidden><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3>Monte a imagem</h3><div class="puzzle-stats"><span class="puzzle-stat">Dificuldade <b id="puzzle-current-level">Fácil · 3×3</b></span><span class="puzzle-stat">Movimentos <b id="puzzle-moves">0</b></span><span class="puzzle-stat">Tempo <b id="puzzle-timer">0:00</b></span></div><div class="puzzle-toolbar"><button class="puzzle-action" id="puzzle-new" type="button">Escolher outra foto</button></div><p class="puzzle-message" id="puzzle-message" aria-live="polite"></p><div class="puzzle-board" id="puzzle-board"></div><div class="puzzle-win" id="puzzle-win" hidden><strong>Quebra-cabeça concluído!</strong><img id="puzzle-win-image" alt="Imagem montada"><p id="puzzle-win-summary"></p><p id="puzzle-save-status" aria-live="polite"></p></div></section></div></dialog>
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
       <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
       <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
@@ -471,7 +472,7 @@
 <script src="script.js?v=20261225-8"></script>
 <script src="navigation.js?v=20261225-3"></script>
 <script src="games.js?v=20261226-3"></script>
-<script src="puzzle.js?v=20261226-2"></script>
+<script src="puzzle.js?v=20261226-3"></script>
 <script type="module" src="babe-maze.js?v=20261226-2"></script>
 </body>
 </html>
