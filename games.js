@@ -18,6 +18,7 @@
    window.dispatchEvent(new CustomEvent("babe-maze:open"));
    return;
   }
+  if(button.dataset.game==="memory"){document.getElementById("memory-dialog")?.showModal();window.dispatchEvent(new CustomEvent("babe-memory:open"));return;}
   const game=games[button.dataset.game];if(!game)return;
   document.getElementById("game-dialog-title").textContent=game[0];
   document.getElementById("game-dialog-copy").textContent=game[1];
