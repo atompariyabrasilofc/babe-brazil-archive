@@ -139,17 +139,16 @@
     const gallery = document.querySelector("#fame-gallery");
     if (!gallery) return;
     const awards = [
+      {file:"Miss Grand Chiang Mai Star 2017.png", title:"Miss Grand Chiang Mai Star", year:"2017", detail:"Título de 2017."},
+      {file:"Miss Grand Chantaburi - 2017.png", title:"Miss Grand Chanthaburi", year:"2017", detail:"Vencedora."},
       {file:"3rd Miss Grand Thailand 2023.png", title:"3rd Runner-up · Miss Grand Thailand", year:"2017", detail:"3ª colocada no Miss Grand Thailand."},
       {file:"Girls of The Year - Kazz Magazine 2023.png", title:"Kazz Girls of the Year", year:"2023", detail:"Reconhecimento da Kazz Magazine."},
       {file:"Howe Shining Female - 2023.png", title:"HOWE Shining Female", year:"2023", detail:"11º HOWE Awards."},
-      {file:"Inspiration Beauty Queen of the Year 2023 - Sanook 2024.png", title:"Sanook Inspiration Beauty Queen of the Year 2023", year:"Fevereiro de 2024", detail:"Premiada em fevereiro de 2024."},
-      {file:"Miss Grand Chantaburi - 2017.png", title:"Miss Grand Chanthaburi", year:"2017", detail:"Vencedora."},
-      {file:"Miss Grand Chiang Mai Star 2017.png", title:"Miss Grand Chiang Mai Star", year:"2017", detail:"Título de 2017."},
       {file:"Miss Grand Chumphon 2023.png", title:"Miss Grand Chumphon", year:"2023", detail:"Vencedora."},
+      {file:"Miss Grand Thailand 2023.png", title:"Miss Grand Thailand", year:"2023", detail:"Vencedora."},
       {file:"Miss Grand International- 2023.png", title:"Miss Grand International", year:"2023", detail:"5ª colocada (5th runner-up)."},
-      {file:"Miss Grand Thailand 2023.png", title:"Miss Grand Thailand", year:"2023", detail:"Vencedora."}
-    ];
-    try {
+      {file:"Inspiration Beauty Queen of the Year 2023 - Sanook 2024.png", title:"Sanook Inspiration Beauty Queen of the Year 2023", year:"Fevereiro de 2024", detail:"Premiada em fevereiro de 2024."}
+    ];    try {
       const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
       if (!response.ok) throw new Error("Não foi possível carregar as imagens da Estante da Fama.");
       const tree = await response.json();
