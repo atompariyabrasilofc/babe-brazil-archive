@@ -1096,3 +1096,22 @@ body.page-mode main>section.page-active{display:block!important}
     height:7px!important;
   }
 }
+
+
+/* Prateleira superior: remove a sobra à direita e distribui os três jogos */
+.playroom-shelf:not(.playroom-shelf-secondary){
+  left:34%!important;
+  right:20%!important;
+}
+.playroom-shelf:not(.playroom-shelf-secondary) .shelf-games{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:650px){
+  .playroom-shelf:not(.playroom-shelf-secondary){
+    left:34%!important;
+    right:20%!important;
+  }
+  .playroom-shelf:not(.playroom-shelf-secondary) .shelf-games{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
