@@ -23,6 +23,17 @@ function loadGuest(){
  updatePlayer();
 }
 function saveGuest(){try{const old=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");localStorage.setItem(STORAGE_KEY,JSON.stringify({...old,guestId,nickname,registered}));}catch(_){}}
+async function syncIdentity(){
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.user?.id)return;
+  guestId=session.user.id;
+  const {data:profile,error}=await supabase.from("player_profiles").select("nickname").eq("user_id",guestId).maybeSingle();
+  if(error)throw error;
+  nickname=profile?.nickname||"";registered=!!profile;
+  $("puzzle-nickname").value=nickname;updatePlayer();saveGuest();
+ }catch(error){console.warn("Não foi possível sincronizar o perfil do ranking:",error);}
+}
 function updatePlayer(){
  $("puzzle-player-status").textContent=registered&&nickname?"Participando como "+nickname:"Você pode jogar sem cadastro. Para entrar no ranking, escolha um apelido.";
  $("puzzle-nickname").disabled=registered;$("puzzle-register").disabled=registered;
@@ -107,6 +118,6 @@ $("puzzle-start").onclick=start;$("puzzle-new").onclick=()=>{clearInterval(timer
 $("puzzle-register").onclick=registerPlayer;
 dialog.querySelector(".game-dialog-close").onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.addEventListener("close",()=>{clearInterval(timer);$("puzzle-board-wrap").hidden=true;$("puzzle-setup").hidden=false});
-loadGuest();renderLevels();renderGallery();loadRanking();
+loadGuest();syncIdentity();renderLevels();renderGallery();loadRanking();
 window.addEventListener("babe-puzzle:open",()=>{if(!dialog.open)dialog.showModal();loadRanking()});
 })();
