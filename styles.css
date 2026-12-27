@@ -1470,18 +1470,10 @@ body.page-mode main>section.page-active{display:block!important}
 @media(prefers-reduced-motion:reduce){.projects-timeline-track{transition:none}}
 
 
-/* Grand Sport Day: os seis primeiros registros ficam empilhados; os demais aparecem normalmente. */
-.project-photo-stack{position:relative;display:block;width:100%;max-width:360px;aspect-ratio:4/3;margin:8px auto 18px;isolation:isolate;cursor:zoom-in}
-.project-photo-stack figure{position:absolute;inset:0;margin:0;width:100%;height:100%;padding:7px;background:#211a1e;border:1px solid rgba(228,196,180,.48);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.38);transition:transform .25s ease}
-.project-photo-stack figure:nth-child(1){z-index:6;transform:translate(0,0) rotate(0)}
-.project-photo-stack figure:nth-child(2){z-index:5;transform:translate(7px,-7px) rotate(2deg)}
-.project-photo-stack figure:nth-child(3){z-index:4;transform:translate(14px,-14px) rotate(-2deg)}
-.project-photo-stack figure:nth-child(4){z-index:3;transform:translate(21px,-21px) rotate(3deg)}
-.project-photo-stack figure:nth-child(5){z-index:2;transform:translate(28px,-28px) rotate(-3deg)}
-.project-photo-stack figure:nth-child(6){z-index:1;transform:translate(35px,-35px) rotate(4deg)}
-.project-photo-stack figure:not(:first-child){pointer-events:none}
+/* Grand Sport Day: uma única capa visível; todos os registros extras ficam no visualizador. */
+.project-photo-stack{position:relative;display:block;width:100%;max-width:360px;aspect-ratio:4/3;margin:8px auto 18px;cursor:zoom-in}
+.project-photo-stack figure{position:absolute;inset:0;display:none;margin:0;width:100%;height:100%;padding:7px;background:#211a1e;border:1px solid rgba(228,196,180,.48);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+.project-photo-stack figure:first-child{display:block}
 .project-photo-stack img{display:block;width:100%;height:calc(100% - 25px);object-fit:cover;border-radius:7px}
 .project-photo-stack figcaption{height:22px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#e7d5ce}
-.project-photo-stack:after{content:"6 REGISTROS · CLIQUE E DESLIZE";position:absolute;z-index:8;right:8px;bottom:8px;padding:6px 9px;border-radius:20px;background:rgba(12,9,11,.86);color:#f3dfd4;font-size:9px;letter-spacing:.08em;pointer-events:none}
-.project-photo-stack:hover figure:nth-child(1){transform:translate(-3px,3px) rotate(-1deg)}
-@media(max-width:700px){.project-photo-stack{max-width:calc(100% - 36px);margin-right:18px}.project-photo-stack figure:nth-child(2){transform:translate(5px,-5px) rotate(2deg)}.project-photo-stack figure:nth-child(3){transform:translate(10px,-10px) rotate(-2deg)}.project-photo-stack figure:nth-child(4){transform:translate(15px,-15px) rotate(3deg)}.project-photo-stack figure:nth-child(5){transform:translate(20px,-20px) rotate(-3deg)}.project-photo-stack figure:nth-child(6){transform:translate(25px,-25px) rotate(4deg)}}
+@media(max-width:700px){.project-photo-stack{max-width:100%;margin:8px 0 18px}}
