@@ -231,7 +231,7 @@
         <div class="playroom-shelf">
           <div class="shelf-games">
             <button class="shelf-game" type="button" data-game="memory"><span class="game-object memory-object"><img src="assets/Jogos/Capas-dos-Jogos/Memoria-de-Fa/Boonboem%202.png" alt="Capa do jogo Memória de Fã" draggable="false"></span><strong>Memória de Fã</strong><small>Encontre os pares</small></button>
-            <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object">🧩</span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
+            <button class="shelf-game" type="button" data-game="puzzle"><span class="game-object puzzle-object"><img src="assets/Jogos/Capas-dos-Jogos/Quebra-cabeca-Babe/quebra-cabeca-babe.png" alt="Capa do Quebra-cabeça Babe" draggable="false"></span><strong>Quebra-cabeça Babe</strong><small>Monte a imagem</small></button>
             <button class="shelf-game" type="button" data-game="pet"><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><strong>Cuide do BoonBoem</strong><small>Seu mascote virtual</small></button>
             <button class="shelf-game babe-maze-shelf" type="button" data-game="babe-maze"><span class="game-object maze-object">♡</span><strong>Babe Maze</strong><small>Ajude Aoom no labirinto</small></button>
             
@@ -257,6 +257,19 @@
       <section id="pet-care-panel" class="pet-panel"><div class="pet-mascot"><img src="assets/BoonBoem/1.png" alt="BoonBoem"><div><strong id="pet-mood">BoonBoem está feliz!</strong><p id="pet-status">Cuide dele todos os dias.</p></div></div><div class="pet-needs"><label>Fome <meter id="pet-hunger" min="0" max="100" value="75"></meter></label><label>Carinho <meter id="pet-love" min="0" max="100" value="75"></meter></label><label>Energia <meter id="pet-energy" min="0" max="100" value="75"></meter></label></div><div class="pet-actions"><button type="button" data-pet-action="feed">🍲 Alimentar</button><button type="button" data-pet-action="love">♡ Dar carinho</button><button type="button" data-pet-action="play">🎾 Brincar</button></div></section>
       <section id="pet-adventure-panel" class="pet-panel" hidden><p class="pet-instructions">Ajude BoonBoem a explorar o jardim e coletar tulipas, girassóis e estrelas. Use as setas para se movimentar.</p><div class="pet-adventure-stats"><span>🌷 <b id="pet-tulips">0</b></span><span>🌻 <b id="pet-sunflowers">0</b></span><span>⭐ <b id="pet-stars">0</b></span></div><div class="pet-adventure-board" id="pet-adventure-board" role="grid" aria-label="Jardim da aventura"></div><div class="pet-controls"><button type="button" data-move="up" aria-label="Cima">↑</button><div><button type="button" data-move="left" aria-label="Esquerda">←</button><button type="button" data-move="down" aria-label="Baixo">↓</button><button type="button" data-move="right" aria-label="Direita">→</button></div></div><p id="pet-adventure-message" aria-live="polite">Colete os itens do jardim!</p><button type="button" id="pet-adventure-reset" class="pet-reset">Começar nova aventura</button></section>
       </div></dialog>
+    <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-title">
+      <button class="game-dialog-close" id="memory-close" type="button" aria-label="Fechar">×</button>
+      <div id="memory-app">
+        <p class="eyebrow">BABE PLAYROOM · JOGO DA MEMÓRIA</p><h3 id="memory-title">Memória de Fã</h3>
+        <p class="memory-intro">Encontre todos os pares com as imagens que você adicionou ao arquivo.</p>
+        <section id="memory-setup">
+          <div class="memory-levels" id="memory-levels"></div>
+          <div class="memory-player"><strong>Entre no ranking</strong><p id="memory-player-status">Você pode jogar sem cadastro. Para participar do ranking, escolha um apelido.</p><div class="memory-register-row"><input id="memory-nickname" maxlength="20" minlength="3" placeholder="Seu apelido (3 a 20 caracteres)" autocomplete="nickname"><button id="memory-register" type="button">Registrar apelido</button></div><small id="memory-register-message" aria-live="polite"></small></div>
+          <div class="memory-ranking"><h4>Ranking · <span id="memory-ranking-level">6 pares</span></h4><ol id="memory-ranking-list"><li>Carregando ranking…</li></ol></div>
+        </section>
+        <section id="memory-play" hidden><div class="memory-stats"><span>Pares <b id="memory-pairs">0/6</b></span><span>Jogadas <b id="memory-moves">0</b></span><span>Tempo <b id="memory-time">0:00</b></span></div><div class="memory-board" id="memory-board"></div><p id="memory-feedback" aria-live="polite"></p><div id="memory-win" class="memory-win" hidden><strong>Você encontrou todos os pares!</strong><p id="memory-win-summary"></p><p id="memory-save-status" aria-live="polite"></p></div><button id="memory-again" type="button" class="memory-action">Jogar novamente</button></section>
+      </div>
+    </dialog>
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
       <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
       <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
@@ -477,9 +490,10 @@
 </aside>
 <script src="script.js?v=20261225-8"></script>
 <script src="navigation.js?v=20261225-3"></script>
-<script src="games.js?v=20261226-4"></script>
+<script src="games.js?v=20261226-5"></script>
 <script src="puzzle.js?v=20261226-3"></script>
 <script type="module" src="babe-maze.js?v=20261226-2"></script>
   <script src="pet.js?v=20261226-1"></script>
+  <script src="memory.js?v=20261226-1"></script>
 </body>
 </html>
