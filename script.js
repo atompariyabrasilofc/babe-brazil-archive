@@ -1050,7 +1050,9 @@
     document.querySelector('meta[name="description"]')?.setAttribute("content",
       safeLang === "en" ? "Babe Brazil Archive — a fan archive preserving Aoom Thaweeporn’s journey, work and moments." :
       safeLang === "es" ? "Babe Brazil Archive — archivo de fans para conservar la trayectoria, los trabajos y los momentos de Aoom Thaweeporn." :
-      safeLang === "th" ? "Babe Brazil Archive — คลังแฟนคลับเพื่อเก็บรักษาเส้นทาง ผลงาน และช่วงเวลาต่าง ๆ ของ Aoom Thaweeporn" :\n      safeLang === "ja" ? "Babe Brazil Archive — Aoom Thaweepornの歩み、出演作品、思い出を保存するファンアーカイブ。" :\n      safeLang === "zh" ? "Babe Brazil Archive——珍藏Aoom Thaweeporn成长历程、演艺作品与精彩时刻的粉丝档案馆。" :
+      safeLang === "th" ? "Babe Brazil Archive — คลังแฟนคลับเพื่อเก็บรักษาเส้นทาง ผลงาน และช่วงเวลาต่าง ๆ ของ Aoom Thaweeporn" :
+      safeLang === "ja" ? "Babe Brazil Archive — Aoom Thaweepornの歩み、出演作品、思い出を保存するファンアーカイブ。" :
+      safeLang === "zh" ? "Babe Brazil Archive——珍藏Aoom Thaweeporn成长历程、演艺作品与精彩时刻的粉丝档案馆。" :
       "Babe Brazil Archive — Arquivo Aoom Brasil. Um espaço de fãs para preservar a trajetória, os trabalhos e os momentos de Aoom Thaweeporn.");
   };
 
