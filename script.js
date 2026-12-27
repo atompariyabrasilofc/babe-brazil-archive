@@ -1513,54 +1513,72 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: navegação horizontal com slider BoonBoem, no padrão da Trajetória. */
+/* Projetos: slider idêntico à navegação da Trajetória. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
  const range=document.getElementById("projects-range");
  if(!viewport||!track||!range)return;
- const cards=Array.from(track.querySelectorAll(".project-card"));
+ const cards=Array.from(track.querySelectorAll(":scope > .project-card"));
  if(!cards.length)return;
- let maxScroll=0;
- const updateActive=()=>{
-  const index=Math.min(cards.length-1,Math.max(0,Math.round(viewport.scrollLeft/Math.max(1,viewport.clientWidth))));
+ let distance=0;
+ const updateActive=value=>{
+  const progress=distance>0?Math.max(0,Math.min(1,value/distance)):0;
+  const index=Math.min(cards.length-1,Math.round(progress*(cards.length-1)));
   const label=document.getElementById("projects-progress-label");
   const count=document.getElementById("projects-progress-count");
   const fill=document.getElementById("projects-progress-fill");
   if(label)label.textContent=cards[index]?.querySelector("h3")?.textContent||"Projeto";
   if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
-  if(fill)fill.style.width=(cards.length>1?index/(cards.length-1)*100:100)+"%";
+  if(fill)fill.style.width=(progress*100)+"%";
+ };
+ const moveTo=value=>{
+  const next=Math.max(0,Math.min(distance,Number(value)||0));
+  range.value=String(Math.round(next));
+  track.style.transform="translate3d("+(-next)+"px,0,0)";
+  updateActive(next);
  };
  const measure=()=>{
   if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
-  const previousMax=Number(range.max)||1000;
-  const previousValue=Number(range.value)||0;
-  const progress=previousMax>0?previousValue/previousMax:0;
-  maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
-  range.min="0";range.max="1000";
-  range.value=String(Math.round(maxScroll*progress/Math.max(1,maxScroll)*1000));
-  range.disabled=maxScroll<=0;
-  if(maxScroll===0)range.value="0";
-  updateActive();
- };
- const syncFromScroll=()=>{
-  if(maxScroll<=0)maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
-  range.value=String(Math.round((maxScroll?viewport.scrollLeft/maxScroll:0)*1000));
-  updateActive();
+  const oldDistance=distance;
+  const oldValue=Number(range.value)||0;
+  const progress=oldDistance>0?oldValue/oldDistance:0;
+  distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
+  range.min="0";
+  range.max=String(Math.max(1,Math.ceil(distance)));
+  range.disabled=distance<=1;
+  moveTo(distance*progress);
  };
  const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
- range.addEventListener("input",()=>{
-  const ratio=(Number(range.value)||0)/1000;
-  viewport.scrollTo({left:ratio*maxScroll,behavior:"auto"});
-  updateActive();
- });
- viewport.addEventListener("scroll",syncFromScroll,{passive:true});
- const section=document.getElementById("projetos");
- if(section&&"ResizeObserver"in window){const observer=new ResizeObserver(scheduleMeasure);observer.observe(section);observer.observe(viewport);}
- if(section&&"MutationObserver"in window){const observer=new MutationObserver(scheduleMeasure);observer.observe(section,{attributes:true,attributeFilter:["class","style"]});}
+ range.addEventListener("input",()=>moveTo(range.value));
+ let touchStart=null;
+ viewport.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse"||event.target.closest("a,button,input,select"))return;
+  touchStart={x:event.clientX,y:event.clientY};
+ },{passive:true});
+ viewport.addEventListener("pointerup",event=>{
+  if(!touchStart)return;
+  const dx=event.clientX-touchStart.x,dy=event.clientY-touchStart.y;
+  touchStart=null;
+  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;
+  const current=Math.round((Number(range.value)||0)/Math.max(1,distance)*(cards.length-1));
+  const next=Math.max(0,Math.min(cards.length-1,current+(dx<0?1:-1)));
+  moveTo(distance*next/Math.max(1,cards.length-1));
+ },{passive:true});
+ viewport.addEventListener("pointercancel",()=>{touchStart=null;},{passive:true});
+ if("ResizeObserver"in window){
+  const ro=new ResizeObserver(scheduleMeasure);
+  ro.observe(viewport);
+  ro.observe(document.getElementById("projetos"));
+ }
+ if("MutationObserver"in window){
+  const mo=new MutationObserver(scheduleMeasure);
+  mo.observe(document.body,{attributes:true,attributeFilter:["class","style"]});
+  mo.observe(document.getElementById("projetos"),{attributes:true,attributeFilter:["class","style"]});
+ }
  window.addEventListener("resize",scheduleMeasure);
  window.addEventListener("hashchange",scheduleMeasure);
  window.addEventListener("pageshow",scheduleMeasure);
  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
  scheduleMeasure();
-})();
+})();;
