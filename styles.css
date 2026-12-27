@@ -1034,3 +1034,48 @@ body.page-mode main>section.page-active{display:block!important}
 .pet-adventure-stats{flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#f5dce5}
 #pet-adventure-message{min-height:44px;text-align:center;color:#f3d5df;font-size:13px}
 @media(max-width:500px){.pet-adventure-board{gap:3px;padding:6px}.pet-cell{border-radius:4px}.pet-controls button{width:54px;height:46px}}
+
+
+/* Segunda prateleira: Babe Maze abaixo da principal, menor e alinhada à esquerda */
+.playroom-shelf-secondary{
+  left:8%!important;
+  right:52%!important;
+  top:43%!important;
+  height:19%!important;
+  padding:0 8px 10px!important;
+}
+.playroom-shelf-secondary .shelf-games{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:end!important;
+  gap:0!important;
+}
+.playroom-shelf-secondary .shelf-game{
+  width:min(78%,190px)!important;
+  min-height:85%!important;
+  padding:5px 5px 7px!important;
+}
+.playroom-shelf-secondary .playroom-shelf-board{
+  display:block!important;
+  bottom:-8px!important;
+  height:10px!important;
+}
+@media(max-width:650px){
+  .playroom-shelf-secondary{
+    left:5%!important;
+    right:52%!important;
+    top:43%!important;
+    height:19%!important;
+    padding:0 3px 8px!important;
+  }
+  .playroom-shelf-secondary .shelf-game{
+    width:min(88%,150px)!important;
+    min-height:85%!important;
+    padding:4px 2px 5px!important;
+  }
+  .playroom-shelf-secondary .playroom-shelf-board{
+    bottom:-7px!important;
+    height:9px!important;
+  }
+}
