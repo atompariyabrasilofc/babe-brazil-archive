@@ -670,6 +670,23 @@
     "3ª colocada (3rd runner-up) e vencedora do prêmio Best National Costume, representando a Tailândia.":"3rd runner-up and winner of the Best National Costume award, representing Thailand."
   });
 
+  Object.assign(dictionaries.es, {
+    "Agenda":"Agenda","Armário da Moda":"Armario de moda","Estante da Fama":"Galería de reconocimientos","Jogos":"Juegos",
+    "Navegação principal":"Navegación principal","Selecionar idioma":"Seleccionar idioma","Abrir menu":"Abrir menú",
+    "Ordem de exibição da trajetória":"Orden de la trayectoria","Navegar pelos anos da trajetória":"Explorar la trayectoria por año",
+    "Fotos deste acontecimento":"Fotos de este acontecimiento","Fotografias desta etapa":"Fotografías de esta etapa",
+    "Nenhum termo encontrado.":"No se encontraron términos.","Nenhum trabalho encontrado.":"No se encontraron trabajos.",
+    "Fechar":"Cerrar","Foto anterior":"Foto anterior","Próxima foto":"Siguiente foto","Visualizador de fotos":"Visor de fotos",
+    "Reconhecimento da Kazz Magazine.":"Reconocimiento de Kazz Magazine.",
+    "Reconhecimento da Howe Awards.":"Reconocimiento de los HOWE Awards.",
+    "Reconhecimento da Sanook.":"Reconocimiento de Sanook.",
+    "Fevereiro de 2024":"Febrero de 2024","3ª colocada no Miss Grand Thailand.":"Tercer puesto en Miss Grand Thailand.",
+    "5ª colocada (5th runner-up).":"Quinto puesto (5th runner-up).","Título de 2017.":"Título de 2017.",
+    "3ª colocada (3rd runner-up) e vencedora do prêmio Best National Costume, representando a Tailândia.":"Tercer puesto (3rd runner-up) y ganadora del premio Best National Costume, representando a Tailandia.",
+    "Feito com carinho para preservar cada capítulo.":"Hecho con cariño para preservar cada capítulo.",
+    "Projeto independente, feito de fã para fãs. Não possuimos vínculo oficial com a Aoom Thaweeporn, sua equipe, empresas ou representantes profissionais.":"Proyecto independiente, creado por fans para fans. No tenemos vínculo oficial con Aoom Thaweeporn, su equipo, empresas ni representantes profesionales."
+  });
+
   const original = new Map();
   const originalAttrs = new Map();
   const languageSelect = document.getElementById("language-select");
