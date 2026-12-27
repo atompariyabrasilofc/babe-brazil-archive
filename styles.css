@@ -1397,3 +1397,16 @@ body.page-mode main>section.page-active{display:block!important}
 .project-card-empty small,.project-card-note{color:var(--muted);font-size:11px;line-height:1.5}
 .project-card-note{margin:12px 0 0}
 @media(max-width:760px){.projects-card-grid{grid-template-columns:minmax(0,1fr);gap:12px}.project-card{padding:15px}.project-card .project-photo-bubbles,.project-card .project-receipt-grid{gap:7px}.project-card .project-photo-bubbles figcaption,.project-card .project-receipt-grid figcaption{font-size:9px}}
+
+
+/* Descrições dos projetos à esquerda e registros à direita. */
+.project-card-content{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.project-card-description{align-self:stretch;padding:16px 17px;border-left:2px solid rgba(216,169,149,.72);border-radius:0 12px 12px 0;background:rgba(0,0,0,.16);color:var(--muted);font-size:13px;line-height:1.7}
+.project-card-description p{margin:0}
+.project-card-description p+p{margin-top:12px}
+.project-card-description .project-card-date{color:#f0c9b9;font-weight:600;letter-spacing:.02em}
+.project-card-media{min-width:0}
+.project-card-media>.project-unlimited-gallery:first-child{margin-top:0}
+.project-card-media .project-card-empty{margin-top:0}
+.project-card-media .project-card-empty+.project-card-empty{margin-top:12px}
+@media(max-width:760px){.project-card-content{grid-template-columns:minmax(0,1fr);gap:12px}.project-card-description{padding:12px 14px}.project-card-media{width:100%}}
