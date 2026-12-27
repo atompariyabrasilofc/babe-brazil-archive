@@ -654,50 +654,110 @@
       "BRAZIL ARCHIVE":"BRAZIL ARCHIVE","Feito com carinho para preservar cada capítulo.":"จัดทำขึ้นด้วยความรัก เพื่อเก็บรักษาทุกช่วงเวลา","Projeto independente, feito de fã para fãs. Não possuimos vínculo oficial com a Aoom Thaweeporn, sua equipe, empresas ou representantes profissionais.":"โปรเจกต์อิสระที่แฟนคลับจัดทำขึ้นเพื่อแฟนคลับ เราไม่มีความเกี่ยวข้องอย่างเป็นทางการกับ Aoom Thaweeporn ทีมงาน บริษัท หรือผู้แทนทางวิชาชีพของเธอ"
     }
   };
+  // Complete a navegação e os controles que não estavam no dicionário inicial.
+  Object.assign(dictionaries.en, {
+    "Agenda":"Schedule","Armário da Moda":"Fashion Closet","Estante da Fama":"Hall of Fame","Jogos":"Games",
+    "Navegação principal":"Main navigation","Selecionar idioma":"Select language","Abrir menu":"Open menu",
+    "Ordem de exibição da trajetória":"Journey display order","Navegar pelos anos da trajetória":"Browse the journey by year",
+    "Fotos deste acontecimento":"Photos from this event","Fotografias desta etapa":"Photos from this chapter",
+    "Nenhum termo encontrado.":"No terms found.","Nenhum trabalho encontrado.":"No projects found.",
+    "Fechar":"Close","Foto anterior":"Previous photo","Próxima foto":"Next photo","Visualizador de fotos":"Photo viewer"
+  });
+
   const original = new Map();
+  const originalAttrs = new Map();
   const languageSelect = document.getElementById("language-select");
   if (!languageSelect) return;
   const ignored = new Set(["SCRIPT","STYLE","NOSCRIPT"]);
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      const parent=node.parentElement;
-      if (!parent || ignored.has(parent.tagName) || parent.closest("script,style,.language-control")) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
-    }
-  });
-  while(walker.nextNode()) original.set(walker.currentNode,walker.currentNode.nodeValue);
   const attributes = ["placeholder","aria-label","title"];
-  const originalAttrs = [];
-  document.querySelectorAll("input,button,select,nav,section,img").forEach(el=>{
-    attributes.forEach(attr=>{if(el.hasAttribute(attr))originalAttrs.push([el,attr,el.getAttribute(attr)]);});
-  });
+  const storageKey = "babe-brazil-archive-language";
+
+  const registerTree = root => {
+    if (!root) return;
+    const scope = root.nodeType === Node.ELEMENT_NODE ? root : root.parentElement;
+    if (scope && (ignored.has(scope.tagName) || scope.closest("script,style,.language-control,[data-no-translate]"))) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent || ignored.has(parent.tagName) || parent.closest("script,style,.language-control,[data-no-translate]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!original.has(node)) original.set(node, node.nodeValue);
+    }
+    const elements = [];
+    if (root.nodeType === Node.ELEMENT_NODE) elements.push(root);
+    if (root.querySelectorAll) elements.push(...root.querySelectorAll("*"));
+    elements.forEach(el => {
+      if (el.closest("script,style,.language-control,[data-no-translate]")) return;
+      attributes.forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        let saved = originalAttrs.get(el);
+        if (!saved) { saved = {}; originalAttrs.set(el, saved); }
+        if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
+      });
+    });
+  };
+
+  registerTree(document.body);
+
   const apply = lang => {
-    const dict=dictionaries[lang]||{};
-    document.documentElement.lang=lang==="en"?"en":lang==="es"?"es":lang==="th"?"th":"pt-BR";
-    original.forEach((value,node)=>{
-      const key=value.trim();
-      if(!node.isConnected)return;
-      const translated=dict[key];
-      node.nodeValue=translated ? value.replace(key,translated) : value;
+    const safeLang = dictionaries[lang] ? lang : "pt";
+    const dict = dictionaries[safeLang] || {};
+    document.documentElement.lang = safeLang === "en" ? "en" : safeLang === "es" ? "es" : safeLang === "th" ? "th" : "pt-BR";
+    original.forEach((value, node) => {
+      if (!node.isConnected) { original.delete(node); return; }
+      const key = value.trim();
+      const translated = dict[key];
+      node.nodeValue = translated ? value.replace(key, translated) : value;
     });
-    originalAttrs.forEach(([el,attr,value])=>{
-      const translated=dict[value];
-      if(translated)el.setAttribute(attr,translated);
-      else el.setAttribute(attr,value);
+    originalAttrs.forEach((saved, el) => {
+      if (!el.isConnected) { originalAttrs.delete(el); return; }
+      Object.entries(saved).forEach(([attr, value]) => {
+        const translated = dict[value];
+        el.setAttribute(attr, translated || value);
+      });
     });
-    const labels={en:"Language",es:"Idioma",th:"ภาษา",pt:"Idioma"};
-    languageSelect.setAttribute("aria-label",labels[lang]||"Idioma");
-    document.title=lang==="en"?"Babe Brazil Archive | Aoom Archive":lang==="es"?"Babe Brazil Archive | Archivo de Aoom":"Babe Brazil Archive | Arquivo Aoom Brasil";
+    const labels = {en:"Language",es:"Idioma",th:"ภาษา",pt:"Idioma"};
+    languageSelect.setAttribute("aria-label", labels[safeLang] || "Idioma");
+    document.title = safeLang === "en" ? "Babe Brazil Archive | Aoom Archive" : safeLang === "es" ? "Babe Brazil Archive | Archivo de Aoom" : "Babe Brazil Archive | Arquivo Aoom Brasil";
     document.querySelector('meta[name="description"]')?.setAttribute("content",
-      lang==="en"?"Babe Brazil Archive — a fan archive preserving Aoom Thaweeporn’s journey, work and moments.":
-      lang==="es"?"Babe Brazil Archive — archivo de fans para conservar la trayectoria, los trabajos y los momentos de Aoom Thaweeporn.":
-      lang==="th"?"Babe Brazil Archive — คลังแฟนคลับเพื่อเก็บรักษาเส้นทาง ผลงาน และช่วงเวลาต่าง ๆ ของ Aoom Thaweeporn":
+      safeLang === "en" ? "Babe Brazil Archive — a fan archive preserving Aoom Thaweeporn’s journey, work and moments." :
+      safeLang === "es" ? "Babe Brazil Archive — archivo de fans para conservar la trayectoria, los trabajos y los momentos de Aoom Thaweeporn." :
+      safeLang === "th" ? "Babe Brazil Archive — คลังแฟนคลับเพื่อเก็บรักษาเส้นทาง ผลงาน และช่วงเวลาต่าง ๆ ของ Aoom Thaweeporn" :
       "Babe Brazil Archive — Arquivo Aoom Brasil. Um espaço de fãs para preservar a trajetória, os trabalhos e os momentos de Aoom Thaweeporn.");
   };
-  languageSelect.addEventListener("change",()=>apply(languageSelect.value));
-  apply(languageSelect.value||"pt");
-})();
+
+  let currentLanguage = "pt";
+  const savedLanguage = (() => {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  })();
+  currentLanguage = dictionaries[savedLanguage] ? savedLanguage : (languageSelect.value || "pt");
+  languageSelect.value = currentLanguage;
+  apply(currentLanguage);
+
+  languageSelect.addEventListener("change", () => {
+    currentLanguage = dictionaries[languageSelect.value] ? languageSelect.value : "pt";
+    try { localStorage.setItem(storageKey, currentLanguage); } catch (_) {}
+    apply(currentLanguage);
+  });
+
+  // Tradução contínua para elementos adicionados depois do carregamento inicial.
+  const translationObserver = new MutationObserver(records => {
+    let hasNewContent = false;
+    records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
+        registerTree(node);
+        hasNewContent = true;
+      }
+    }));
+    if (hasNewContent) apply(currentLanguage);
+  });
+  translationObserver.observe(document.body, {childList:true, subtree:true});
+;
 
 
 /* Calendário funcional da agenda Aoom — horários da Tailândia e de Brasília. */
