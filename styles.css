@@ -704,7 +704,7 @@ body.page-mode main>section.page-active{display:block!important}
 .shelf-game:hover,.shelf-game:focus-visible{transform:translateY(-12px) rotateY(-5deg);filter:brightness(1.13);outline:2px solid #f0d6cf;outline-offset:2px}
 .shelf-game strong{font:600 clamp(9px,.95vw,12px)/1.2 var(--sans);text-align:center}.shelf-game small{font-size:clamp(7px,.75vw,9px);text-align:center;color:#513a43}
 .game-object{display:grid;place-items:center;width:clamp(42px,5vw,68px);height:clamp(48px,6vw,78px);margin-bottom:5px;border:2px solid #f4ded5;border-radius:9px;background:linear-gradient(145deg,#f9e8df,#d9aeb6);color:#a65d79;font:38px var(--serif);box-shadow:0 5px 12px #39232e66,inset 0 0 0 3px #b9818b}
-.memory-object{position:relative;font-size:30px}.memory-object b{font-size:24px;color:#b67a54}
+.memory-object{padding:0;overflow:hidden;background:transparent;border:1px solid #e4c4b4;box-shadow:0 4px 10px #39232e66}.memory-object img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
 .puzzle-object{font-size:48px;color:#94677d}.adventure-object{font-size:36px}.pet-object img{width:100%;height:100%;object-fit:contain}.music-object{font-size:52px;background:linear-gradient(145deg,#e9c3d2,#c58ba9)}.silhouette-object{background:#44313d;color:#f2d6d2;font-size:42px}
 .playroom-shelf-board{position:absolute;left:-2%;right:-2%;bottom:-15px;height:18px;background:linear-gradient(180deg,#c99b88,#7b4e5b 65%,#3b2630);border:1px solid #e2b6a5;box-shadow:0 12px 20px #0008}
 .playroom-low-cabinet{position:absolute;left:34%;bottom:3%;width:32%;height:12%;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,#956b75,#4c3541);border:1px solid #c99b8888;box-shadow:0 10px 20px #0008;color:#e7c5c4;font-size:25px}
