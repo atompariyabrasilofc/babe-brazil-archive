@@ -1015,3 +1015,8 @@ body.page-mode main>section.page-active{display:block!important}
   -webkit-backdrop-filter:blur(3px)!important;
 }
 @media(max-width:650px){.playroom-shelf{left:34%!important;right:6%!important;}}
+
+
+/* Pequeno deslocamento adicional da prateleira para a direita, mantendo a largura */
+.playroom-shelf{left:37%!important;right:3%!important;}
+@media(max-width:650px){.playroom-shelf{left:37%!important;right:3%!important;}}
