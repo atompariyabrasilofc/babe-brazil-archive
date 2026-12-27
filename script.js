@@ -236,8 +236,10 @@
         catch { images = [{src:target.src,alt:target.alt}]; }
         index = Number(workGallery.dataset.galleryIndex || 0);
       } else {
-        const project = target.closest(".project-era");
-        const projectImages = project ? [...project.querySelectorAll(".project-unlimited-gallery img, .project-record img")] : [target];
+        const projectGallery = target.closest(".project-photo-bubbles, .project-receipt-grid, .project-records");
+        const projectImages = projectGallery
+          ? [...projectGallery.querySelectorAll("img")]
+          : [target];
         images = projectImages.map(img => ({src:img.currentSrc || img.src,alt:img.alt}));
         index = Math.max(0, projectImages.indexOf(target));
       }
