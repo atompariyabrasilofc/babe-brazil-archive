@@ -134,6 +134,58 @@
   }
   loadWorkGalleries();
 
+  // Estante da Fama: reúne automaticamente os PNGs da pasta de premiações.
+  async function loadFameGallery() {
+    const gallery = document.querySelector("#fame-gallery");
+    if (!gallery) return;
+    const awards = [
+      {file:"3rd Miss Grand Thailand 2023.png", title:"3rd Runner-up · Miss Grand Thailand", year:"2017", detail:"3ª colocada no Miss Grand Thailand."},
+      {file:"Girls of The Year - Kazz Magazine 2023.png", title:"Kazz Girls of the Year", year:"2023", detail:"Reconhecimento da Kazz Magazine."},
+      {file:"Howe Shining Female - 2023.png", title:"HOWE Shining Female", year:"2023", detail:"11º HOWE Awards."},
+      {file:"Inspiration Beauty Queen of the Year 2023 - Sanook 2024.png", title:"Sanook Inspiration Beauty Queen of the Year 2023", year:"Fevereiro de 2024", detail:"Premiada em fevereiro de 2024."},
+      {file:"Miss Grand Chantaburi - 2017.png", title:"Miss Grand Chanthaburi", year:"2017", detail:"Vencedora."},
+      {file:"Miss Grand Chiang Mai Star 2017.png", title:"Miss Grand Chiang Mai Star", year:"2017", detail:"Título de 2017."},
+      {file:"Miss Grand Chumphon 2023.png", title:"Miss Grand Chumphon", year:"2023", detail:"Vencedora."},
+      {file:"Miss Grand International- 2023.png", title:"Miss Grand International", year:"2023", detail:"5ª colocada (5th runner-up)."},
+      {file:"Miss Grand Thailand 2023.png", title:"Miss Grand Thailand", year:"2023", detail:"Vencedora."}
+    ];
+    try {
+      const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
+      if (!response.ok) throw new Error("Não foi possível carregar as imagens da Estante da Fama.");
+      const tree = await response.json();
+      const available = new Set((tree.tree || []).filter(item => item.type === "blob").map(item => item.path));
+      const base = "assets/Estante-da-Fama/";
+      const present = awards.filter(item => available.has(base + item.file));
+      gallery.replaceChildren();
+      present.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "fame-award-card";
+        const image = document.createElement("img");
+        image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + base + encodeURIComponent(item.file).replace(/%2F/g,"/");
+        image.alt = item.title;
+        image.loading = "lazy";
+        image.draggable = false;
+        const copy = document.createElement("div");
+        copy.className = "fame-award-copy";
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const year = document.createElement("span");
+        year.className = "fame-award-year";
+        year.textContent = item.year;
+        const detail = document.createElement("p");
+        detail.textContent = item.detail;
+        copy.append(title, year, detail);
+        card.append(image, copy);
+        gallery.append(card);
+      });
+      if (!present.length) gallery.innerHTML = '<p class="empty-state">As imagens ainda não foram encontradas na pasta da Estante da Fama.</p>';
+    } catch (error) {
+      gallery.innerHTML = '<p class="empty-state">Não foi possível carregar as conquistas agora. Tente novamente mais tarde.</p>';
+      console.warn("Estante da Fama:", error);
+    }
+  }
+  loadFameGallery();
+
   // Visualizador ampliado compartilhado por Trabalhos e Projetos.
   (() => {
     const overlay = document.createElement("div");
@@ -171,11 +223,16 @@
       render();
     };
     document.addEventListener("click", event => {
-      const target = event.target.closest(".work-gallery img, .project-unlimited-gallery img, .project-record img");
+      const target = event.target.closest(".work-gallery img, .project-unlimited-gallery img, .project-record img, .fame-award-card img");
       if (!target) return;
       const workCard = target.closest(".work-card");
       const workGallery = target.closest(".work-gallery");
-      if (workCard && workGallery?.dataset.galleryImages) {
+      const fameGallery = target.closest(".fame-gallery");
+      if (fameGallery) {
+        const fameImages = [...fameGallery.querySelectorAll(".fame-award-card img")];
+        images = fameImages.map(img => ({src:img.currentSrc || img.src,alt:img.alt}));
+        index = Math.max(0, fameImages.indexOf(target));
+      } else if (workCard && workGallery?.dataset.galleryImages) {
         try { images = JSON.parse(workGallery.dataset.galleryImages).map(src => ({src,alt:target.alt})); }
         catch { images = [{src:target.src,alt:target.alt}]; }
         index = Number(workGallery.dataset.galleryIndex || 0);
