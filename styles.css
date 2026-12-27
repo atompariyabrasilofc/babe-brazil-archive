@@ -889,8 +889,8 @@ body.page-mode main>section.page-active{display:block!important}
 }
 .playroom-shelf{
   position:absolute!important;
-  left:20%!important;
-  right:20%!important;
+  left:24%!important;
+  right:16%!important;
   top:13%!important;
   height:23%!important;
   padding:0 4px 12px!important;
@@ -972,8 +972,8 @@ body.page-mode main>section.page-active{display:block!important}
     background-size:100% 100%!important;
   }
   .playroom-shelf{
-    left:20%!important;
-    right:20%!important;
+    left:24%!important;
+    right:16%!important;
     top:13%!important;
     height:23%!important;
     padding:0 2px 10px!important;
