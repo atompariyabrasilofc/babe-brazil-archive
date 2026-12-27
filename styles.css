@@ -1176,3 +1176,26 @@ body.page-mode main>section.page-active{display:block!important}
 .playroom-shelf-secondary .shelf-game{width:100%!important;height:100%!important;min-height:0!important;padding:0 1px 4px!important;gap:2px!important}
 .playroom-shelf-secondary .maze-object{width:clamp(30px,8vw,42px)!important;height:clamp(34px,9vw,48px)!important}
 }
+
+/* Babe Playroom: a arte do quarto ocupa toda a área destacada */
+.games-section .playroom-scene{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  height:clamp(620px,94vw,780px)!important;
+  min-height:620px!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-radius:0!important;
+  background-size:100% 100%!important;
+  background-position:center center!important;
+}
+@media(max-width:650px){
+  .games-section .playroom-scene{
+    width:100vw!important;
+    margin-left:calc(50% - 50vw)!important;
+    height:clamp(620px,150vw,780px)!important;
+    min-height:620px!important;
+    background-size:100% 100%!important;
+  }
+}
