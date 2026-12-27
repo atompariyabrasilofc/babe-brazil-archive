@@ -219,18 +219,27 @@ function step(){
  if(tick%enemyCadence===0)enemies.forEach(enemyMove);
  checkCollision();draw();
 }
-let direction={x:0,y:0};
-function moveDirection(){if(direction.x||direction.y)move(direction.x,direction.y);}
+let direction={x:0,y:0},queuedDirection={x:0,y:0};
+function requestDirection(next){queuedDirection=next;}
+function moveDirection(){
+ if(queuedDirection.x||queuedDirection.y){
+  if(!wall(player.x+queuedDirection.x,player.y+queuedDirection.y)){
+   direction={...queuedDirection};
+   queuedDirection={x:0,y:0};
+  }
+ }
+ if(direction.x||direction.y)move(direction.x,direction.y);
+}
 function startGame(){
  if(running){paused=false;draw();return;}
- score=0;lives=3;level=Math.max(1,Number(progress.highest_level)||1);gameSaved=false;direction={x:0,y:0};buildLevel();running=true;paused=false;
+ score=0;lives=3;level=Math.max(1,Number(progress.highest_level)||1);gameSaved=false;direction={x:0,y:0};queuedDirection={x:0,y:0};buildLevel();running=true;paused=false;
  if(interval)clearInterval(interval);interval=setInterval(step,125);updateStats();setMessage("Deslize o dedo pelo labirinto para mover a Aoom. No computador, use as teclas direcionais ou WASD.");
 }
 function stopGame(){running=false;paused=false;if(interval)clearInterval(interval);interval=null;draw();}
 function completeLevel(){
  const completed=level;score+=100*level;
  if(completed%2===0){const newSkin=Math.min(7,completed/2+1);if(!unlockedSkins.includes(newSkin)){unlockedSkins.push(newSkin);unlockedSkins.sort((a,b)=>a-b);setMessage("Parabéns! Skin Aoom "+newSkin+" desbloqueada!");renderSkins();}}
- level++;direction={x:0,y:0};buildLevel();updateStats();saveProgress();setMessage("Nível "+completed+" concluído! Vamos para o nível "+level+".");
+ level++;direction={x:0,y:0};queuedDirection={x:0,y:0};buildLevel();updateStats();saveProgress();setMessage("Nível "+completed+" concluído! Vamos para o nível "+level+".");
 }
 $("maze-start").addEventListener("click",startGame);
 $("maze-pause").addEventListener("click",()=>{if(!running)return;paused=!paused;draw();});
@@ -250,8 +259,8 @@ if(canvas){
   const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
   swipeStart=null;
   if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
-  if(Math.abs(dx)>Math.abs(dy))direction={x:dx>0?1:-1,y:0};
-  else direction={x:0,y:dy>0?1:-1};
+  if(Math.abs(dx)>Math.abs(dy))requestDirection({x:dx>0?1:-1,y:0});
+  else requestDirection({x:0,y:dy>0?1:-1});
  });
  const clearSwipe=()=>{swipeStart=null;};
  canvas.addEventListener("pointercancel",clearSwipe);
@@ -259,7 +268,7 @@ if(canvas){
 }
 window.addEventListener("keydown",event=>{
  const map={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};
- const next=map[event.key];if(next&&gameArea&&!gameArea.hidden){event.preventDefault();direction=next;}
+ const next=map[event.key];if(next&&gameArea&&!gameArea.hidden){event.preventDefault();requestDirection(next);}
  if(event.key===" "&&running&&!gameArea.hidden){event.preventDefault();paused=!paused;draw();}
 });
 async function openMaze(){
