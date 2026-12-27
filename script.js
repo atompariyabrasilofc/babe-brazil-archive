@@ -1513,7 +1513,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Projetos: mesmo controlador horizontal usado em Trajetória. */
+/* Projetos: cards com altura uniforme e navegação horizontal da Trajetória. */
 (()=>{
  const viewport=document.getElementById("projects-timeline-viewport");
  const track=document.getElementById("projects-timeline-track");
@@ -1534,27 +1534,28 @@ document.addEventListener("DOMContentLoaded", () => {
  };
  const measure=()=>{
   if(!viewport.getClientRects().length||viewport.clientWidth<=0)return;
-  const previousDistance=distance;
-  const previousValue=Number(range.value)||0;
-  const progress=previousDistance>0?Math.min(1,Math.max(0,previousValue/previousDistance)):0;
+  const previousProgress=distance>0?(Number(range.value)||0)/distance:0;
+  cards.forEach(card=>card.style.setProperty("--projects-card-height","auto"));
+  const maxHeight=Math.ceil(Math.max(...cards.map(card=>card.getBoundingClientRect().height)));
+  cards.forEach(card=>card.style.setProperty("--projects-card-height",maxHeight+"px"));
   distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
   range.min="0";
   range.max=String(Math.max(1,Math.ceil(distance)));
-  const value=Math.round(distance*progress);
+  const value=Math.round(distance*Math.min(1,Math.max(0,previousProgress)));
   range.value=String(value);
   track.style.transform="translate3d("+(-value)+"px,0,0)";
   updateActive(value);
  };
  const scheduleMeasure=()=>requestAnimationFrame(()=>requestAnimationFrame(measure));
- const projectsSection=document.getElementById("projetos");
- if(projectsSection&&"ResizeObserver"in window){
-  const resizeObserver=new ResizeObserver(scheduleMeasure);
-  resizeObserver.observe(projectsSection);
-  resizeObserver.observe(viewport);
+ const section=document.getElementById("projetos");
+ if(section&&"ResizeObserver"in window){
+  const ro=new ResizeObserver(scheduleMeasure);
+  ro.observe(section);
+  ro.observe(viewport);
  }
- if(projectsSection&&"MutationObserver"in window){
-  const visibilityObserver=new MutationObserver(scheduleMeasure);
-  visibilityObserver.observe(projectsSection,{attributes:true,attributeFilter:["class","style"]});
+ if(section&&"MutationObserver"in window){
+  const mo=new MutationObserver(scheduleMeasure);
+  mo.observe(section,{attributes:true,attributeFilter:["class","style"]});
  }
  window.addEventListener("resize",scheduleMeasure);
  window.addEventListener("hashchange",scheduleMeasure);
