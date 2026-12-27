@@ -1186,7 +1186,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!fashionContent.isConnected || !fashionNav.querySelector('[data-fashion-category].active')) return;
       const folder = "assets/Armario-da-Moda/Casual/";
       const images = (tree.tree || [])
-        .filter(item => item.type === "blob" && item.path.startsWith(folder) && /\\.(avif|gif|jpe?g|png|webp)$/i.test(item.path))
+        .filter(item => item.type === "blob" && item.path.startsWith(folder) && /\.(avif|gif|jpe?g|png|webp)$/i.test(item.path))
         .sort((a,b) => b.path.localeCompare(a.path, "en"));
       if (!images.length) return;
       fashionContent.querySelector(".fashion-empty-state")?.remove();
