@@ -28,8 +28,8 @@ const MAP=[
 "#.....#...#.....#",
 "###.#.#####.#.###",
 "#...#...#...#...#",
-"#.#####.#.#####.#",
-"#...............#",
+"#.#####...#####.#",
+"#......###......#",
 "#.###.#####.###.#",
 "#...#...#...#...#",
 "###.#.#.#.#.#.###",
@@ -38,23 +38,27 @@ const MAP=[
 ];
 const W=17,H=13,CW=40,CH=40;
 const start={x:1,y:1};
-const enemyStarts=[{x:15,y:1},{x:15,y:11},{x:1,y:11}];
+const prisonCells=[{x:7,y:7},{x:8,y:7},{x:9,y:7}];
+const prisonGate={x:8,y:6};
+const enemyStarts=prisonCells;
 const powerDefs=[
  {id:"heart",label:"Babe Heart",icon:"♡",duration:6000},
  {id:"speed",label:"Supervelocidade",icon:"⚡",duration:7000},
  {id:"machat",label:"Poção Machat",icon:"🍵",duration:8000},
  {id:"stop",label:"Stop",icon:"✦",duration:5000},
  {id:"booster",label:"Booster",icon:"★",duration:0},
- {id:"portal",label:"Portal Mágico",icon:"◎",duration:0},
+ {id:"portal",label:"Portal Mágico",icon:"◎",duration:9000},
  {id:"slow",label:"Slow",icon:"◷",duration:5000}
 ];
 const STORAGE_KEY="babeMazeGuestV1";
 let guestId="",nickname="",registered=false,progress={highest_level:1,best_score:0,unlocked_skins:[1],selected_skin:1};
 let level=1,score=0,lives=3,player={...start},enemies=[],pellets=new Set(),powerups=[],running=false,paused=false,interval=null,tick=0;
-let selectedSkin=1,unlockedSkins=[1],effects={heart:0,speed:0,machat:0,stop:0,slow:0};
+let selectedSkin=1,unlockedSkins=[1],effects={heart:0,speed:0,machat:0,stop:0,slow:0,portal:0};
 let gameSaved=false;
 
 function wall(x,y){return !MAP[y]||MAP[y][x]==="#";}
+function inPrison(x,y){return prisonCells.some(cell=>cell.x===x&&cell.y===y);}
+function playerBlocked(x,y){return wall(x,y)||inPrison(x,y);}
 function key(x,y){return x+","+y;}
 function now(){return Date.now();}
 function setMessage(message){$("maze-game-message").textContent=message;}
@@ -148,8 +152,8 @@ function buildLevel(){
  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!wall(x,y)&&!(x===start.x&&y===start.y)&&!enemyStarts.some(e=>e.x===x&&e.y===y))pellets.add(key(x,y));
  const spots=[[3,1,0],[13,1,1],[8,3,2],[2,9,3],[14,9,4],[5,11,5],[11,11,6]];
  spots.forEach(([x,y,index])=>{if(!wall(x,y)){powerups.push({...powerDefs[index],x,y});pellets.delete(key(x,y));}});
- player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i,scared:false}));
- tick=0;effects={heart:0,speed:0,machat:0,stop:0,slow:0};draw();
+ player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i,inPrison:true,releaseAt:35+i*55,scared:false}));
+ tick=0;effects={heart:0,speed:0,machat:0,stop:0,slow:0,portal:0};draw();
 }
 function draw(){
  if(!ctx)return;
@@ -160,6 +164,14 @@ function draw(){
   if(wall(x,y)){ctx.fillStyle="#5e344e";ctx.strokeStyle="#c28b91";ctx.lineWidth=1.5;roundRect(ctx,px+2,py+2,CW-4,CH-4,8);ctx.fill();ctx.stroke();}
   else if(pellets.has(key(x,y))){ctx.fillStyle="#f3d5c7";ctx.beginPath();ctx.arc(px+CW/2,py+CH/2,3.1,0,Math.PI*2);ctx.fill();}
  }
+ // Prisão central: os antagonistas aguardam aqui e saem pela passagem superior.
+ const prisonX=7*CW,prisonY=7*CH;
+ ctx.save();ctx.fillStyle="#21121f";ctx.strokeStyle="#e5a9b5";ctx.lineWidth=3;
+ ctx.fillRect(prisonX+3,prisonY+3,3*CW-6,CH-6);ctx.strokeRect(prisonX+3,prisonY+3,3*CW-6,CH-6);
+ for(let bar=1;bar<6;bar++){const bx=prisonX+bar*(3*CW/6);ctx.beginPath();ctx.moveTo(bx,prisonY+5);ctx.lineTo(bx,prisonY+CH-5);ctx.stroke();}
+ ctx.fillStyle="#f3d5c7";ctx.font="bold 10px sans-serif";ctx.textAlign="center";ctx.fillText("PRISÃO",prisonX+1.5*CW,prisonY+CH-9);ctx.restore();
+ // Portão da prisão.
+ ctx.save();ctx.strokeStyle="#f1c6cd";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(8*CW+8,6*CH+4);ctx.lineTo(8*CW+CW-8,6*CH+4);ctx.stroke();ctx.restore();
  powerups.forEach(p=>{ctx.font="23px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.icon,p.x*CW+CW/2,p.y*CH+CH/2);});
  drawSprite(skins[selectedSkin-1],player.x,player.y,"#f5d2ca");
  enemies.forEach((e,i)=>drawSprite(enemyImgs[i],e.x,e.y,["#d77b92","#9d9bd5","#d4a46e"][i]));
@@ -172,7 +184,7 @@ function drawSprite(img,x,y,fallback){
  else{ctx.fillStyle=fallback;ctx.beginPath();ctx.arc(px+15,py+15,14,0,Math.PI*2);ctx.fill();}
 }
 function move(dx,dy){
- const nx=player.x+dx,ny=player.y+dy;if(wall(nx,ny))return false;
+ const nx=player.x+dx,ny=player.y+dy;if(playerBlocked(nx,ny))return false;
  player={x:nx,y:ny};
  const k=key(nx,ny);
  if(pellets.delete(k)){score+=effects.machat>now()?20:10;}
@@ -195,17 +207,29 @@ function activatePower(power){
 function updateStats(){$("maze-score").textContent=score.toLocaleString("pt-BR");$("maze-level").textContent=level;$("maze-lives").textContent="♥".repeat(lives)+"♡".repeat(3-lives);}
 function enemyMove(enemy){
  if(effects.stop>now())return;
- const candidates=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dy])=>({x:enemy.x+dx,y:enemy.y+dy})).filter(p=>!wall(p.x,p.y));
+ if(enemy.inPrison){
+  if(tick<enemy.releaseAt)return;
+  enemy.inPrison=false;
+  setMessage("Um antagonista foi libertado da prisão central!");
+ }
+ const candidates=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dy])=>({x:enemy.x+dx,y:enemy.y+dy})).filter(p=>!wall(p.x,p.y)&&!inPrison(p.x,p.y));
  if(!candidates.length)return;
+ const headingHome=enemy.x>=6&&enemy.x<=10&&enemy.y>=5&&enemy.y<=7;
  candidates.sort((a,b)=>{
-  const da=Math.abs(a.x-player.x)+Math.abs(a.y-player.y),db=Math.abs(b.x-player.x)+Math.abs(b.y-player.y);
+  const target=headingHome?prisonGate:player;
+  const da=Math.abs(a.x-target.x)+Math.abs(a.y-target.y),db=Math.abs(b.x-target.x)+Math.abs(b.y-target.y);
   return da-db+(Math.random()-.5)*1.6;
  });
  const choice=candidates[0];enemy.x=choice.x;enemy.y=choice.y;
 }
 function checkCollision(){
- const enemy=enemies.find(e=>e.x===player.x&&e.y===player.y);if(!enemy)return;
- if(effects.heart>now()){effects.heart=0;enemy.x=enemyStarts[enemy.id].x;enemy.y=enemyStarts[enemy.id].y;setMessage("Babe Heart protegeu Aoom!");return;}
+ const enemy=enemies.find(e=>!e.inPrison&&e.x===player.x&&e.y===player.y);if(!enemy)return;
+ if(effects.portal>now()){
+  const slot=prisonCells.find(cell=>!enemies.some(other=>other!==enemy&&other.inPrison&&other.x===cell.x&&other.y===cell.y))||prisonCells[enemy.id];
+  enemy.x=slot.x;enemy.y=slot.y;enemy.inPrison=true;enemy.releaseAt=tick+85;effects.portal=0;
+  setMessage("Portal Mágico! Antagonista teletransportado de volta à prisão central.");return;
+ }
+ if(effects.heart>now()){effects.heart=0;enemy.x=prisonCells[enemy.id].x;enemy.y=prisonCells[enemy.id].y;enemy.inPrison=true;enemy.releaseAt=tick+85;setMessage("Babe Heart protegeu Aoom!");return;}
  lives--;updateStats();
  if(lives<=0){stopGame();setMessage("Fim de jogo! Sua pontuação foi enviada ao ranking.");saveScore();return;}
  player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i}));setMessage("Aoom perdeu uma vida. Continue!");
@@ -223,7 +247,7 @@ let direction={x:0,y:0},queuedDirection={x:0,y:0};
 function requestDirection(next){queuedDirection=next;}
 function moveDirection(){
  if(queuedDirection.x||queuedDirection.y){
-  if(!wall(player.x+queuedDirection.x,player.y+queuedDirection.y)){
+  if(!playerBlocked(player.x+queuedDirection.x,player.y+queuedDirection.y)){
    direction={...queuedDirection};
    queuedDirection={x:0,y:0};
   }
