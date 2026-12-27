@@ -29,7 +29,7 @@ const MAP=[
 "###.#.#####.#.###",
 "#...#...#...#...#",
 "#.#####...#####.#",
-"#......###......#",
+"#...............#",
 "#.###.#####.###.#",
 "#...#...#...#...#",
 "###.#.#.#.#.#.###",
@@ -198,9 +198,8 @@ function activatePower(power){
  const until=now()+(power.duration||0);
  if(power.id==="booster"){score+=250;setMessage("Booster! +250 pontos.");}
  else if(power.id==="portal"){
-  const options=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!wall(x,y)&&!enemies.some(e=>e.x===x&&e.y===y))options.push({x,y});
-  if(options.length)player=options[Math.floor(Math.random()*options.length)];
-  setMessage("Portal Mágico: Aoom atravessou o labirinto!");
+  effects.portal=until;
+  setMessage("Portal Mágico ativado! Encoste em um antagonista para enviá-lo de volta à prisão central.");
  }else{effects[power.id]=until;setMessage(power.label+" ativado!");}
  updateStats();
 }
@@ -232,7 +231,7 @@ function checkCollision(){
  if(effects.heart>now()){effects.heart=0;enemy.x=prisonCells[enemy.id].x;enemy.y=prisonCells[enemy.id].y;enemy.inPrison=true;enemy.releaseAt=tick+85;setMessage("Babe Heart protegeu Aoom!");return;}
  lives--;updateStats();
  if(lives<=0){stopGame();setMessage("Fim de jogo! Sua pontuação foi enviada ao ranking.");saveScore();return;}
- player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i}));setMessage("Aoom perdeu uma vida. Continue!");
+ player={...start};enemies=enemyStarts.map((e,i)=>({...e,id:i,inPrison:true,releaseAt:tick+35+i*55}));setMessage("Aoom perdeu uma vida. Os antagonistas retornaram à prisão central.");
 }
 function step(){
  if(!running||paused)return;
