@@ -983,6 +983,34 @@
     "Feito com carinho para preservar cada capítulo.":"จัดทำด้วยความรักเพื่อเก็บรักษาทุกบททุกตอน"
   });
 
+  Object.assign(dictionaries.en, {
+    "Telão de promoção de Under Her Rules":"Under Her Rules promotional billboard",
+    "Tuk-tuk para promover Under Her Rules":"Tuk-tuk promotion for Under Her Rules",
+    "06–12 de novembro de 2026 · Ação de divulgação promovida pelo fandom tailandês da Aoom 🇹🇭.":"November 6–12, 2026 · Promotional campaign organized by Aoom’s Thai fandom 🇹🇭."
+  });
+  Object.assign(dictionaries.es, {
+    "Telão de promoção de Under Her Rules":"Pantalla promocional de Under Her Rules",
+    "Tuk-tuk para promover Under Her Rules":"Tuk-tuk promocional de Under Her Rules",
+    "06–12 de novembro de 2026 · Ação de divulgação promovida pelo fandom tailandês da Aoom 🇹🇭.":"Del 6 al 12 de noviembre de 2026 · Campaña promocional organizada por el fandom tailandés de Aoom 🇹🇭."
+  });
+  Object.assign(dictionaries.th, {
+    "Telão de promoção de Under Her Rules":"จอโฆษณาประชาสัมพันธ์ Under Her Rules",
+    "Tuk-tuk para promover Under Her Rules":"รถตุ๊กตุ๊กประชาสัมพันธ์ Under Her Rules",
+    "06–12 de novembro de 2026 · Ação de divulgação promovida pelo fandom tailandês da Aoom 🇹🇭.":"6–12 พฤศจิกายน 2026 · กิจกรรมประชาสัมพันธ์ที่จัดโดยแฟนด้อมไทยของ Aoom 🇹🇭"
+  });
+  Object.assign(dictionaries, {
+    ja: {
+      "Telão de promoção de Under Her Rules":"Under Her Rulesのプロモーション広告スクリーン",
+      "Tuk-tuk para promover Under Her Rules":"Under Her Rulesを宣伝するトゥクトゥク",
+      "06–12 de novembro de 2026 · Ação de divulgação promovida pelo fandom tailandês da Aoom 🇹🇭.":"2026年11月6日～12日 · Aoomのタイファンダムによるプロモーション活動 🇹🇭"
+    },
+    zh: {
+      "Telão de promoção de Under Her Rules":"《Under Her Rules》宣传大屏",
+      "Tuk-tuk para promover Under Her Rules":"宣传《Under Her Rules》的嘟嘟车",
+      "06–12 de novembro de 2026 · Ação de divulgação promovida pelo fandom tailandês da Aoom 🇹🇭.":"2026年11月6日至12日 · 由Aoom泰国粉丝团发起的宣传活动 🇹🇭"
+    }
+  });
+
   const original = new Map();
   const originalAttrs = new Map();
   const languageSelect = document.getElementById("language-select");
