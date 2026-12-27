@@ -23,3 +23,20 @@
 .puzzle-win{margin:16px 0;padding:16px;border:1px solid #d5a7b4;background:#2b2029;border-radius:9px;text-align:center}
 .puzzle-win strong{display:block;color:#f5cbd6;font:24px var(--serif)}
 @media(max-width:650px){.puzzle-dialog{padding:18px 12px}.puzzle-gallery{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px}.puzzle-board{width:min(88vw,520px);gap:2px;padding:3px}.puzzle-stat{padding:7px 8px;font-size:11px}}
+
+.puzzle-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:14px 0}
+.puzzle-player{margin-top:24px;padding:16px;border:1px solid #694858;border-radius:10px;background:#211922}
+.puzzle-player h4{font:22px var(--serif);margin:0 0 6px;color:#f4dce4}
+.puzzle-player p{font-size:12px;color:#cbb9bf}
+.puzzle-register-row{display:flex;gap:8px;flex-wrap:wrap}
+.puzzle-register-row input{flex:1;min-width:170px;padding:10px 12px;background:#140f16;color:#f5e9ec;border:1px solid #805b6c;border-radius:7px}
+.puzzle-register-row button{padding:10px 13px;background:#d7a8b6;color:#281b23;border:0;border-radius:7px;font-weight:700}
+.puzzle-register-row button:disabled{opacity:.55}
+.puzzle-ranking-head{display:flex;justify-content:space-between;gap:10px;margin-top:17px;padding-bottom:8px;border-bottom:1px solid #624653;color:#f4dce4}
+.puzzle-ranking-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:7px}
+.puzzle-ranking-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:#30232e;font-size:12px}
+.puzzle-rank-number{color:#e7b9c8;font-weight:700}
+.puzzle-ranking-row span:last-child{color:#cbb9bf;text-align:right}
+.puzzle-win img{display:block;width:min(180px,55%);max-height:180px;object-fit:contain;margin:12px auto;border-radius:8px}
+.puzzle-win p{color:#e7cbd4}
+@media(max-width:650px){.puzzle-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.puzzle-register-row{display:grid;grid-template-columns:1fr}.puzzle-ranking-row{grid-template-columns:22px 1fr}.puzzle-ranking-row span:last-child{grid-column:2;text-align:left}}
