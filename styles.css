@@ -1025,3 +1025,12 @@ body.page-mode main>section.page-active{display:block!important}
 /* Reposiciona a prateleira um pouco à esquerda, como antes do último ajuste */
 .playroom-shelf{left:34%!important;right:6%!important;}
 @media(max-width:650px){.playroom-shelf{left:34%!important;right:6%!important;}}
+
+/* Aventura do BoonBoem: tabuleiro responsivo e personagem ilustrado */
+.pet-adventure-board{grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,440px);gap:5px;padding:10px;background:linear-gradient(145deg,#355344,#203b32);border-color:#91b99a}
+.pet-cell{min-width:0;aspect-ratio:1;background:linear-gradient(145deg,#d7e8c9,#a9c99e);border:1px solid #789d78;color:#5a3b52;font-size:clamp(17px,4.5vw,30px);box-shadow:inset 0 1px 3px #fff8}
+.pet-player-cell{background:#f1d8e1;border-color:#c98da5}
+.pet-player-cell img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 2px #47313b66)}
+.pet-adventure-stats{flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#f5dce5}
+#pet-adventure-message{min-height:44px;text-align:center;color:#f3d5df;font-size:13px}
+@media(max-width:500px){.pet-adventure-board{gap:3px;padding:6px}.pet-cell{border-radius:4px}.pet-controls button{width:54px;height:46px}}
