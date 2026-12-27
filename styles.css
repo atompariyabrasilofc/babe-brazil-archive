@@ -1706,3 +1706,46 @@ body.page-mode main>section.page-active{display:block!important}
   #projects-timeline-track>.project-card .project-receipt-grid img{width:100%!important;max-width:150px!important}
   #projects-timeline-scroll>.timeline-slider-wrap{min-height:82px!important;margin-top:18px!important;padding:12px 8px!important}
 }
+
+
+/* ReBoonBabe — filtros e cards inspirados na organização do Atom Pariya Archive. */
+.reboon-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 16px}
+.reboon-categories{display:flex;flex-wrap:wrap;gap:8px}
+.reboon-filter,.reboon-view{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:var(--panel);color:var(--muted);font:700 12px var(--sans);cursor:pointer;transition:all .2s ease}
+.reboon-filter:hover,.reboon-filter.active{border-color:var(--gold);background:rgba(201,155,136,.15);color:var(--cream)}
+.reboon-view-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.reboon-view{border:0;background:transparent;padding:8px 14px}
+.reboon-view.active{background:var(--gold);color:#211820}
+.reboon-filter-panel{margin:0 0 22px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel))}
+.reboon-filter-title{margin:0 0 13px;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.reboon-filter-controls{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:12px}
+.reboon-control{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--muted);font-size:11px;font-weight:700}
+.reboon-control input,.reboon-control select{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid #625563;border-radius:10px;background:#171519;color:var(--cream);font:500 12px var(--sans)}
+.reboon-control input:focus,.reboon-control select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.reboon-custom-dates{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.reboon-custom-dates.visible{display:grid}
+.reboon-results-count{margin:13px 0 0;color:var(--muted);font-size:11px}
+.reboon-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.reboon-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel2),var(--panel))}
+.reboon-card-cover{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#100e12}
+.reboon-card-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.reboon-card-cover:hover img{transform:scale(1.035)}
+.reboon-card-placeholder{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(201,155,136,.2),transparent 70%),var(--panel2);color:var(--gold-light);font:500 38px var(--serif)}
+.reboon-card-body{display:flex;flex:1;flex-direction:column;padding:16px}
+.reboon-card-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.reboon-card-body h4{margin:9px 0 10px;color:var(--cream);font:600 17px/1.4 var(--serif)}
+.reboon-card-description{color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 14px}
+.reboon-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px}
+.reboon-card-tags span{border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--gold-light);font-size:10px}
+.reboon-card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.reboon-card-links a{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--gold-light);font-size:11px;font-weight:700;text-decoration:none}
+.reboon-card-links a:hover{border-color:var(--gold);background:rgba(201,155,136,.1)}
+.reboon-empty{grid-column:1/-1}
+.reboon-table-wrap{grid-column:1/-1;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.reboon-table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
+.reboon-table th,.reboon-table td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.reboon-table th{color:var(--gold-light);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.reboon-table td{color:var(--muted)}
+.reboon-table a{color:var(--gold-light);font-weight:700}
+@media(max-width:900px){.reboon-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reboon-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reboon-toolbar{align-items:stretch;flex-direction:column}.reboon-categories{gap:7px}.reboon-filter{padding:8px 12px;font-size:11px}.reboon-view-switch{align-self:flex-start}.reboon-filter-panel{padding:13px}.reboon-filter-controls,.reboon-custom-dates{grid-template-columns:1fr}.reboon-card-grid{grid-template-columns:1fr}.reboon-card-body{padding:14px}}
