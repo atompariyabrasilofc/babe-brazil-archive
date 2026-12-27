@@ -4,14 +4,15 @@
  const games={
   memory:["Memória de Fã","Encontre os pares de cartas com Aoom, Meena e BoonBoem.","♡"],
   puzzle:["Quebra-cabeça Babe","Monte a imagem peça por peça e escolha seu nível de dificuldade.","▧"],
-  adventure:["Aventura do BoonBoem","Ajude BoonBoem a coletar tulipas, girassóis e estrelas pelo caminho.","🌷"],
   pet:["Cuide do BoonBoem","Alimente, dê carinho, brinque e acompanhe o humor do seu mascote.","🐈‍⬛"],
  };
  document.querySelectorAll(".shelf-game").forEach(button=>button.addEventListener("click",()=>{
+  if(button.dataset.game==="pet"){document.getElementById("pet-dialog")?.showModal();window.dispatchEvent(new CustomEvent("babe-pet:open"));return;}
   if(button.dataset.game==="puzzle"){
    window.dispatchEvent(new CustomEvent("babe-puzzle:open"));
    return;
   }
+  if(button.dataset.game==="adventure")return;
   if(button.dataset.game==="babe-maze"){
    document.getElementById("babe-maze-dialog")?.showModal();
    window.dispatchEvent(new CustomEvent("babe-maze:open"));
