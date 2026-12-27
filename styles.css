@@ -814,3 +814,5 @@ body.page-mode main>section.page-active{display:block!important}
 .memory-card img{width:100%;height:100%;object-fit:cover;border-radius:5px}.memory-card.flipped,.memory-card.matched{background:#f4dbe2}.memory-card.matched{opacity:.72;cursor:default}
 .memory-win{padding:16px;margin:14px 0;background:#30232e;border:1px solid #bd879b;border-radius:9px;text-align:center}.memory-win strong{font:23px var(--serif);color:#f6d5e0}.memory-win p{font-size:13px;color:#e7cbd4}
 @media(max-width:500px){.memory-dialog{padding:18px 12px}.memory-levels{grid-template-columns:1fr}.memory-board{gap:5px}.memory-register-row{display:grid;grid-template-columns:1fr}}
+
+.puzzle-object img{width:100%;height:100%;object-fit:contain;display:block}
