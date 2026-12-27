@@ -83,6 +83,19 @@ function updateNicknameStatus(){
  if(nicknameMessage)nicknameMessage.textContent=registered?"Seu nome está no ranking global.": "Jogue sem cadastro. Informe um nome para participar do ranking.";
  if(nicknameForm){const input=nicknameForm.querySelector("input");if(input)input.disabled=registered;const button=nicknameForm.querySelector("button");if(button)button.disabled=registered;}
 }
+async function syncIdentity(){
+ try{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.user?.id)return;
+  guestId=session.user.id;
+  const {data:profile,error}=await supabase.from("player_profiles").select("nickname").eq("user_id",guestId).maybeSingle();
+  if(error)throw error;
+  nickname=profile?.nickname||"";
+  registered=!!profile;
+  if(nicknameInput)nicknameInput.value=nickname;
+  updateNicknameStatus();saveLocal();
+ }catch(error){console.warn("Não foi possível sincronizar o perfil do ranking:",error);}
+}
 nicknameForm?.addEventListener("submit",async event=>{
  event.preventDefault();
  const name=nicknameInput.value.trim();
@@ -186,7 +199,7 @@ function enemyMove(enemy){
  if(!candidates.length)return;
  candidates.sort((a,b)=>{
   const da=Math.abs(a.x-player.x)+Math.abs(a.y-player.y),db=Math.abs(b.x-player.x)+Math.abs(b.y-player.y);
-  return (effects.slow>now()?db-da:da-db)+(Math.random()-.5)*1.6;
+  return da-db+(Math.random()-.5)*1.6;
  });
  const choice=candidates[0];enemy.x=choice.x;enemy.y=choice.y;
 }
@@ -202,8 +215,8 @@ function step(){
  tick++;
  const moves=effects.speed>now()?2:1;
  for(let i=0;i<moves;i++)moveDirection();
- if(tick%3===0&&effects.slow<=now())enemies.forEach(enemyMove);
- else if(tick%6===0&&effects.slow>now())enemies.forEach(enemyMove);
+ const enemyCadence=Math.max(3,8-Math.floor((level-1)/2))+(effects.slow>now()?4:0);
+ if(tick%enemyCadence===0)enemies.forEach(enemyMove);
  checkCollision();draw();
 }
 let direction={x:0,y:0};
@@ -254,4 +267,4 @@ async function openMaze(){
 }
 window.addEventListener("babe-maze:open",openMaze);
 playerImg.onload=()=>draw();skins.forEach(img=>img.onload=()=>draw());enemyImgs.forEach(img=>img.onload=()=>draw());
-loadLocal();showGame();buildLevel();renderSkins();updateStats();loadRanking();
+loadLocal();syncIdentity();showGame();buildLevel();renderSkins();updateStats();loadRanking();
