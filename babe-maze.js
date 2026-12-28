@@ -50,6 +50,23 @@ function generateMaze(){
  for(let y=1;y<=cy-1;y++)carve(cx,y);
  // Liga o corredor central ao caminho inicial do labirinto para garantir conectividade.
  for(let x=1;x<=cx;x++)carve(x,1);
+
+ // Isola a prisão do restante do mapa: paredes laterais e inferiores,
+ // além de duas paredes superiores, deixam somente a saída central aberta.
+ // Isso impede que corredores aleatórios atravessem ou contornem as celas.
+ for(let x=cx-1;x<=cx+1;x++){
+  if(cy+1<H-1)MAP[cy+1][x]="#";
+ }
+ if(cx-2>0)MAP[cy][cx-2]="#";
+ if(cx+2<W-1)MAP[cy][cx+2]="#";
+ MAP[cy-1][cx-1]="#";
+ MAP[cy-1][cx+1]="#";
+ MAP[cy-1][cx]=".";
+
+ // Todos os antagonistas usam a mesma saída central, em fila,
+ // respeitando o tempo de liberação individual de cada um.
+ prisonExits=prisonCells.map(()=>({x:cx,y:cy-1}));
+ prisonGate={x:cx,y:cy-1};
  enemyStarts=prisonCells.map(cell=>({...cell}));
  MAP=MAP.map(row=>row.join(""));
  canvas.width=W*CW;canvas.height=H*CH;
