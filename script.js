@@ -62,18 +62,34 @@
         const images = allImages
           .filter(item => item.path.startsWith(folder + "/"))
           .sort((a,b) => a.path.localeCompare(b.path, "en"));
+        const era = eventItem.closest(".timeline-era");
+        const bubblePanel = era?.querySelector(".era-bubbles");
+        gallery.replaceChildren();
+        if (bubblePanel) bubblePanel.replaceChildren();
         if (!images.length) {
           gallery.remove();
+          if (bubblePanel) bubblePanel.classList.remove("has-dynamic-bubbles");
           return;
         }
-        images.forEach(item => {
+        images.forEach((item, photoIndex) => {
           const image = document.createElement("img");
           image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path;
           image.alt = "Foto deste acontecimento — " + item.path.split("/").pop().replace(/\\.[^.]+$/, "").replace(/[-_]/g, " ");
           image.loading = "lazy";
           image.draggable = false;
           gallery.append(image);
+          if (bubblePanel) {
+            const bubble = image.cloneNode(false);
+            bubble.className = "era-bubble bubble-dynamic";
+            bubble.style.setProperty("--bubble-slot", String(photoIndex % 5));
+            bubble.style.setProperty("--bubble-delay", String(-((era.dataset.key.length + photoIndex) % 9)) + "s");
+            bubblePanel.append(bubble);
+          }
         });
+        if (bubblePanel) {
+          bubblePanel.classList.add("has-dynamic-bubbles");
+          bubblePanel.dataset.photosReady = "true";
+        }
       });
       cards.forEach(card => {
         const folder = card.dataset.folder + "/";
