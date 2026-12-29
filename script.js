@@ -12,7 +12,6 @@
       "IMG_4639.png",
       "IMG_9997.jpeg"
     ];
-    aoomHomePhotos.forEach(src => { const preload = new Image(); preload.src = src; });
     let aoomPhotoIndex = 0;
     window.setInterval(() => {
       aoomHomePhoto.classList.add("photo-changing");
@@ -45,116 +44,108 @@
   });
 
   // Carrega automaticamente as fotos adicionadas às pastas individuais no GitHub.
-  async function loadWorkGalleries() {
+  // Manifesto local: não consulta a API do GitHub durante a abertura do site.
+  const galleryManifest = {"assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023":["assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023/IMG_5312.jpeg","assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023/IMG_5313.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2023":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2023/IMG_5311.jpeg"],"assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025":["assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025/7229EB24-0608-4F30-A67A-A6EA9AB5EF74.jpeg","assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025/C1D40D2E-47ED-4F47-B241-53062FE55688.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-a":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-a/IMG_5304.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-b":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-b/IMG_5305.jpeg"],"assets/Trabalhos/cha-cha-cha-tah-ruk":["assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4180.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4181.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4182.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4231.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4235.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4236.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4237.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4242.jpeg"],"assets/Trabalhos/the-lost-soul":["assets/Trabalhos/the-lost-soul/IMG_4173.webp"],"assets/Trabalhos/delete-your-past":["assets/Trabalhos/delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trabalhos/delete-your-past/IMG_4177.jpeg"],"assets/Trabalhos/under-her-rules":["assets/Trabalhos/under-her-rules/IMG_2971.jpeg","assets/Trabalhos/under-her-rules/IMG_3467.jpeg","assets/Trabalhos/under-her-rules/IMG_3768.jpeg","assets/Trabalhos/under-her-rules/IMG_4152.jpeg","assets/Trabalhos/under-her-rules/IMG_4155.jpeg","assets/Trabalhos/under-her-rules/IMG_4156.jpeg"],"assets/Trabalhos/unlimited-love":["assets/Trabalhos/unlimited-love/54B77E24-7A5A-4DD3-82EB-7742D897C44A.jpeg","assets/Trabalhos/unlimited-love/EEBDEB4B-2860-43D6-BA38-183E2E93969D.jpeg","assets/Trabalhos/unlimited-love/IMG_4174.jpeg"],"assets/Trajetoria/2015/03-estrela-da-administracao":[],"assets/Trajetoria/2017/04-miss-grand-chiang-mai-star":["assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5153.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5154.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5155.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5483.jpeg"],"assets/Trajetoria/2017/04-miss-grand-chanthaburi":["assets/Trajetoria/2017/04-miss-grand-chanthaburi/IMG_5156.jpeg","assets/Trajetoria/2017/04-miss-grand-chanthaburi/IMG_5157.jpeg"],"assets/Trajetoria/2017/06-miss-grand-thailand":["assets/Trajetoria/2017/06-miss-grand-thailand/IMG_4906.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_4910.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5042.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5043.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5044.jpeg"],"assets/Trajetoria/2017/09-miss-united-continents":["assets/Trajetoria/2017/09-miss-united-continents/IMG_4907.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5479.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5486.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5488.jpeg"],"assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk":["assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4180.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4181.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4182.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4231.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4235.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4236.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4237.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4242.jpeg"],"assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest":["assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5475.jpeg","assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5477.png","assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5478.png"],"assets/Trajetoria/2020/10-miss-universe-thailand":["assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5030.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5031.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5032.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5033.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5034.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5035.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5036.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5037.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5038.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5039.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5040.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5041.jpeg"],"assets/Trajetoria/2022/05-the-lost-soul":["assets/Trajetoria/2022/05-the-lost-soul/IMG_4173.webp"],"assets/Trajetoria/2022/mes-nao-informado-formacao-academica":["assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4902.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4903.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4904.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4905.jpeg"],"assets/Trajetoria/2022/12-miss-grand-chumphon":["assets/Trajetoria/2022/12-miss-grand-chumphon/8FD057B4-3D2F-41FF-88AD-8D1CEF1B2FD1.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/C1F0F618-659B-443C-B8EC-BBD9810A9A19.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/FE2BEBDA-9CA5-453D-A2C5-2BC163F91026.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/IMG_5152.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/IMG_5484.jpeg"],"assets/Trajetoria/2023/04-miss-grand-thailand":["assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4837.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4838.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4839.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4840.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4841.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4842.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4843.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4844.webp","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4845.webp"],"assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn":["assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn/IMG_5312.jpeg","assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn/IMG_5313.jpeg"],"assets/Trajetoria/2023/05-kazz-magazine-meena-aoom":["assets/Trajetoria/2023/05-kazz-magazine-meena-aoom/IMG_5311.jpeg"],"assets/Trajetoria/2023/10-miss-grand-international":["assets/Trajetoria/2023/10-miss-grand-international/IMG_5118.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5119.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5120.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5121.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5122.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5123.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5124.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5126.jpeg"],"assets/Trajetoria/2023/mes-nao-informado-kazz-awards":["assets/Trajetoria/2023/mes-nao-informado-kazz-awards/188CBF66-0B1A-4A91-BEDB-2ECFEBA92CD7.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/1F5D0BCF-83C1-4B79-91D6-F28BDB64A336.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/6934748E-DC79-4F32-A682-D44B9ED41D92.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/82A40273-F7F9-4C68-9AE3-52B146DC5D4C.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/A6BA83EB-693F-4FF2-A52C-6DE093F00210.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/ABB2D235-D3D6-4BD4-BFFC-8B39CE630C88.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/F1CE07EA-0649-4AC2-9411-FA26F9E2BFB7.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/IMG_5129.jpeg"],"assets/Trajetoria/2023/mes-nao-informado-howe-awards":["assets/Trajetoria/2023/mes-nao-informado-howe-awards/IMG_5135.jpeg"],"assets/Trajetoria/2024/02-sanook-sut-jat-thi-sut-haeng-pi":["assets/Trajetoria/2024/02-sanook-sut-jat-thi-sut-haeng-pi/IMG_5137.jpeg"],"assets/Trajetoria/2024/05-grand-dancer":[],"assets/Trajetoria/2024/05-kazz-awards":["assets/Trajetoria/2024/05-kazz-awards/IMG_5127.jpeg"],"assets/Trajetoria/2024/05-babe-official":["assets/Trajetoria/2024/05-babe-official/425311756_719148360356464_2069050252365028936_n.jpg","assets/Trajetoria/2024/05-babe-official/IMG_5073.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5074.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5099.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5101.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5102.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5103.jpeg"],"assets/Trajetoria/2024/06-delete-your-past":["assets/Trajetoria/2024/06-delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trajetoria/2024/06-delete-your-past/IMG_4177.jpeg"],"assets/Trajetoria/2025/03-ames-official":["assets/Trajetoria/2025/03-ames-official/475847529_2065661350621352_2832847036459740046_n.jpg","assets/Trajetoria/2025/03-ames-official/IMG_5082.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5083.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5084.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5085.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5086.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5087.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5088.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5090.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5091.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5092.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5093.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5094.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5095.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5096.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5098.jpeg"],"assets/Trajetoria/2025/04-rizz-magazine-meena-aoom":["assets/Trajetoria/2025/04-rizz-magazine-meena-aoom/7229EB24-0608-4F30-A67A-A6EA9AB5EF74.jpeg","assets/Trajetoria/2025/04-rizz-magazine-meena-aoom/C1D40D2E-47ED-4F47-B241-53062FE55688.jpeg"],"assets/Trajetoria/2025/05-nine-entertain-awards":[],"assets/Trajetoria/2025/05-delete-your-past":["assets/Trajetoria/2025/05-delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trajetoria/2025/05-delete-your-past/IMG_4177.jpeg"],"assets/Trajetoria/2025/10-unlimited-love":["assets/Trajetoria/2025/10-unlimited-love/54B77E24-7A5A-4DD3-82EB-7742D897C44A.jpeg","assets/Trajetoria/2025/10-unlimited-love/EEBDEB4B-2860-43D6-BA38-183E2E93969D.jpeg","assets/Trajetoria/2025/10-unlimited-love/IMG_4174.jpeg"],"assets/Trajetoria/2025/11-najour-camping-river-side":["assets/Trajetoria/2025/11-najour-camping-river-side/573445367_17844260637603912_2915748115527209166_n.jpg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5075.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5076.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5077.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5078.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5079.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5081.jpeg"],"assets/Trajetoria/2026/02-machat-matcha":["assets/Trajetoria/2026/02-machat-matcha/642495553_18051403952704472_1559629956304307182_n.jpg","assets/Trajetoria/2026/02-machat-matcha/IMG_5110.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5111.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5112.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5113.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5114.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5115.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5117.jpeg"],"assets/Trajetoria/2026/10-under-my-rules-mv-official":[],"assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-a":["assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-a/IMG_5304.jpeg"],"assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-b":["assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-b/IMG_5305.jpeg"],"assets/Trajetoria/2026/11-under-her-rules":["assets/Trajetoria/2026/11-under-her-rules/IMG_2971.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_3467.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_3768.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4152.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4155.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4156.jpeg"],"assets/Trajetoria/2026/11-whats-between-us":[]};
+  const repoImageUrl = path => path.split("/").map(encodeURIComponent).join("/");
+  function loadWorkGalleries() {
     const cards = [...document.querySelectorAll(".work-card[data-folder]")];
-    if (!cards.length) return;
-    try {
-      const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
-      if (!response.ok) throw new Error("Falha ao consultar as pastas de trabalhos.");
-      const tree = await response.json();
-      const imagePattern = /\.(avif|gif|jpe?g|png|webp)$/i;
-      const allImages = (tree.tree || []).filter(item => item.type === "blob" && imagePattern.test(item.path));
-      // Cada acontecimento da trajetória possui sua própria pasta de fotos.
-      document.querySelectorAll(".era-copy li[data-gallery-folder]").forEach(eventItem => {
-        const folder = eventItem.dataset.galleryFolder;
-        const gallery = eventItem.querySelector(".event-photo-gallery");
-        if (!folder || !gallery) return;
-        const images = allImages
-          .filter(item => item.path.startsWith(folder + "/"))
-          .sort((a,b) => a.path.localeCompare(b.path, "en"));
-        const era = eventItem.closest(".timeline-era");
-        const bubblePanel = era?.querySelector(".era-bubbles");
-        gallery.replaceChildren();
-        if (bubblePanel) bubblePanel.replaceChildren();
-        if (!images.length) {
-          gallery.remove();
-          if (bubblePanel) bubblePanel.classList.remove("has-dynamic-bubbles");
-          return;
-        }
-        images.forEach((item, photoIndex) => {
-          const image = document.createElement("img");
-          image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path;
-          image.alt = "Foto deste acontecimento — " + item.path.split("/").pop().replace(/\\.[^.]+$/, "").replace(/[-_]/g, " ");
-          image.loading = "lazy";
-          image.draggable = false;
-          gallery.append(image);
-          if (bubblePanel) {
-            const bubble = image.cloneNode(false);
-            bubble.className = "era-bubble bubble-dynamic";
-            bubble.style.setProperty("--bubble-slot", String(photoIndex % 5));
-            bubble.style.setProperty("--bubble-delay", String(-((era.dataset.key.length + photoIndex) % 9)) + "s");
-            bubblePanel.append(bubble);
-          }
-        });
+    document.querySelectorAll(".era-copy li[data-gallery-folder]").forEach(eventItem => {
+      const folder = eventItem.dataset.galleryFolder;
+      const gallery = eventItem.querySelector(".event-photo-gallery");
+      if (!folder || !gallery) return;
+      const images = galleryManifest[folder] || [];
+      const era = eventItem.closest(".timeline-era");
+      const bubblePanel = era?.querySelector(".era-bubbles");
+      gallery.replaceChildren();
+      if (bubblePanel) bubblePanel.replaceChildren();
+      if (!images.length) {
+        gallery.remove();
+        if (bubblePanel) bubblePanel.classList.remove("has-dynamic-bubbles");
+        return;
+      }
+      images.forEach((path, photoIndex) => {
+        const image = document.createElement("img");
+        image.src = repoImageUrl(path);
+        image.alt = "Foto deste acontecimento — " + path.split("/").pop().replace(/\\.[^.]+$/, "").replace(/[-_]/g, " ");
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.draggable = false;
+        gallery.append(image);
         if (bubblePanel) {
-          bubblePanel.classList.add("has-dynamic-bubbles");
-          bubblePanel.dataset.photosReady = "true";
+          const bubble = image.cloneNode(false);
+          bubble.className = "era-bubble bubble-dynamic";
+          bubble.style.setProperty("--bubble-slot", String(photoIndex % 5));
+          bubble.style.setProperty("--bubble-delay", String(-((era?.dataset.key?.length || 0) + photoIndex) % 9) + "s");
+          bubblePanel.append(bubble);
         }
       });
-      cards.forEach(card => {
-        const folder = card.dataset.folder + "/";
-        const images = (tree.tree || [])
-          .filter(item => item.type === "blob" && item.path.startsWith(folder) && imagePattern.test(item.path))
-          .map(item => "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + item.path)
-          .sort((a,b) => a.localeCompare(b, "en"));
-        if (!images.length) return;
-        const gallery = document.createElement("div");
-        gallery.className = "work-gallery";
-        gallery.dataset.galleryImages = JSON.stringify(images);
-        gallery.dataset.galleryIndex = "0";
-        const image = document.createElement("img");
-        image.src = images[0];
-        image.alt = "Fotos de " + (card.querySelector("h3")?.textContent || "trabalho da Aoom");
-        image.loading = "lazy";
-        image.draggable = false;
-        gallery.append(image);
-        if (images.length > 1) {
-          const count = document.createElement("span");
-          count.className = "gallery-count";
-          count.textContent = "1 / " + images.length;
-          gallery.append(count);
-          let current = 0;
-          window.setInterval(() => {
-            current = (current + 1) % images.length;
-            image.classList.add("is-changing");
-            window.setTimeout(() => {
-              image.src = images[current];
-              count.textContent = (current + 1) + " / " + images.length;
-              image.classList.remove("is-changing");
-            }, 180);
-          }, 6000);
-        }
-        const art = card.querySelector(".work-art");
-        if (art) art.remove();
-        card.insertBefore(gallery, card.firstChild);
-        card.classList.add("has-work-gallery");
-      });
-      // Capas dos trabalhos musicais: usa a miniatura oficial do próprio vídeo do YouTube.
-      document.querySelectorAll(".work-card:not([data-folder])").forEach(card => {
-        const link = [...card.querySelectorAll('.work-links a[href]')].find(a => /(?:youtube\.com|youtu\.be)/i.test(a.href));
-        if (!link) return;
-        const videoId = link.href.match(/[?&]v=([^&]+)/)?.[1] || link.href.match(/youtu\.be\/([^?&/]+)/)?.[1];
-        if (!videoId) return;
-        const gallery = document.createElement("div");
-        gallery.className = "work-gallery youtube-cover";
-        const image = document.createElement("img");
-        image.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
-        image.alt = "Capa do vídeo de " + (card.querySelector("h3")?.textContent || "trabalho musical");
-        image.loading = "lazy";
-        image.draggable = false;
-        image.onerror = () => { image.src = "https://img.youtube.com/vi/" + videoId + "/0.jpg"; };
-        gallery.append(image);
-        const art = card.querySelector(".work-art");
-        if (art) art.remove();
-        card.insertBefore(gallery, card.firstChild);
-        card.classList.add("has-work-gallery");
-      });
-    } catch (error) { console.warn("Galerias dos trabalhos:", error); }
+      if (bubblePanel) {
+        bubblePanel.classList.add("has-dynamic-bubbles");
+        bubblePanel.dataset.photosReady = "true";
+      }
+    });
+    cards.forEach(card => {
+      const folder = card.dataset.folder;
+      const images = galleryManifest[folder] || [];
+      if (!images.length) return;
+      const gallery = document.createElement("div");
+      gallery.className = "work-gallery";
+      gallery.dataset.galleryImages = JSON.stringify(images.map(repoImageUrl));
+      gallery.dataset.galleryIndex = "0";
+      const image = document.createElement("img");
+      image.src = repoImageUrl(images[0]);
+      image.alt = "Fotos de " + (card.querySelector("h3")?.textContent || "trabalho da Aoom");
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.draggable = false;
+      gallery.append(image);
+      if (images.length > 1) {
+        const count = document.createElement("span");
+        count.className = "gallery-count";
+        count.textContent = "1 / " + images.length;
+        gallery.append(count);
+        let current = 0;
+        window.setInterval(() => {
+          current = (current + 1) % images.length;
+          image.classList.add("is-changing");
+          window.setTimeout(() => {
+            image.src = repoImageUrl(images[current]);
+            count.textContent = (current + 1) + " / " + images.length;
+            image.classList.remove("is-changing");
+          }, 180);
+        }, 6000);
+      }
+      const art = card.querySelector(".work-art");
+      if (art) art.remove();
+      card.insertBefore(gallery, card.firstChild);
+      card.classList.add("has-work-gallery");
+    });
+    // Capas dos trabalhos musicais: miniatura oficial do YouTube.
+    document.querySelectorAll(".work-card:not([data-folder])").forEach(card => {
+      const link = [...card.querySelectorAll('.work-links a[href]')].find(a => /(?:youtube\\.com|youtu\\.be)/i.test(a.href));
+      if (!link) return;
+      const videoId = link.href.match(/[?&]v=([^&]+)/)?.[1] || link.href.match(/youtu\\.be\\/([^?&/]+)/)?.[1];
+      if (!videoId) return;
+      const gallery = document.createElement("div");
+      gallery.className = "work-gallery youtube-cover";
+      const image = document.createElement("img");
+      image.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+      image.alt = "Capa do vídeo de " + (card.querySelector("h3")?.textContent || "trabalho musical");
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.draggable = false;
+      image.onerror = () => { image.src = "https://img.youtube.com/vi/" + videoId + "/0.jpg"; };
+      gallery.append(image);
+      const art = card.querySelector(".work-art");
+      if (art) art.remove();
+      card.insertBefore(gallery, card.firstChild);
+      card.classList.add("has-work-gallery");
+    });
   }
   loadWorkGalleries();
 
   // Estante da Fama: reúne automaticamente os PNGs da pasta de premiações.
-  async function loadFameGallery() {
+  function loadFameGallery() {
     const gallery = document.querySelector("#fame-gallery");
     if (!gallery) return;
     const awards = [
@@ -167,40 +158,31 @@
       {file:"Miss Grand Thailand 2023.png", title:"Miss Grand Thailand", year:"2023", detail:"Vencedora."},
       {file:"Miss Grand International- 2023.png", title:"Miss Grand International", year:"2023", detail:"5ª colocada (5th runner-up)."},
       {file:"Inspiration Beauty Queen of the Year 2023 - Sanook 2024.png", title:"Sanook Inspiration Beauty Queen of the Year 2023", year:"Fevereiro de 2024", detail:"Reconhecimento da Sanook."}
-    ];    try {
-      const response = await fetch("https://api.github.com/repos/atompariyabrasilofc/babe-brazil-archive/git/trees/main?recursive=1");
-      if (!response.ok) throw new Error("Não foi possível carregar as imagens da Estante da Fama.");
-      const tree = await response.json();
-      const available = new Set((tree.tree || []).filter(item => item.type === "blob").map(item => item.path));
-      const base = "assets/Estante-da-Fama/";
-      const present = awards.filter(item => available.has(base + item.file));
-      gallery.replaceChildren();
-      present.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "fame-award-card";
-        const image = document.createElement("img");
-        image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + base + encodeURIComponent(item.file).replace(/%2F/g,"/");
-        image.alt = item.title;
-        image.loading = "lazy";
-        image.draggable = false;
-        const copy = document.createElement("div");
-        copy.className = "fame-award-copy";
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-        const year = document.createElement("span");
-        year.className = "fame-award-year";
-        year.textContent = item.year;
-        const detail = document.createElement("p");
-        detail.textContent = item.detail;
-        copy.append(title, year, detail);
-        card.append(image, copy);
-        gallery.append(card);
-      });
-      if (!present.length) gallery.innerHTML = '<p class="empty-state">As imagens ainda não foram encontradas na pasta da Estante da Fama.</p>';
-    } catch (error) {
-      gallery.innerHTML = '<p class="empty-state">Não foi possível carregar as conquistas agora. Tente novamente mais tarde.</p>';
-      console.warn("Estante da Fama:", error);
-    }
+    ];
+    const base = "assets/Estante-da-Fama/";
+    gallery.replaceChildren();
+    awards.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "fame-award-card";
+      const image = document.createElement("img");
+      image.src = repoImageUrl(base + item.file);
+      image.alt = item.title;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.draggable = false;
+      const copy = document.createElement("div");
+      copy.className = "fame-award-copy";
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const year = document.createElement("span");
+      year.className = "fame-award-year";
+      year.textContent = item.year;
+      const detail = document.createElement("p");
+      detail.textContent = item.detail;
+      copy.append(title, year, detail);
+      card.append(image, copy);
+      gallery.append(card);
+    });
   }
   loadFameGallery();
 
