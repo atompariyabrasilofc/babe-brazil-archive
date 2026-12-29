@@ -1,48 +1,28 @@
 (() => {
   // Navegação centralizada em navigation.js para evitar eventos duplicados.
-  // Fotos da Aoom na página inicial: alternância automática entre as imagens do perfil.
-  const aoomHomePhoto = document.querySelector("#aoom-home-photo");
-  if (aoomHomePhoto) {
-    const aoomHomePhotos = [
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_0225.jpeg",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_1537.jpeg",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_3559.jpeg",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_3685.jpeg",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_4527.jpeg",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_4639.png",
-      "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/IMG_9997.jpeg"
-    ];
-    let aoomPhotoIndex = 0;
-    window.setInterval(() => {
-      aoomHomePhoto.classList.add("photo-changing");
-      window.setTimeout(() => {
-        aoomPhotoIndex = (aoomPhotoIndex + 1) % aoomHomePhotos.length;
-        aoomHomePhoto.src = aoomHomePhotos[aoomPhotoIndex];
-        aoomHomePhoto.classList.remove("photo-changing");
-      }, 250);
-    }, 6000);
+  // Temporizadores de galerias: só funcionam enquanto a galeria está visível e a aba está ativa.
+  const visibilityTasks = new Set();
+  const syncVisibilityTasks = () => visibilityTasks.forEach(task => task.sync());
+  document.addEventListener("visibilitychange", syncVisibilityTasks);
+  function runOnlyWhenVisible(element, start, stop) {
+    let intersects = !("IntersectionObserver" in window), running = false;
+    const task = {sync() {const shouldRun=intersects&&document.visibilityState==="visible";if(shouldRun===running)return;running=shouldRun;(running?start:stop)();}};
+    visibilityTasks.add(task);
+    if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{intersects=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>0.05);task.sync();},{threshold:[0,0.05]});observer.observe(element);}
+    task.sync();return ()=>{intersects=false;task.sync();visibilityTasks.delete(task);};
+  }
+  // Slideshow da Aoom: pausa fora da tela e reinicia na primeira foto ao retornar.
+  const aoomHomePhoto=document.querySelector("#aoom-home-photo");
+  if(aoomHomePhoto){
+    const aoomHomePhotos=["IMG_0225.jpeg","IMG_1537.jpeg","IMG_3559.jpeg","IMG_3685.jpeg","IMG_4527.jpeg","IMG_4639.png","IMG_9997.jpeg"].map(name=>"https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/"+name);
+    let index=0,timer=null;
+    const stop=()=>{if(timer)clearInterval(timer);timer=null;index=0;aoomHomePhoto.src=aoomHomePhotos[0];aoomHomePhoto.classList.remove("photo-changing");};
+    const start=()=>{stop();timer=setInterval(()=>{aoomHomePhoto.classList.add("photo-changing");setTimeout(()=>{index=(index+1)%aoomHomePhotos.length;aoomHomePhoto.src=aoomHomePhotos[index];aoomHomePhoto.classList.remove("photo-changing");},250);},6000);};
+    runOnlyWhenVisible(aoomHomePhoto,start,stop);
   }
 
 
-  // Fotos da Trajetória carregadas do HTML local, mesmo se a API externa falhar.
-  document.querySelectorAll(".timeline-era").forEach((era, eraIndex) => {
-    const panel = era.querySelector(".era-bubbles");
-    if (!panel || panel.dataset.photosReady === "true") return;
-    const photos = [...era.querySelectorAll(".event-photo-gallery img")];
-    photos.forEach((source, photoIndex) => {
-      const photo = source.cloneNode(false);
-      photo.className = "era-bubble bubble-dynamic";
-      photo.alt = source.alt;
-      photo.loading = "lazy";
-      photo.draggable = false;
-      photo.style.setProperty("--bubble-slot", String(photoIndex % 5));
-      photo.style.setProperty("--bubble-delay", String(-((eraIndex * 2 + photoIndex) % 9)) + "s");
-      panel.append(photo);
-    });
-    if (photos.length) panel.classList.add("has-dynamic-bubbles");
-    panel.dataset.photosReady = "true";
-  });
-
+  // As bolhas e as fotos da Trajetória são montadas uma única vez em loadWorkGalleries().
   // Carrega automaticamente as fotos adicionadas às pastas individuais no GitHub.
   // Manifesto local: não consulta a API do GitHub durante a abertura do site.
   const galleryManifest = {"assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023":["assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023/IMG_5312.jpeg","assets/Trabalhos/revistas/kazz-magazine-aoom-thaweeporn-2023/IMG_5313.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2023":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2023/IMG_5311.jpeg"],"assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025":["assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025/7229EB24-0608-4F30-A67A-A6EA9AB5EF74.jpeg","assets/Trabalhos/revistas/rizz-magazine-meena-aoom-2025/C1D40D2E-47ED-4F47-B241-53062FE55688.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-a":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-a/IMG_5304.jpeg"],"assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-b":["assets/Trabalhos/revistas/kazz-magazine-meena-aoom-2026-versao-b/IMG_5305.jpeg"],"assets/Trabalhos/cha-cha-cha-tah-ruk":["assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4180.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4181.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4182.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4231.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4235.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4236.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4237.jpeg","assets/Trabalhos/cha-cha-cha-tah-ruk/IMG_4242.jpeg"],"assets/Trabalhos/the-lost-soul":["assets/Trabalhos/the-lost-soul/IMG_4173.webp"],"assets/Trabalhos/delete-your-past":["assets/Trabalhos/delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trabalhos/delete-your-past/IMG_4177.jpeg"],"assets/Trabalhos/under-her-rules":["assets/Trabalhos/under-her-rules/IMG_2971.jpeg","assets/Trabalhos/under-her-rules/IMG_3467.jpeg","assets/Trabalhos/under-her-rules/IMG_3768.jpeg","assets/Trabalhos/under-her-rules/IMG_4152.jpeg","assets/Trabalhos/under-her-rules/IMG_4155.jpeg","assets/Trabalhos/under-her-rules/IMG_4156.jpeg"],"assets/Trabalhos/unlimited-love":["assets/Trabalhos/unlimited-love/54B77E24-7A5A-4DD3-82EB-7742D897C44A.jpeg","assets/Trabalhos/unlimited-love/EEBDEB4B-2860-43D6-BA38-183E2E93969D.jpeg","assets/Trabalhos/unlimited-love/IMG_4174.jpeg"],"assets/Trajetoria/2015/03-estrela-da-administracao":[],"assets/Trajetoria/2017/04-miss-grand-chiang-mai-star":["assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5153.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5154.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5155.jpeg","assets/Trajetoria/2017/04-miss-grand-chiang-mai-star/IMG_5483.jpeg"],"assets/Trajetoria/2017/04-miss-grand-chanthaburi":["assets/Trajetoria/2017/04-miss-grand-chanthaburi/IMG_5156.jpeg","assets/Trajetoria/2017/04-miss-grand-chanthaburi/IMG_5157.jpeg"],"assets/Trajetoria/2017/06-miss-grand-thailand":["assets/Trajetoria/2017/06-miss-grand-thailand/IMG_4906.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_4910.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5042.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5043.jpeg","assets/Trajetoria/2017/06-miss-grand-thailand/IMG_5044.jpeg"],"assets/Trajetoria/2017/09-miss-united-continents":["assets/Trajetoria/2017/09-miss-united-continents/IMG_4907.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5479.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5486.jpeg","assets/Trajetoria/2017/09-miss-united-continents/IMG_5488.jpeg"],"assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk":["assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4180.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4181.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4182.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4231.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4235.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4236.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4237.jpeg","assets/Trajetoria/2018/09-cha-cha-cha-tah-ruk/IMG_4242.jpeg"],"assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest":["assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5475.jpeg","assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5477.png","assets/Trajetoria/2019/01-lifeford-paris-enchanted-princess-bridal-makeup-contest/IMG_5478.png"],"assets/Trajetoria/2020/10-miss-universe-thailand":["assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5030.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5031.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5032.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5033.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5034.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5035.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5036.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5037.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5038.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5039.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5040.jpeg","assets/Trajetoria/2020/10-miss-universe-thailand/IMG_5041.jpeg"],"assets/Trajetoria/2022/05-the-lost-soul":["assets/Trajetoria/2022/05-the-lost-soul/IMG_4173.webp"],"assets/Trajetoria/2022/mes-nao-informado-formacao-academica":["assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4902.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4903.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4904.jpeg","assets/Trajetoria/2022/mes-nao-informado-formacao-academica/IMG_4905.jpeg"],"assets/Trajetoria/2022/12-miss-grand-chumphon":["assets/Trajetoria/2022/12-miss-grand-chumphon/8FD057B4-3D2F-41FF-88AD-8D1CEF1B2FD1.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/C1F0F618-659B-443C-B8EC-BBD9810A9A19.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/FE2BEBDA-9CA5-453D-A2C5-2BC163F91026.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/IMG_5152.jpeg","assets/Trajetoria/2022/12-miss-grand-chumphon/IMG_5484.jpeg"],"assets/Trajetoria/2023/04-miss-grand-thailand":["assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4837.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4838.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4839.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4840.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4841.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4842.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4843.jpeg","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4844.webp","assets/Trajetoria/2023/04-miss-grand-thailand/IMG_4845.webp"],"assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn":["assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn/IMG_5312.jpeg","assets/Trajetoria/2023/05-kazz-magazine-aoom-thaweeporn/IMG_5313.jpeg"],"assets/Trajetoria/2023/05-kazz-magazine-meena-aoom":["assets/Trajetoria/2023/05-kazz-magazine-meena-aoom/IMG_5311.jpeg"],"assets/Trajetoria/2023/10-miss-grand-international":["assets/Trajetoria/2023/10-miss-grand-international/IMG_5118.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5119.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5120.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5121.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5122.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5123.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5124.jpeg","assets/Trajetoria/2023/10-miss-grand-international/IMG_5126.jpeg"],"assets/Trajetoria/2023/mes-nao-informado-kazz-awards":["assets/Trajetoria/2023/mes-nao-informado-kazz-awards/188CBF66-0B1A-4A91-BEDB-2ECFEBA92CD7.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/1F5D0BCF-83C1-4B79-91D6-F28BDB64A336.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/6934748E-DC79-4F32-A682-D44B9ED41D92.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/82A40273-F7F9-4C68-9AE3-52B146DC5D4C.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/A6BA83EB-693F-4FF2-A52C-6DE093F00210.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/ABB2D235-D3D6-4BD4-BFFC-8B39CE630C88.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/F1CE07EA-0649-4AC2-9411-FA26F9E2BFB7.jpeg","assets/Trajetoria/2023/mes-nao-informado-kazz-awards/IMG_5129.jpeg"],"assets/Trajetoria/2023/mes-nao-informado-howe-awards":["assets/Trajetoria/2023/mes-nao-informado-howe-awards/IMG_5135.jpeg"],"assets/Trajetoria/2024/02-sanook-sut-jat-thi-sut-haeng-pi":["assets/Trajetoria/2024/02-sanook-sut-jat-thi-sut-haeng-pi/IMG_5137.jpeg"],"assets/Trajetoria/2024/05-grand-dancer":[],"assets/Trajetoria/2024/05-kazz-awards":["assets/Trajetoria/2024/05-kazz-awards/IMG_5127.jpeg"],"assets/Trajetoria/2024/05-babe-official":["assets/Trajetoria/2024/05-babe-official/425311756_719148360356464_2069050252365028936_n.jpg","assets/Trajetoria/2024/05-babe-official/IMG_5073.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5074.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5099.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5101.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5102.jpeg","assets/Trajetoria/2024/05-babe-official/IMG_5103.jpeg"],"assets/Trajetoria/2024/06-delete-your-past":["assets/Trajetoria/2024/06-delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trajetoria/2024/06-delete-your-past/IMG_4177.jpeg"],"assets/Trajetoria/2025/03-ames-official":["assets/Trajetoria/2025/03-ames-official/475847529_2065661350621352_2832847036459740046_n.jpg","assets/Trajetoria/2025/03-ames-official/IMG_5082.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5083.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5084.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5085.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5086.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5087.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5088.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5090.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5091.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5092.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5093.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5094.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5095.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5096.jpeg","assets/Trajetoria/2025/03-ames-official/IMG_5098.jpeg"],"assets/Trajetoria/2025/04-rizz-magazine-meena-aoom":["assets/Trajetoria/2025/04-rizz-magazine-meena-aoom/7229EB24-0608-4F30-A67A-A6EA9AB5EF74.jpeg","assets/Trajetoria/2025/04-rizz-magazine-meena-aoom/C1D40D2E-47ED-4F47-B241-53062FE55688.jpeg"],"assets/Trajetoria/2025/05-nine-entertain-awards":[],"assets/Trajetoria/2025/05-delete-your-past":["assets/Trajetoria/2025/05-delete-your-past/0FC01C0F-7E30-480D-8D91-8D2005F737F1.jpeg","assets/Trajetoria/2025/05-delete-your-past/IMG_4177.jpeg"],"assets/Trajetoria/2025/10-unlimited-love":["assets/Trajetoria/2025/10-unlimited-love/54B77E24-7A5A-4DD3-82EB-7742D897C44A.jpeg","assets/Trajetoria/2025/10-unlimited-love/EEBDEB4B-2860-43D6-BA38-183E2E93969D.jpeg","assets/Trajetoria/2025/10-unlimited-love/IMG_4174.jpeg"],"assets/Trajetoria/2025/11-najour-camping-river-side":["assets/Trajetoria/2025/11-najour-camping-river-side/573445367_17844260637603912_2915748115527209166_n.jpg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5075.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5076.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5077.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5078.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5079.jpeg","assets/Trajetoria/2025/11-najour-camping-river-side/IMG_5081.jpeg"],"assets/Trajetoria/2026/02-machat-matcha":["assets/Trajetoria/2026/02-machat-matcha/642495553_18051403952704472_1559629956304307182_n.jpg","assets/Trajetoria/2026/02-machat-matcha/IMG_5110.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5111.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5112.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5113.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5114.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5115.jpeg","assets/Trajetoria/2026/02-machat-matcha/IMG_5117.jpeg"],"assets/Trajetoria/2026/10-under-my-rules-mv-official":[],"assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-a":["assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-a/IMG_5304.jpeg"],"assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-b":["assets/Trajetoria/2026/11-kazz-magazine-meena-aoom-versao-b/IMG_5305.jpeg"],"assets/Trajetoria/2026/11-under-her-rules":["assets/Trajetoria/2026/11-under-her-rules/IMG_2971.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_3467.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_3768.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4152.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4155.jpeg","assets/Trajetoria/2026/11-under-her-rules/IMG_4156.jpeg"],"assets/Trajetoria/2026/11-whats-between-us":[]};
@@ -104,16 +84,10 @@
         count.className = "gallery-count";
         count.textContent = "1 / " + images.length;
         gallery.append(count);
-        let current = 0;
-        window.setInterval(() => {
-          current = (current + 1) % images.length;
-          image.classList.add("is-changing");
-          window.setTimeout(() => {
-            image.src = repoImageUrl(images[current]);
-            count.textContent = (current + 1) + " / " + images.length;
-            image.classList.remove("is-changing");
-          }, 180);
-        }, 6000);
+        let current=0,galleryTimer=null;
+        const stopGallery=()=>{if(galleryTimer)clearInterval(galleryTimer);galleryTimer=null;current=0;image.src=repoImageUrl(images[0]);count.textContent="1 / "+images.length;image.classList.remove("is-changing");};
+        const startGallery=()=>{stopGallery();galleryTimer=setInterval(()=>{current=(current+1)%images.length;image.classList.add("is-changing");setTimeout(()=>{image.src=repoImageUrl(images[current]);count.textContent=(current+1)+" / "+images.length;image.classList.remove("is-changing");},180);},6000);};
+        runOnlyWhenVisible(gallery,startGallery,stopGallery);
       }
       const art = card.querySelector(".work-art");
       if (art) art.remove();
@@ -311,171 +285,21 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
-  // Poses do BoonBoem: artes natalinas entram automaticamente em dezembro.
-  const normalBoonPoses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
-  const christmasBoonPoses = [14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,41,42,43].map(number => `assets/BoonBoem/Natal/${number}.png`);
-  const getBoonBoemPoses = () => new Date().getMonth() === 11
-    ? [...normalBoonPoses, ...christmasBoonPoses]
-    : normalBoonPoses;
-
-  // BoonBoem do topo: troca automática e interação por toque/clique ou toque longo.
-  const heroBoonButton = document.querySelector("#hero-boon-button");
-  const heroBoonImage = document.querySelector("#hero-boon-image");
-  if (heroBoonButton && heroBoonImage) {
-    const heroPoses = getBoonBoemPoses();
-    // Carrega somente a pose atual; as demais são buscadas ao interagir com o mascote.
-    let heroPoseIndex = 0;
-    let heroHoldTimer = null;
-    let heroIsHolding = false;
-    let heroSuppressClick = false;
-    const showNextHeroPose = () => {
-      heroPoseIndex = (heroPoseIndex + 1) % heroPoses.length;
-      heroBoonImage.src = heroPoses[heroPoseIndex];
-    };
-    heroBoonButton.addEventListener("pointerdown", event => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      heroIsHolding = false;
-      heroBoonButton.setPointerCapture?.(event.pointerId);
-      clearTimeout(heroHoldTimer);
-      heroHoldTimer = window.setTimeout(() => {
-        heroIsHolding = true;
-        heroBoonButton.classList.add("is-held");
-      }, 220);
-    });
-    const finishHeroHold = () => {
-      clearTimeout(heroHoldTimer);
-      if (heroIsHolding) {
-        heroSuppressClick = true;
-        window.setTimeout(() => { heroSuppressClick = false; }, 450);
-      }
-      heroIsHolding = false;
-      heroBoonButton.classList.remove("is-held");
-    };
-    ["pointerup","pointercancel","lostpointercapture"].forEach(name => heroBoonButton.addEventListener(name, finishHeroHold));
-    heroBoonButton.addEventListener("click", event => {
-      if (heroSuppressClick) { event.preventDefault(); return; }
-      showNextHeroPose();
-    });
-    heroBoonButton.addEventListener("contextmenu", event => event.preventDefault());
-    heroBoonButton.addEventListener("dragstart", event => event.preventDefault());
-    window.setInterval(() => {
-      if (!heroIsHolding) showNextHeroPose();
-    }, 3500);
-  }
-
-  // BoonBoem: poses, arrastar e posição lembrada neste navegador.
-  const boonWidget = document.querySelector(".boon-widget");
-  const boonButton = document.querySelector("#boon-button");
-  const boonImage = document.querySelector("#boon-image");
-  if (boonWidget && boonButton && boonImage) {
-    const poses = getBoonBoemPoses();
-    const positionKey = "babe-brazil-boonboem-position";
-    let poseIndex = 0;
-    let holdTimer = null;
-    let isHolding = false;
-    let isDragging = false;
-    let suppressClick = false;
-    let pointerStart = null;
-    let widgetStart = null;
-
-    const showNextPose = () => {
-      poseIndex = (poseIndex + 1) % poses.length;
-      boonImage.src = poses[poseIndex];
-    };
-    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-    const placeWidget = (left, top, save = false) => {
-      const maxLeft = Math.max(0, window.innerWidth - boonWidget.offsetWidth);
-      const maxTop = Math.max(0, window.innerHeight - boonWidget.offsetHeight);
-      left = clamp(left, 0, maxLeft);
-      top = clamp(top, 0, maxTop);
-      boonWidget.style.left = `${left}px`;
-      boonWidget.style.top = `${top}px`;
-      boonWidget.style.right = "auto";
-      boonWidget.style.bottom = "auto";
-      if (save) {
-        try {
-          localStorage.setItem(positionKey, JSON.stringify({
-            x: maxLeft ? left / maxLeft : 1,
-            y: maxTop ? top / maxTop : 1
-          }));
-        } catch (_) {}
-      }
-    };
-
-    try {
-      const saved = JSON.parse(localStorage.getItem(positionKey) || "null");
-      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
-        requestAnimationFrame(() => {
-          const maxLeft = Math.max(0, window.innerWidth - boonWidget.offsetWidth);
-          const maxTop = Math.max(0, window.innerHeight - boonWidget.offsetHeight);
-          placeWidget(saved.x * maxLeft, saved.y * maxTop);
-        });
-      }
-    } catch (_) {}
-
-    boonButton.addEventListener("pointerdown", event => {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      pointerStart = {x:event.clientX, y:event.clientY};
-      const rect = boonWidget.getBoundingClientRect();
-      widgetStart = {x:rect.left, y:rect.top};
-      isDragging = false;
-      isHolding = false;
-      boonButton.setPointerCapture?.(event.pointerId);
-      holdTimer = window.setTimeout(() => {
-        if (!isDragging) {
-          isHolding = true;
-          boonButton.classList.add("is-held");
-        }
-      }, 260);
-    });
-
-    boonButton.addEventListener("pointermove", event => {
-      if (!pointerStart || !widgetStart) return;
-      const dx = event.clientX - pointerStart.x;
-      const dy = event.clientY - pointerStart.y;
-      if (!isDragging && Math.hypot(dx,dy) > 7) {
-        isDragging = true;
-        clearTimeout(holdTimer);
-        if (isHolding) boonButton.classList.remove("is-held");
-        isHolding = false;
-      }
-      if (isDragging) {
-        event.preventDefault();
-        placeWidget(widgetStart.x + dx, widgetStart.y + dy);
-      }
-    });
-
-    const finishPointer = () => {
-      clearTimeout(holdTimer);
-      if (isDragging) {
-        const rect = boonWidget.getBoundingClientRect();
-        placeWidget(rect.left, rect.top, true);
-        suppressClick = true;
-        window.setTimeout(() => { suppressClick = false; }, 350);
-      } else if (isHolding) {
-        suppressClick = true;
-        window.setTimeout(() => { suppressClick = false; }, 350);
-      }
-      isHolding = false;
-      isDragging = false;
-      pointerStart = null;
-      widgetStart = null;
-      boonButton.classList.remove("is-held");
-    };
-    ["pointerup","pointercancel","lostpointercapture"].forEach(name => boonButton.addEventListener(name, finishPointer));
-    boonButton.addEventListener("click", event => {
-      if (suppressClick) { event.preventDefault(); return; }
-      showNextPose();
-    });
-    boonButton.addEventListener("contextmenu", event => event.preventDefault());
-    boonButton.addEventListener("dragstart", event => event.preventDefault());
-    window.addEventListener("resize", () => {
-      const rect = boonWidget.getBoundingClientRect();
-      placeWidget(rect.left, rect.top, true);
-    });
-    window.setInterval(() => {
-      if (!isHolding && !isDragging) showNextPose();
-    }, 4500);
+  // Fora do jogo, o BoonBoem permanece estático; as sequências pertencem ao Cuide do BoonBoem.
+  const heroBoonImage=document.querySelector("#hero-boon-image");if(heroBoonImage)heroBoonImage.src="assets/BoonBoem/1.png";
+  // Mascote flutuante: mantém arrastar e posição lembrada, sem animação ou troca automática de poses.
+  const boonWidget=document.querySelector(".boon-widget"),boonButton=document.querySelector("#boon-button");
+  if(boonWidget&&boonButton){
+    const positionKey="babe-brazil-boonboem-position";let dragging=false,pointerStart=null,widgetStart=null;
+    const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
+    const placeWidget=(left,top,save=false)=>{const maxLeft=Math.max(0,innerWidth-boonWidget.offsetWidth),maxTop=Math.max(0,innerHeight-boonWidget.offsetHeight);left=clamp(left,0,maxLeft);top=clamp(top,0,maxTop);boonWidget.style.left=left+"px";boonWidget.style.top=top+"px";boonWidget.style.right="auto";boonWidget.style.bottom="auto";if(save)try{localStorage.setItem(positionKey,JSON.stringify({x:maxLeft?left/maxLeft:1,y:maxTop?top/maxTop:1}));}catch(_){}};
+    try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))requestAnimationFrame(()=>placeWidget(saved.x*Math.max(0,innerWidth-boonWidget.offsetWidth),saved.y*Math.max(0,innerHeight-boonWidget.offsetHeight)));}catch(_){}
+    boonButton.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointerStart={x:event.clientX,y:event.clientY};const rect=boonWidget.getBoundingClientRect();widgetStart={x:rect.left,y:rect.top};dragging=false;boonButton.setPointerCapture?.(event.pointerId);});
+    boonButton.addEventListener("pointermove",event=>{if(!pointerStart||!widgetStart)return;const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;if(!dragging&&Math.hypot(dx,dy)>7)dragging=true;if(dragging){event.preventDefault();placeWidget(widgetStart.x+dx,widgetStart.y+dy);}});
+    const finish=()=>{if(dragging){const rect=boonWidget.getBoundingClientRect();placeWidget(rect.left,rect.top,true);}dragging=false;pointerStart=null;widgetStart=null;};
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name=>boonButton.addEventListener(name,finish));
+    boonButton.addEventListener("click",event=>event.preventDefault());boonButton.addEventListener("contextmenu",event=>event.preventDefault());boonButton.addEventListener("dragstart",event=>event.preventDefault());
+    window.addEventListener("resize",()=>{const rect=boonWidget.getBoundingClientRect();placeWidget(rect.left,rect.top,true);});
   }
 })();
 /* Trajetória: navegação mensal, agrupada por ano. */
