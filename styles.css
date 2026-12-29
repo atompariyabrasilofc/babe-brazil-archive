@@ -6,7 +6,8 @@
 /* BoonBoem — mascote interativo */
 .boon-widget{position:fixed;z-index:18;right:clamp(12px,3vw,34px);bottom:18px;width:clamp(108px,15vw,168px);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
 .boon-button{pointer-events:auto;position:relative;width:100%;aspect-ratio:1;border:0;background:transparent;padding:0;cursor:pointer;touch-action: manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.boon-button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none;transform:scale(1);transition:transform .22s ease;filter:drop-shadow(0 8px 12px #0008)}
+.boon-button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none;transform:scale(1);animation:boon-float 3.8s ease-in-out infinite;transition:transform .22s ease;filter:drop-shadow(0 8px 12px #0008)}
+@keyframes boon-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .boon-button.is-held img{animation:boon-shake .12s linear infinite;transform:scale(1.23)}
 .boon-caption{font:500 11px var(--serif);letter-spacing:.08em;color:var(--gold-light);text-shadow:0 2px 7px #000;pointer-events:none}
 .boon-hint{font-size:9px;color:#e4c4b4;background:#171216d9;border:1px solid var(--line);border-radius:20px;padding:3px 8px;margin:0 0 2px;opacity:.85;pointer-events:none}
