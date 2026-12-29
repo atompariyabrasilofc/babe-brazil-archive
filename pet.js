@@ -23,6 +23,7 @@ const animationFrames={
 let animationMode="idle",animationIndex=0,animationTimer=null;
 function setCharacterAnimation(mode){
  if(!animationFrames[mode])mode="idle";
+ if(animationMode===mode&&animationTimer)return;
  animationMode=mode;animationIndex=0;
  if(animationTimer){clearInterval(animationTimer);animationTimer=null;}
  const img=$("boem-character");if(!img)return;
