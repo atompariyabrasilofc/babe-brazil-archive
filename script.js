@@ -87,7 +87,7 @@
         let current=0,galleryTimer=null;
         const stopGallery=()=>{if(galleryTimer)clearInterval(galleryTimer);galleryTimer=null;current=0;image.src=repoImageUrl(images[0]);count.textContent="1 / "+images.length;image.classList.remove("is-changing");};
         const startGallery=()=>{stopGallery();galleryTimer=setInterval(()=>{current=(current+1)%images.length;image.classList.add("is-changing");setTimeout(()=>{image.src=repoImageUrl(images[current]);count.textContent=(current+1)+" / "+images.length;image.classList.remove("is-changing");},180);},6000);};
-        runOnlyWhenVisible(gallery,startGallery,stopGallery);
+        requestAnimationFrame(()=>runOnlyWhenVisible(gallery,startGallery,stopGallery));
       }
       const art = card.querySelector(".work-art");
       if (art) art.remove();
