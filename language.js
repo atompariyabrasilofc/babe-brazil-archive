@@ -510,16 +510,42 @@
     apply(currentLanguage);
   });
 
-  // Tradução contínua para elementos adicionados depois do carregamento inicial.
+  // Tradução incremental: processa apenas os nós recém-adicionados.
+  // Evita reaplicar o dicionário inteiro a todo o documento a cada atualização de galeria.
+  const translateAddedTree = (root, lang) => {
+    const dict = dictionaries[lang] || {};
+    registerTree(root);
+    const textNodes = [];
+    if (root.nodeType === Node.TEXT_NODE) {
+      textNodes.push(root);
+    } else if (root.nodeType === Node.ELEMENT_NODE) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+    }
+    textNodes.forEach(node => {
+      const value = original.get(node);
+      if (value === undefined || !node.isConnected) return;
+      const key = value.trim();
+      const translated = dict[key];
+      node.nodeValue = translated ? value.replace(key, translated) : value;
+    });
+    const elements = [];
+    if (root.nodeType === Node.ELEMENT_NODE) elements.push(root);
+    if (root.querySelectorAll) elements.push(...root.querySelectorAll("*"));
+    elements.forEach(el => {
+      const saved = originalAttrs.get(el);
+      if (!saved || !el.isConnected) return;
+      Object.entries(saved).forEach(([attr, value]) => {
+        el.setAttribute(attr, dict[value] || value);
+      });
+    });
+  };
   const translationObserver = new MutationObserver(records => {
-    let hasNewContent = false;
     records.forEach(record => record.addedNodes.forEach(node => {
       if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
-        registerTree(node);
-        hasNewContent = true;
+        translateAddedTree(node, currentLanguage);
       }
     }));
-    if (hasNewContent) apply(currentLanguage);
   });
   translationObserver.observe(document.body, {childList:true, subtree:true});
 })();
