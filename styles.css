@@ -1840,3 +1840,7 @@ body.page-mode main>section.page-active{display:block!important}
 .first-day-egg-print-colors{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0 15px}
 .first-day-egg-print-colors button{width:30px;height:30px;border-radius:50%;background:var(--swatch);border:2px solid #eee;box-shadow:0 0 0 1px #72546a;cursor:pointer}
 .first-day-egg-print-colors button.selected{outline:3px solid #f0a9c6;outline-offset:3px}
+
+
+/* Fallback de segurança: se navigation.js não iniciar, não deixar o site em branco. */
+body.page-mode:not(.navigation-ready) main>section{display:block}
