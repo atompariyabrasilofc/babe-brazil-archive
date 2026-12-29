@@ -1849,3 +1849,14 @@ body.page-mode:not(.navigation-ready) main>section#inicio,body.page-mode:not(.na
 
 /* Home inicial: manter somente as duas seções da Home visíveis até a navegação assumir o controle. */
 body:not(.page-mode) main>section:not(#inicio):not(#perfil-aoom){display:none!important}
+
+
+/* Recuperação da navegação móvel e imagens da Home — 29/12/2026 */
+@media(max-width:800px){
+  .site-header{position:sticky;top:0;z-index:1000}
+  .site-header .menu-toggle{display:flex!important;position:relative;z-index:1002;flex:0 0 auto;min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}
+  .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:1001;max-height:calc(100vh - 72px);overflow-y:auto;background:#151115;border-bottom:1px solid var(--line);padding:18px 24px 24px}
+  .site-header .main-nav.open{display:flex!important}
+}
+.site-header .main-nav a{display:block}
+#aoom-home-photo,.hero-boon-button img,.home-boon-mascot img{opacity:1;visibility:visible}
