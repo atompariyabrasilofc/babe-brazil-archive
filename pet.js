@@ -4,7 +4,7 @@ if(!dialog||!app)return;
 const key="babeBoemPetV2",initial={hunger:82,energy:82,hygiene:82,happiness:88,coins:30,lastUpdate:Date.now(),sleeping:false};
 let state={...initial},room="playroom",pos={x:3,y:3},items=[],counts={tulips:0,sunflowers:0,stars:0},moves=0,finished=false;
 const firstDayKey="babeBoemFirstDayV1";
-let firstDay={done:false,xp:0,heated:false,cleaned:false,rotated:false,relation:"",nickname:"",hatchClicks:0};
+let firstDay={done:false,xp:0,heated:false,cleaned:false,rotated:false,relation:"",nickname:"",hatchClicks:0,eggNote:"",eggAccessories:[],eggDrawing:""};
 try{firstDay={...firstDay,...JSON.parse(localStorage.getItem(firstDayKey)||"{}")};}catch(e){}
 const saveFirstDay=()=>{try{localStorage.setItem(firstDayKey,JSON.stringify(firstDay));}catch(e){}};
 const $=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(100,n));
@@ -67,7 +67,36 @@ function action(a){
  if(a==="play"){setCharacterAnimation("walk");setTimeout(()=>setCharacterAnimation(state.sleeping?"sleep":"idle"),1100);}
 }
 app.addEventListener("click",e=>{const b=e.target.closest("[data-boem-action]");if(b)action(b.dataset.boemAction);const r=e.target.closest("[data-boem-room]");if(r){room=r.dataset.boemRoom;render();speak(({playroom:"Vamos brincar? 🧸",kitchen:"O que será que vamos comer hoje? 🍓",bathroom:"Hora de ficar limpinho! 🛁",bedroom:"Um cantinho aconchegante para descansar. 🛏️"})[room]);}});
-app.querySelectorAll("[data-pet-tab]").forEach(b=>b.addEventListener("click",()=>{app.querySelectorAll("[data-pet-tab]").forEach(x=>x.classList.toggle("active",x===b));$("pet-care-panel").hidden=b.dataset.petTab!=="care";$("pet-adventure-panel").hidden=b.dataset.petTab!=="adventure";if(b.dataset.petTab==="adventure"&&!items.length&&!finished)reset();}));
+app.querySelectorAll("[data-pet-tab]").forEach(b=>b.addEventListener("click",()=>{app.querySelectorAll("[data-pet-tab]").forEach(x=>x.classList.toggle("active",x===b));$("pet-care-panel").hidden=b.dataset.petTab!=="care";$("pet-adventure-panel").hidden=b.dataset.petTab!=="adventure";$("pet-album-panel").hidden=b.dataset.petTab!=="album";if(b.dataset.petTab==="adventure"&&!items.length&&!finished)reset();if(b.dataset.petTab==="album")renderEggAlbum();}));
+
+const boemStories={
+ star:{title:"A Estrelinha que Tinha Medo do Escuro",text:"Lá no alto do céu, uma estrelinha pequenina brilhava bem fraquinho. Ela tinha medo de quando a noite ficava escura. A Lua se aproximou e disse: Você não precisa iluminar o céu inteiro. Seu brilho pequenino já é especial. A estrelinha respirou fundo, piscou e descobriu que nunca estava sozinha. Naquela noite, brilhou feliz ao lado da Lua."},
+ garden:{title:"O Jardim dos Pequenos Desejos",text:"Certo dia, um pequeno jardineiro encontrou sementes muito diferentes. Plantou cada uma com cuidado, ofereceu água e esperou com paciência. Algumas flores nasceram depressa; outras precisaram de mais tempo. Quando o jardim ficou colorido, ele entendeu que cada coisa floresce no seu próprio ritmo — e que carinho também é uma forma de cuidar."},
+ friend:{title:"O Amigo que Morava no Abraço",text:"Um ursinho achava que amizade era estar junto apenas nos dias felizes. Até conhecer um amigo que ficava por perto nos dias quietinhos também. Não precisava dizer muito: às vezes, bastava escutar, dividir uma história e oferecer companhia. O ursinho descobriu que um abraço pode ser um lugar seguro, mesmo quando é feito só de palavras."}
+};
+function renderEggAlbum(){
+ const art=$("boem-egg-album-art");if(!art)return;
+ art.innerHTML="";
+ const egg=document.createElement("div");egg.className="album-egg";egg.textContent="🥚";
+ if(firstDay.eggDrawing){const img=document.createElement("img");img.src=firstDay.eggDrawing;img.alt="Desenho feito no ovo";egg.append(img);}
+ if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣"}[x]||"")).join(" ");egg.append(acc);}
+ art.append(egg);
+ $("boem-egg-album-note").textContent=firstDay.eggNote||"O primeiro capítulo da nossa história.";
+ $("boem-egg-album-accessories").textContent=firstDay.eggAccessories?.length?"Acessórios: "+firstDay.eggAccessories.map(x=>({tenis:"tênis",bigode:"bigode",chapeu:"chapéu",oculos:"óculos",cachecol:"cachecol"}[x])).join(", "):"Um ovinho decorado com carinho.";
+}
+function openBoemStory(id){
+ const story=boemStories[id];if(!story)return;
+ $("boem-story-title").textContent=story.title;$("boem-story-text").textContent=story.text;$("boem-story-reader").hidden=false;
+ $("boem-story-bedtime").dataset.story=id;
+}
+document.querySelectorAll("[data-boem-story]").forEach(b=>b.addEventListener("click",()=>openBoemStory(b.dataset.boemStory)));
+$("boem-story-bedtime")?.addEventListener("click",()=>{
+ const story=boemStories[$("boem-story-bedtime").dataset.story];if(!story)return;
+ state.sleeping=true;render();speak("Vamos ouvir uma historinha, "+(firstDay.relation||"meu carinho")+"? Boa noite! 🌙");
+ if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(story.title+". "+story.text);utterance.lang="pt-BR";utterance.rate=.88;window.speechSynthesis.speak(utterance);}
+ $("boem-story-bedtime").textContent="🌙 História contada para o BoonBoem";
+});
+
 function message(t){$("pet-adventure-message").textContent=t}
 function draw(){const board=$("pet-adventure-board");board.innerHTML="";for(let y=0;y<7;y++)for(let x=0;x<7;x++){const cell=document.createElement("div");cell.className="pet-cell";const it=items.find(i=>i.x===x&&i.y===y);if(x===pos.x&&y===pos.y){cell.classList.add("pet-player-cell");const img=document.createElement("img");img.src="assets/BoonBoem/1.png";img.alt="BoonBoem";img.draggable=false;cell.append(img);}else if(it){cell.textContent=it.type==="tulips"?"🌷":it.type==="sunflowers"?"🌻":"⭐";}board.append(cell);}$("pet-tulips").textContent=counts.tulips;$("pet-sunflowers").textContent=counts.sunflowers;$("pet-stars").textContent=counts.stars;$("pet-moves").textContent=moves;$("pet-progress").textContent=(12-items.length)+"/12";}
 function reset(){pos={x:3,y:3};counts={tulips:0,sunflowers:0,stars:0};moves=0;finished=false;items=[];const spots=[];for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(x!==3||y!==3)spots.push({x,y});for(let i=spots.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]];}const types=["tulips","sunflowers","stars"];for(let i=0;i<12;i++)items.push({...spots[i],type:types[i%3]});draw();message("Encontre os 12 itens escondidos pelo jardim e ajude BoonBoem a completar a aventura!");}
@@ -82,6 +111,16 @@ function mountFirstDay(){
  root.innerHTML=`
   <div class="first-day-heading"><p class="eyebrow">BABE PLAYROOM · PRIMEIRO DIA</p><h3>Um novo companheiro está chegando!</h3><p>Cuide do ovinho até que o Boem esteja pronto para nascer.</p></div>
   <div class="first-day-egg-stage"><div class="first-day-nest"><button class="first-day-egg" id="first-day-egg" type="button" aria-label="Clicar no ovo para ajudar o Boem a nascer"><span>🐾</span></button></div><div class="first-day-progress"><div><span>Cuidados</span><strong id="first-day-xp">0 / 100 XP</strong></div><div class="first-day-progress-track"><i id="first-day-progress-fill"></i></div></div><p id="first-day-message" aria-live="polite">Complete os quatro cuidados para chegar a 100%.</p><p id="first-day-click-count" class="first-day-click-count" hidden>Cliques para nascer: 0/5</p></div>
+
+  <div class="first-day-creative"><strong>Deixe uma lembrança no ovinho</strong><p>Desenhe um recado, escreva uma mensagem e escolha acessórios para decorar o ovo antes do nascimento.</p>
+   <label class="first-day-note-label">Seu recado para o Boem<input id="first-day-egg-note" maxlength="90" placeholder="Ex.: Estou esperando por você!"></label>
+   <div class="first-day-drawing-wrap"><canvas id="first-day-egg-canvas" width="240" height="250" aria-label="Área para desenhar no ovo"></canvas></div>
+   <div class="first-day-drawing-actions"><button type="button" id="first-day-erase">Apagar desenho</button><span>Desenhe com o dedo ou mouse.</span></div>
+   <strong class="first-day-accessory-title">Acessórios do ovo</strong><div class="first-day-accessories">
+    <button type="button" data-egg-accessory="tenis">👟 Tênis</button><button type="button" data-egg-accessory="bigode">🥸 Bigode</button><button type="button" data-egg-accessory="chapeu">🎩 Chapéu</button><button type="button" data-egg-accessory="oculos">👓 Óculos</button><button type="button" data-egg-accessory="cachecol">🧣 Cachecol</button>
+   </div><small>Seu desenho, recado e acessórios serão guardados na vitrine do álbum após o nascimento.</small>
+  </div>
+
   <div class="first-day-tasks">
    <article><div class="first-day-task-icon">🌙</div><div><strong>Manter o ovo aquecido</strong><p>Use o recurso dormir/colocar para dormir.</p><small>+10 XP</small></div><button type="button" data-first-task="heated">Aquecer</button></article>
    <article><div class="first-day-task-icon">🪶</div><div><strong>Limpar o ovo e o local</strong><p>Use o espanador para retirar poeira e sujeiras.</p><small>+10 XP</small></div><button type="button" data-first-task="cleaned">Limpar</button></article>
@@ -98,7 +137,22 @@ function mountFirstDay(){
  const tabs=app.querySelector(".pet-tabs"),panels=app.querySelectorAll(".pet-panel");
  if(tabs)tabs.hidden=!firstDay.done;panels.forEach(x=>x.hidden=!firstDay.done);
  app.insertBefore(root,app.firstChild);
+
  const $f=id=>root.querySelector("#"+id);
+ const eggCanvas=$f("first-day-egg-canvas"),eggCtx=eggCanvas.getContext("2d");
+ eggCtx.lineCap="round";eggCtx.lineJoin="round";eggCtx.lineWidth=4;eggCtx.strokeStyle="#a64e78";
+ let drawing=false;
+ const eggPoint=e=>{const r=eggCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*eggCanvas.width/r.width,y:(e.clientY-r.top)*eggCanvas.height/r.height};};
+ eggCanvas.addEventListener("pointerdown",e=>{drawing=true;eggCanvas.setPointerCapture(e.pointerId);const p=eggPoint(e);eggCtx.beginPath();eggCtx.moveTo(p.x,p.y);});
+ eggCanvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=eggPoint(e);eggCtx.lineTo(p.x,p.y);eggCtx.stroke();});
+ const saveDrawing=()=>{drawing=false;firstDay.eggDrawing=eggCanvas.toDataURL("image/png");saveFirstDay();};
+ eggCanvas.addEventListener("pointerup",saveDrawing);eggCanvas.addEventListener("pointercancel",saveDrawing);
+ if(firstDay.eggDrawing){const im=new Image();im.onload=()=>eggCtx.drawImage(im,0,0);im.src=firstDay.eggDrawing;}
+ $f("first-day-egg-note").value=firstDay.eggNote||"";
+ $f("first-day-egg-note").addEventListener("input",e=>{firstDay.eggNote=e.target.value;saveFirstDay();});
+ $f("first-day-erase").addEventListener("click",()=>{eggCtx.clearRect(0,0,eggCanvas.width,eggCanvas.height);firstDay.eggDrawing="";saveFirstDay();});
+ root.querySelectorAll("[data-egg-accessory]").forEach(b=>{b.classList.toggle("selected",(firstDay.eggAccessories||[]).includes(b.dataset.eggAccessory));b.addEventListener("click",()=>{const a=b.dataset.eggAccessory;firstDay.eggAccessories=firstDay.eggAccessories||[];firstDay.eggAccessories=firstDay.eggAccessories.includes(a)?firstDay.eggAccessories.filter(x=>x!==a):[...firstDay.eggAccessories,a];b.classList.toggle("selected",firstDay.eggAccessories.includes(a));saveFirstDay();});});
+
  function update(){
   const xp=(firstDay.heated?10:0)+(firstDay.cleaned?10:0)+(firstDay.rotated?20:0)+(firstDay.relation?60:0);
   firstDay.xp=xp;$f("first-day-xp").textContent=xp+" / 100 XP";$f("first-day-progress-fill").style.width=xp+"%";
@@ -136,7 +190,7 @@ function mountFirstDay(){
   update();
  });
  $f("first-day-start").addEventListener("click",()=>{
-  root.style.display="none";if(tabs)tabs.hidden=false;panels.forEach(x=>x.hidden=x.id!=="pet-care-panel");
+  root.style.display="none";if(tabs)tabs.hidden=false;panels.forEach(x=>x.hidden=x.id!=="pet-care-panel");renderEggAlbum();
   speak("Oi, "+firstDay.relation+"! Estou feliz por finalmente conhecer você! ❤️");render();setCharacterAnimation("idle");
  });
  update();
