@@ -29,6 +29,7 @@
   }
 
   showPage();
+  document.body.classList.add("navigation-ready");
   window.addEventListener("hashchange", showPage);
 
   const menuButton = document.querySelector(".menu-toggle");
