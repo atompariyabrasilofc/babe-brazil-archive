@@ -1876,3 +1876,16 @@ body:not(.page-mode) main>section:not(#inicio):not(#perfil-aoom){display:none!im
 /* Hash navigation fallback: a seção apontada pelo link permanece visível sem JS */
 body.page-mode main>section:target{display:block!important}
 body.page-mode main>section#inicio{display:block}
+
+
+/* Recuperação: nenhuma seção pode ser ocultada por falha de JavaScript.
+   A navegação usa âncoras nativas do navegador. */
+body.page-mode main>section,
+body main>section,
+body.page-mode main>section.page-active,
+body.page-mode main>section:not(.page-active),
+body.page-mode:not(.navigation-ready) main>section {
+  display:block!important; visibility:visible!important; opacity:1!important;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+main>section{scroll-margin-top:90px}
