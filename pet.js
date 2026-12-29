@@ -4,7 +4,7 @@ if(!dialog||!app)return;
 const key="babeBoemPetV2",initial={hunger:82,energy:82,hygiene:82,happiness:88,coins:30,lastUpdate:Date.now(),sleeping:false};
 let state={...initial},room="playroom",pos={x:3,y:3},items=[],counts={tulips:0,sunflowers:0,stars:0},moves=0,finished=false;
 const firstDayKey="babeBoemFirstDayV1";
-let firstDay={done:false,xp:0,heated:false,cleaned:false,rotated:false,relation:"",nickname:"",hatchClicks:0,eggNote:"",eggAccessories:[],eggDrawing:""};
+let firstDay={done:false,xp:0,heated:false,cleaned:false,rotated:false,relation:"",nickname:"",hatchClicks:0,eggNote:"",eggAccessories:[],eggDrawing:"",eggColor:"#f4e6cf",eggPattern:"none"};
 try{firstDay={...firstDay,...JSON.parse(localStorage.getItem(firstDayKey)||"{}")};}catch(e){}
 const saveFirstDay=()=>{try{localStorage.setItem(firstDayKey,JSON.stringify(firstDay));}catch(e){}};
 const $=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(100,n));
@@ -78,8 +78,9 @@ function renderEggAlbum(){
  const art=$("boem-egg-album-art");if(!art)return;
  art.innerHTML="";
  const egg=document.createElement("div");egg.className="album-egg";egg.textContent="🥚";
+ egg.style.backgroundColor=firstDay.eggColor||"#f4e6cf";egg.style.backgroundImage=eggPatternBackground(firstDay.eggPattern||"none");
  if(firstDay.eggDrawing){const img=document.createElement("img");img.src=firstDay.eggDrawing;img.alt="Desenho feito no ovo";egg.append(img);}
- if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣"}[x]||"")).join(" ");egg.append(acc);}
+ if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣",chupeta:"🍼🦈",chocalho:"🔔🦭"}[x]||"")).join(" ");egg.append(acc);}
  art.append(egg);
  $("boem-egg-album-note").textContent=firstDay.eggNote||"O primeiro capítulo da nossa história.";
  $("boem-egg-album-accessories").textContent=firstDay.eggAccessories?.length?"Acessórios: "+firstDay.eggAccessories.map(x=>({tenis:"tênis",bigode:"bigode",chapeu:"chapéu",oculos:"óculos",cachecol:"cachecol"}[x])).join(", "):"Um ovinho decorado com carinho.";
@@ -113,11 +114,17 @@ function mountFirstDay(){
   <div class="first-day-egg-stage"><div class="first-day-nest"><button class="first-day-egg" id="first-day-egg" type="button" aria-label="Clicar no ovo para ajudar o Boem a nascer"><span>🐾</span></button></div><div class="first-day-progress"><div><span>Cuidados</span><strong id="first-day-xp">0 / 100 XP</strong></div><div class="first-day-progress-track"><i id="first-day-progress-fill"></i></div></div><p id="first-day-message" aria-live="polite">Complete os quatro cuidados para chegar a 100%.</p><p id="first-day-click-count" class="first-day-click-count" hidden>Cliques para nascer: 0/5</p></div>
 
   <div class="first-day-creative"><strong>Deixe uma lembrança no ovinho</strong><p>Desenhe um recado, escreva uma mensagem e escolha acessórios para decorar o ovo antes do nascimento.</p>
-   <label class="first-day-note-label">Seu recado para o Boem<input id="first-day-egg-note" maxlength="90" placeholder="Ex.: Estou esperando por você!"></label>
+   <label class="first-day-note-label">Mensagem para o cartão ao lado do ovo<input id="first-day-egg-note" maxlength="120" placeholder="Ex.: Estou esperando por você!"></label>
+   <strong class="first-day-accessory-title">Cor do ovo</strong><div class="first-day-egg-colors">
+    <button type="button" data-egg-color="#f4e6cf" aria-label="Creme" title="Creme" style="--swatch:#f4e6cf"></button><button type="button" data-egg-color="#f5a9c5" aria-label="Rosa" title="Rosa" style="--swatch:#f5a9c5"></button><button type="button" data-egg-color="#9ed7f2" aria-label="Azul" title="Azul" style="--swatch:#9ed7f2"></button><button type="button" data-egg-color="#b9dfa9" aria-label="Verde" title="Verde" style="--swatch:#b9dfa9"></button><button type="button" data-egg-color="#c7b2ed" aria-label="Lilás" title="Lilás" style="--swatch:#c7b2ed"></button><button type="button" data-egg-color="#f6d36f" aria-label="Amarelo" title="Amarelo" style="--swatch:#f6d36f"></button><button type="button" data-egg-color="#a9a9a9" aria-label="Cinza" title="Cinza" style="--swatch:#a9a9a9"></button><button type="button" data-egg-color="#ffffff" aria-label="Branco" title="Branco" style="--swatch:#ffffff"></button>
+   </div>
+   <strong class="first-day-accessory-title">Estampa do ovo</strong><div class="first-day-egg-patterns">
+    <button type="button" data-egg-pattern="none">Lisa</button><button type="button" data-egg-pattern="leopard">🐆 Onça</button><button type="button" data-egg-pattern="zebra">🦓 Zebra</button><button type="button" data-egg-pattern="cow">🐄 Vaquinha</button><button type="button" data-egg-pattern="tiger">🐅 Tigre</button>
+   </div>
    <div class="first-day-drawing-wrap"><canvas id="first-day-egg-canvas" width="240" height="250" aria-label="Área para desenhar no ovo"></canvas></div>
    <div class="first-day-drawing-actions"><button type="button" id="first-day-erase">Apagar desenho</button><span>Desenhe com o dedo ou mouse.</span></div>
    <strong class="first-day-accessory-title">Acessórios do ovo</strong><div class="first-day-accessories">
-    <button type="button" data-egg-accessory="tenis">👟 Tênis</button><button type="button" data-egg-accessory="bigode">🥸 Bigode</button><button type="button" data-egg-accessory="chapeu">🎩 Chapéu</button><button type="button" data-egg-accessory="oculos">👓 Óculos</button><button type="button" data-egg-accessory="cachecol">🧣 Cachecol</button>
+    <button type="button" data-egg-accessory="tenis">👟 Tênis</button><button type="button" data-egg-accessory="bigode">🥸 Bigode</button><button type="button" data-egg-accessory="chapeu">🎩 Chapéu</button><button type="button" data-egg-accessory="oculos">👓 Óculos</button><button type="button" data-egg-accessory="cachecol">🧣 Cachecol</button><button type="button" data-egg-accessory="chupeta">🍼 Chupeta azul com tubarão</button><button type="button" data-egg-accessory="chocalho">🔔 Chocalho com foca</button>
    </div><small>Seu desenho, recado e acessórios serão guardados na vitrine do álbum após o nascimento.</small>
   </div>
 
@@ -142,6 +149,19 @@ function mountFirstDay(){
  const eggCanvas=$f("first-day-egg-canvas"),eggCtx=eggCanvas.getContext("2d");
  eggCtx.lineCap="round";eggCtx.lineJoin="round";eggCtx.lineWidth=4;eggCtx.strokeStyle="#a64e78";
  let drawing=false;
+ function eggPatternBackground(pattern){
+  return ({none:"none",leopard:"radial-gradient(ellipse at 30% 35%,#35251d 0 5%,transparent 6%),radial-gradient(ellipse at 72% 68%,#35251d 0 6%,transparent 7%),radial-gradient(ellipse at 65% 25%,#35251d 0 4%,transparent 5%),radial-gradient(ellipse at 20% 80%,#35251d 0 4%,transparent 5%)",zebra:"repeating-linear-gradient(125deg,transparent 0 14px,#252525 15px 19px,transparent 20px 30px)",cow:"radial-gradient(ellipse at 25% 30%,#292929 0 10%,transparent 11%),radial-gradient(ellipse at 70% 65%,#292929 0 13%,transparent 14%),radial-gradient(ellipse at 75% 20%,#292929 0 7%,transparent 8%)",tiger:"repeating-linear-gradient(115deg,transparent 0 15px,#292018 16px 21px,transparent 22px 34px)"})[pattern]||"none";
+ }
+ function applyEggDesign(){
+  const bg=eggPatternBackground(firstDay.eggPattern||"none");
+  eggCanvas.style.backgroundColor=firstDay.eggColor||"#f4e6cf";eggCanvas.style.backgroundImage=bg;
+  const egg=$f("first-day-egg");egg.style.backgroundColor=firstDay.eggColor||"#f4e6cf";egg.style.backgroundImage=bg;
+  root.querySelectorAll("[data-egg-color]").forEach(b=>b.classList.toggle("selected",b.dataset.eggColor===firstDay.eggColor));
+  root.querySelectorAll("[data-egg-pattern]").forEach(b=>b.classList.toggle("selected",b.dataset.eggPattern===(firstDay.eggPattern||"none")));
+ }
+ root.querySelectorAll("[data-egg-color]").forEach(b=>b.addEventListener("click",()=>{firstDay.eggColor=b.dataset.eggColor;applyEggDesign();saveFirstDay();}));
+ root.querySelectorAll("[data-egg-pattern]").forEach(b=>b.addEventListener("click",()=>{firstDay.eggPattern=b.dataset.eggPattern;applyEggDesign();saveFirstDay();}));
+ applyEggDesign();
  const eggPoint=e=>{const r=eggCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*eggCanvas.width/r.width,y:(e.clientY-r.top)*eggCanvas.height/r.height};};
  eggCanvas.addEventListener("pointerdown",e=>{drawing=true;eggCanvas.setPointerCapture(e.pointerId);const p=eggPoint(e);eggCtx.beginPath();eggCtx.moveTo(p.x,p.y);});
  eggCanvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=eggPoint(e);eggCtx.lineTo(p.x,p.y);eggCtx.stroke();});
