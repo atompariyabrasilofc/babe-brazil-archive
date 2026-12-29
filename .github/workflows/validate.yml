@@ -30,30 +30,33 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const html = fs.readFileSync('index.html', 'utf8');
-          const missing = [];
-          for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
-            const raw = match[1].trim();
-            if (!raw || /^(?:https?:|\/\/|#|data:|mailto:|tel:|javascript:|webcal:)/i.test(raw)) continue;
-            let path;
-            try { path = decodeURIComponent(raw.split(/[?#]/)[0]); }
-            catch { missing.push(raw + ' (URL inválida)'); continue; }
-            if (path && !fs.existsSync(path)) missing.push(raw);
+          for (const file of ['index.html', 'jogos.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const missing = [];
+            for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
+              const raw = match[1].trim();
+              if (!raw || /^(?:https?:|\/\/|#|data:|mailto:|tel:|javascript:|webcal:)/i.test(raw)) continue;
+              let path;
+              try { path = decodeURIComponent(raw.split(/[?#]/)[0]); }
+              catch { missing.push(raw + ' (URL inválida)'); continue; }
+              if (path && !fs.existsSync(path)) missing.push(raw);
+            }
+            if (missing.length) throw new Error(file + ' — referências locais inexistentes: ' + missing.join(', '));
+
+            const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+            const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+            if (duplicates.length) throw new Error(file + ' — IDs duplicados: ' + [...new Set(duplicates)].join(', '));
+
+            const idSet = new Set(ids);
+            const brokenAnchors = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)]
+              .map(m => m[1]).filter(id => id && !idSet.has(id));
+            if (brokenAnchors.length) throw new Error(file + ' — âncoras sem destino: ' + [...new Set(brokenAnchors)].join(', '));
           }
-          if (missing.length) throw new Error('Referências locais inexistentes: ' + missing.join(', '));
 
-          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
-          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
-          if (duplicates.length) throw new Error('IDs duplicados: ' + [...new Set(duplicates)].join(', '));
-
-          const idSet = new Set(ids);
-          const brokenAnchors = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)]
-            .map(m => m[1]).filter(id => id && !idSet.has(id));
-          if (brokenAnchors.length) throw new Error('Âncoras sem destino: ' + [...new Set(brokenAnchors)].join(', '));
-
+          const games = fs.readFileSync('jogos.html', 'utf8');
           for (const file of ['puzzle.js', 'babe-maze.js', 'memory.js']) {
-            if (!html.includes('<script type="module" src="' + file)) {
-              throw new Error(file + ' contém import ES module, mas não está marcado como type="module" em index.html');
+            if (!games.includes('<script type="module" src="' + file)) {
+              throw new Error(file + ' contém import ES module, mas não está marcado como type="module" em jogos.html');
             }
           }
           NODE
