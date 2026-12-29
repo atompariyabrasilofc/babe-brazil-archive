@@ -285,21 +285,93 @@
     if (dictionaryEmpty) dictionaryEmpty.hidden = visible !== 0;
   });
 
-  // Fora do jogo, o BoonBoem permanece estático; as sequências pertencem ao Cuide do BoonBoem.
-  const heroBoonImage=document.querySelector("#hero-boon-image");if(heroBoonImage)heroBoonImage.src="assets/BoonBoem/1.png";
-  // Mascote flutuante: mantém arrastar e posição lembrada, sem animação ou troca automática de poses.
-  const boonWidget=document.querySelector(".boon-widget"),boonButton=document.querySelector("#boon-button");
-  if(boonWidget&&boonButton){
-    const positionKey="babe-brazil-boonboem-position";let dragging=false,pointerStart=null,widgetStart=null;
-    const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
-    const placeWidget=(left,top,save=false)=>{const maxLeft=Math.max(0,innerWidth-boonWidget.offsetWidth),maxTop=Math.max(0,innerHeight-boonWidget.offsetHeight);left=clamp(left,0,maxLeft);top=clamp(top,0,maxTop);boonWidget.style.left=left+"px";boonWidget.style.top=top+"px";boonWidget.style.right="auto";boonWidget.style.bottom="auto";if(save)try{localStorage.setItem(positionKey,JSON.stringify({x:maxLeft?left/maxLeft:1,y:maxTop?top/maxTop:1}));}catch(_){}};
-    try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))requestAnimationFrame(()=>placeWidget(saved.x*Math.max(0,innerWidth-boonWidget.offsetWidth),saved.y*Math.max(0,innerHeight-boonWidget.offsetHeight)));}catch(_){}
-    boonButton.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointerStart={x:event.clientX,y:event.clientY};const rect=boonWidget.getBoundingClientRect();widgetStart={x:rect.left,y:rect.top};dragging=false;boonButton.setPointerCapture?.(event.pointerId);});
-    boonButton.addEventListener("pointermove",event=>{if(!pointerStart||!widgetStart)return;const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;if(!dragging&&Math.hypot(dx,dy)>7)dragging=true;if(dragging){event.preventDefault();placeWidget(widgetStart.x+dx,widgetStart.y+dy);}});
-    const finish=()=>{if(dragging){const rect=boonWidget.getBoundingClientRect();placeWidget(rect.left,rect.top,true);}dragging=false;pointerStart=null;widgetStart=null;};
-    ["pointerup","pointercancel","lostpointercapture"].forEach(name=>boonButton.addEventListener(name,finish));
-    boonButton.addEventListener("click",event=>event.preventDefault());boonButton.addEventListener("contextmenu",event=>event.preventDefault());boonButton.addEventListener("dragstart",event=>event.preventDefault());
+  // BoonBoem fora do jogo: poses individuais, interação e mascote flutuante.
+  // As animações sequenciais de cuidado continuam exclusivas do jogo.
+  const normalBoonPoses = [1,2,3,4,5,6,7,8,9,10,12,13].map(number => `assets/BoonBoem/${number}.png`);
+  const christmasBoonPoses = [14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,41,42,43].map(number => `assets/BoonBoem/Natal/${number}.png`);
+  const boonPoses = new Date().getMonth() === 11 ? [...normalBoonPoses, ...christmasBoonPoses] : normalBoonPoses;
+  const reducedBoonMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Mascote da abertura: muda de pose sozinho e também responde ao toque/clique.
+  const heroBoonButton = document.querySelector("#hero-boon-button");
+  const heroBoonImage = document.querySelector("#hero-boon-image");
+  if (heroBoonButton && heroBoonImage) {
+    let poseIndex = 0, holdTimer = null, holding = false, suppressClick = false;
+    const nextPose = () => { poseIndex = (poseIndex + 1) % boonPoses.length; heroBoonImage.src = boonPoses[poseIndex]; };
+    heroBoonImage.src = boonPoses[0];
+    heroBoonButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      holding = false;
+      try { heroBoonButton.setPointerCapture(event.pointerId); } catch (_) {}
+      clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(() => { holding = true; heroBoonButton.classList.add("is-held"); }, 220);
+    });
+    const finishHeroHold = () => {
+      clearTimeout(holdTimer);
+      if (holding) { suppressClick = true; window.setTimeout(() => { suppressClick = false; }, 450); }
+      holding = false;
+      heroBoonButton.classList.remove("is-held");
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name => heroBoonButton.addEventListener(name, finishHeroHold));
+    heroBoonButton.addEventListener("click", event => { if (suppressClick) { event.preventDefault(); return; } nextPose(); });
+    heroBoonButton.addEventListener("contextmenu", event => event.preventDefault());
+    heroBoonButton.addEventListener("dragstart", event => event.preventDefault());
+    if (!reducedBoonMotion) window.setInterval(() => { if (document.visibilityState === "visible" && !holding) nextPose(); }, 3500);
+  }
+
+  // Mascote flutuante nas demais seções: troca poses, reage ao toque e pode ser arrastado.
+  const boonWidget = document.querySelector(".boon-widget");
+  const boonButton = document.querySelector("#boon-button");
+  const boonImage = document.querySelector("#boon-image");
+  if (boonWidget && boonButton && boonImage) {
+    const positionKey = "babe-brazil-boonboem-position";
+    let poseIndex = 0, holdTimer = null, holding = false, dragging = false;
+    let suppressClick = false, pointerStart = null, widgetStart = null;
+    const nextPose = () => { poseIndex = (poseIndex + 1) % boonPoses.length; boonImage.src = boonPoses[poseIndex]; };
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const placeWidget = (left, top, save = false) => {
+      const maxLeft = Math.max(0, window.innerWidth - boonWidget.offsetWidth);
+      const maxTop = Math.max(0, window.innerHeight - boonWidget.offsetHeight);
+      left = clamp(left, 0, maxLeft); top = clamp(top, 0, maxTop);
+      boonWidget.style.left = left + "px"; boonWidget.style.top = top + "px";
+      boonWidget.style.right = "auto"; boonWidget.style.bottom = "auto";
+      if (save) try { localStorage.setItem(positionKey, JSON.stringify({x:maxLeft?left/maxLeft:1,y:maxTop?top/maxTop:1})); } catch (_) {}
+    };
+    boonImage.src = boonPoses[0];
+    try {
+      const saved = JSON.parse(localStorage.getItem(positionKey) || "null");
+      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+        requestAnimationFrame(() => placeWidget(saved.x * Math.max(0,innerWidth-boonWidget.offsetWidth), saved.y * Math.max(0,innerHeight-boonWidget.offsetHeight)));
+      }
+    } catch (_) {}
+    boonButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointerStart = {x:event.clientX,y:event.clientY};
+      const rect = boonWidget.getBoundingClientRect(); widgetStart = {x:rect.left,y:rect.top};
+      dragging = false; holding = false;
+      try { boonButton.setPointerCapture(event.pointerId); } catch (_) {}
+      clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(() => { if (!dragging) { holding = true; boonButton.classList.add("is-held"); } }, 260);
+    });
+    boonButton.addEventListener("pointermove", event => {
+      if (!pointerStart || !widgetStart) return;
+      const dx = event.clientX-pointerStart.x, dy = event.clientY-pointerStart.y;
+      if (!dragging && Math.hypot(dx,dy)>7) { dragging = true; clearTimeout(holdTimer); holding = false; boonButton.classList.remove("is-held"); }
+      if (dragging) { event.preventDefault(); placeWidget(widgetStart.x+dx,widgetStart.y+dy); }
+    });
+    const finishPointer = () => {
+      clearTimeout(holdTimer);
+      if (dragging || holding) { suppressClick = true; window.setTimeout(() => { suppressClick = false; }, 400); }
+      if (dragging) { const rect = boonWidget.getBoundingClientRect(); placeWidget(rect.left,rect.top,true); }
+      dragging = false; holding = false; pointerStart = null; widgetStart = null;
+      boonButton.classList.remove("is-held");
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name => boonButton.addEventListener(name,finishPointer));
+    boonButton.addEventListener("click",event => { if(suppressClick){event.preventDefault();return;} nextPose(); });
+    boonButton.addEventListener("contextmenu",event=>event.preventDefault());
+    boonButton.addEventListener("dragstart",event=>event.preventDefault());
     window.addEventListener("resize",()=>{const rect=boonWidget.getBoundingClientRect();placeWidget(rect.left,rect.top,true);});
+    if (!reducedBoonMotion) window.setInterval(()=>{if(document.visibilityState==="visible"&&!holding&&!dragging)nextPose();},4500);
   }
 })();
 /* Trajetória: navegação mensal, agrupada por ano. */
