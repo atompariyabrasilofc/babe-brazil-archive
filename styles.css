@@ -1787,3 +1787,8 @@ body.page-mode main>section.page-active{display:block!important}
 @keyframes first-day-born{from{transform:translateY(25px) scale(.7);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .first-day-birth h3{margin:6px 0;color:#ffd8e7}.first-day-birth p{font-size:12px;color:#f1d8e2}
 @media(max-width:480px){.first-day-tasks article{grid-template-columns:34px 1fr auto;gap:7px;padding:9px}.first-day-task-icon{width:32px;height:32px}.first-day-tasks article button{padding:8px;font-size:10px}.first-day-family-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.first-day-egg.heated{box-shadow:inset -10px -8px 14px #bba8a055,0 0 26px #f7c77a99}
+.first-day-egg.cleaned:after{content:"✦";position:absolute;color:#fff1a9;transform:translate(30px,-42px);font-size:22px}
+.first-day-egg.rotated{transform:rotate(12deg)}
+.first-day-egg-hatch-hint{margin:8px 0 0;color:#f4dce6;font-size:12px}
