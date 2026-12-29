@@ -83,7 +83,7 @@ function renderEggAlbum(){
  if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣",chupeta:"🩵🍼🦈",chocalho:"🔔🦭"}[x]||"")).join(" ");egg.append(acc);}
  art.append(egg);
  $("boem-egg-album-note").textContent=firstDay.eggNote||"O primeiro capítulo da nossa história.";
- $("boem-egg-album-accessories").textContent=firstDay.eggAccessories?.length?"Acessórios: "+firstDay.eggAccessories.map(x=>({tenis:"tênis",bigode:"bigode",chapeu:"chapéu",oculos:"óculos",cachecol:"cachecol"}[x])).join(", "):"Um ovinho decorado com carinho.";
+ $("boem-egg-album-accessories").textContent=firstDay.eggAccessories?.length?"Acessórios: "+firstDay.eggAccessories.map(x=>({tenis:"tênis",bigode:"bigode",chapeu:"chapéu",oculos:"óculos",cachecol:"cachecol",chupeta:"chupeta azul com tubarão",chocalho:"chocalho com foca"}[x])).join(", "):"Um ovinho decorado com carinho.";
 }
 function openBoemStory(id){
  const story=boemStories[id];if(!story)return;
