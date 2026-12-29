@@ -135,7 +135,7 @@ function mountFirstDay(){
   <div class="first-day-birth" id="first-day-birth" hidden><div class="first-day-born-character"><img src="assets/BoonBoem/Animacoes/parado/1.png" alt="BoonBoem"></div><h3>O BoonBoem nasceu! ❤️</h3><p id="first-day-family-greeting">Agora vocês têm uma história juntos.</p><button type="button" id="first-day-start">Conhecer meu BoonBoem</button></div>`;
  root.style.display=firstDay.done?"none":"block";
  const tabs=app.querySelector(".pet-tabs"),panels=app.querySelectorAll(".pet-panel");
- if(tabs)tabs.hidden=!firstDay.done;panels.forEach(x=>x.hidden=!firstDay.done);
+ if(tabs)tabs.hidden=!firstDay.done;panels.forEach(x=>x.hidden=firstDay.done?x.id!=="pet-care-panel":true);
  app.insertBefore(root,app.firstChild);
 
  const $f=id=>root.querySelector("#"+id);
