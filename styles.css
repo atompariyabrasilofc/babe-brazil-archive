@@ -1834,59 +1834,23 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .first-day-egg-print-colors button{width:30px;height:30px;border-radius:50%;background:var(--swatch);border:2px solid #eee;box-shadow:0 0 0 1px #72546a;cursor:pointer}
 .first-day-egg-print-colors button.selected{outline:3px solid #f0a9c6;outline-offset:3px}
 
-
-/* Fallback de segurança: se navigation.js não iniciar, não deixar o site em branco. */
-body.page-mode:not(.navigation-ready) main>section{display:none!important}
-body.page-mode:not(.navigation-ready) main>section#inicio,body.page-mode:not(.navigation-ready) main>section#perfil-aoom{display:block!important}
-
-
-/* Todas as seções permanecem disponíveis; a navegação usa âncoras nativas. */
-
-
-/* Recuperação da navegação móvel e imagens da Home — 29/12/2026 */
-@media(max-width:800px){
-  .site-header{position:sticky;top:0;z-index:1000}
-  .site-header .menu-toggle{display:flex!important;position:relative;z-index:1002;flex:0 0 auto;min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}
-  .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:1001;max-height:calc(100vh - 72px);overflow-y:auto;background:#151115;border-bottom:1px solid var(--line);padding:18px 24px 24px}
-  .site-header .main-nav.open{display:flex!important}
-}
-.site-header .main-nav a{display:block}
-#aoom-home-photo,.hero-boon-button img,.home-boon-mascot img{opacity:1;visibility:visible}
-
-
-/* Menu móvel nativo: abre por toque sem depender de JavaScript */
-@media(max-width:800px){
-  .site-header .mobile-navigation{display:block;position:relative;margin-left:auto;flex:0 0 auto}
-  .site-header .mobile-navigation>.menu-toggle{display:flex!important;list-style:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;padding:10px;cursor:pointer}
-  .site-header .mobile-navigation>.menu-toggle::-webkit-details-marker{display:none}
-  .site-header .mobile-navigation>.menu-toggle::marker{content:""}
-  .site-header .mobile-navigation>.menu-toggle span{display:block;width:26px;height:2px;background:var(--gold-light)}
-}
+/* Navegação e páginas — camada consolidada */
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 main>section{scroll-margin-top:90px}
-
-/* Recuperação de interface: navegação e seções independentes de scripts antigos. */
-body main>section{display:block!important;visibility:visible!important;opacity:1!important}
-.site-header{z-index:12000!important}
-.site-header .mobile-navigation{position:relative;z-index:12001}
-.site-header .mobile-navigation>.menu-toggle{pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
-.site-header .mobile-navigation[open]>.main-nav{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-.site-header .language-control,.site-header #language-select{position:relative;z-index:12002;pointer-events:auto!important}
+.site-header{position:sticky;top:0;z-index:1000}
+.site-header .menu-toggle{display:none}
+.site-header .main-nav{display:flex;align-items:center}
+.site-header .main-nav a{display:block}
+body.page-mode main>section:not(.page-active){display:none}
+body.page-mode main>section.page-active{display:block}
+.site-header .menu-toggle:focus-visible,
+.site-header .main-nav a:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
 @media(max-width:800px){
- .site-header .mobile-navigation{display:block!important}
- .site-header .mobile-navigation>.main-nav{display:none;position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(88vw,360px);max-height:calc(100dvh - 110px);overflow-y:auto;z-index:12003;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
- .site-header .mobile-navigation>.main-nav a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
- .site-header .mobile-navigation[open]>.main-nav{display:flex!important}
-}
-
-
-/* Separação real das páginas internas: Home, Trajetória e demais seções. */
-body.page-mode main>section:not(.page-active){display:none!important}
-body.page-mode main>section.page-active{display:block!important;visibility:visible!important;opacity:1!important}
-
-/* Menu móvel: botão e navegação atuais (sem dependência de .mobile-navigation). */
-@media(max-width:800px){
-  .site-header .main-nav{display:none!important;position:absolute;top:100%;left:0;right:0;z-index:12003;max-height:calc(100dvh - 72px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 20px;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
-  .site-header .main-nav.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+  .site-header{gap:12px}
+  .site-header .menu-toggle{display:flex;position:relative;z-index:1002;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;gap:5px;margin-left:auto;padding:8px;border:1px solid var(--line);cursor:pointer;touch-action:manipulation}
+  .site-header .menu-toggle span{display:block;width:22px;height:2px;background:var(--gold-light)}
+  .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:1001;max-height:calc(100dvh - 82px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:12px 20px 20px;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
+  .site-header .main-nav.open{display:flex}
   .site-header .main-nav a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
+  .site-header .language-control{flex:0 0 auto}
 }
