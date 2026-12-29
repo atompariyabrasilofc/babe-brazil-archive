@@ -3,6 +3,10 @@ const dialog=document.getElementById("pet-dialog"),app=document.getElementById("
 if(!dialog||!app)return;
 const key="babeBoemPetV2",initial={hunger:82,energy:82,hygiene:82,happiness:88,coins:30,lastUpdate:Date.now(),sleeping:false};
 let state={...initial},room="playroom",pos={x:3,y:3},items=[],counts={tulips:0,sunflowers:0,stars:0},moves=0,finished=false;
+const firstDayKey="babeBoemFirstDayV1";
+let firstDay={done:false,xp:0,heated:false,cleaned:false,rotated:false,relation:"",nickname:"",hatchClicks:0};
+try{firstDay={...firstDay,...JSON.parse(localStorage.getItem(firstDayKey)||"{}")};}catch(e){}
+const saveFirstDay=()=>{try{localStorage.setItem(firstDayKey,JSON.stringify(firstDay));}catch(e){}};
 const $=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(100,n));
 const save=()=>{state.lastUpdate=Date.now();try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};
 try{const stored=JSON.parse(localStorage.getItem(key)||"{}");state={...initial,...stored};}catch(e){}
@@ -45,4 +49,95 @@ function draw(){const board=$("pet-adventure-board");board.innerHTML="";for(let 
 function reset(){pos={x:3,y:3};counts={tulips:0,sunflowers:0,stars:0};moves=0;finished=false;items=[];const spots=[];for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(x!==3||y!==3)spots.push({x,y});for(let i=spots.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]];}const types=["tulips","sunflowers","stars"];for(let i=0;i<12;i++)items.push({...spots[i],type:types[i%3]});draw();message("Encontre os 12 itens escondidos pelo jardim e ajude BoonBoem a completar a aventura!");}
 function move(dir){if(finished)return;const dx=dir==="left"?-1:dir==="right"?1:0,dy=dir==="up"?-1:dir==="down"?1:0,nx=pos.x+dx,ny=pos.y+dy;if(nx<0||nx>6||ny<0||ny>6)return;pos={x:nx,y:ny};moves++;const ix=items.findIndex(i=>i.x===pos.x&&i.y===pos.y);if(ix>=0){const it=items.splice(ix,1)[0];counts[it.type]++;message(it.type==="tulips"?"BoonBoem encontrou uma tulipa! 🌷":it.type==="sunflowers"?"Um girassol para BoonBoem! 🌻":"Uma estrela brilhante! ⭐");}if(items.length===0){finished=true;message("Aventura concluída! BoonBoem encontrou todos os 12 itens em "+moves+" movimentos. Parabéns!");}draw();}
 app.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>move(b.dataset.move)));$("pet-adventure-reset").addEventListener("click",reset);$("pet-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});window.addEventListener("keydown",e=>{if(!dialog.open||$("pet-adventure-panel").hidden)return;const m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"}[e.key];if(m){e.preventDefault();move(m);}});window.addEventListener("babe-pet:open",()=>{applyElapsed();render();reset();});applyElapsed();render();reset();setInterval(()=>{if(dialog.open){applyElapsed();render();}},60000);
+
+/* BoonBoem animation frames */
+const animationFrames={
+ idle:Array.from({length:8},(_,i)=>"assets/BoonBoem/Animacoes/parado/"+(i+1)+".png"),
+ sleep:Array.from({length:6},(_,i)=>"assets/BoonBoem/Animacoes/dormindo/"+(i+1)+".png"),
+ walk:Array.from({length:6},(_,i)=>"assets/BoonBoem/Animacoes/andando/"+(i+1)+".png"),
+ dance:Array.from({length:7},(_,i)=>"assets/BoonBoem/Animacoes/brincando/musica_danca_girando/"+(i+1)+".png")
+};
+let animationMode="idle",animationIndex=0,animationTimer=null;
+function setCharacterAnimation(mode){
+ if(!animationFrames[mode])mode="idle";
+ if(animationMode===mode&&animationTimer)return;
+ animationMode=mode;animationIndex=0;
+ if(animationTimer)clearInterval(animationTimer);
+ const img=$("boem-character");if(!img)return;
+ const frames=animationFrames[mode];
+ const show=()=>{img.src=frames[animationIndex%frames.length];animationIndex++;};
+ show();animationTimer=setInterval(show,mode==="sleep"?360:150);
+}
+function preloadCharacterFrames(){Object.values(animationFrames).flat().forEach(src=>{const im=new Image();im.src=src;});}
+preloadCharacterFrames();
+
+/* First-day egg hatching introduction */
+function mountFirstDay(){
+ const root=document.createElement("section");
+ root.id="pet-first-day";
+ root.className="pet-first-day";
+ root.innerHTML=`
+  <div class="first-day-heading"><p class="eyebrow">BABE PLAYROOM · PRIMEIRO DIA</p><h3>Um novo companheiro está chegando!</h3><p>Cuide do ovinho até que o Boem esteja pronto para nascer.</p></div>
+  <div class="first-day-egg-stage"><div class="first-day-nest"><button class="first-day-egg" id="first-day-egg" type="button" aria-label="Clicar no ovo para ajudar o Boem a nascer"><span>🐾</span></button></div><div class="first-day-progress"><div><span>Cuidados</span><strong id="first-day-xp">0 / 100 XP</strong></div><div class="first-day-progress-track"><i id="first-day-progress-fill"></i></div></div><p id="first-day-message" aria-live="polite">Complete os quatro cuidados para chegar a 100%.</p><p id="first-day-click-count" class="first-day-click-count" hidden>Cliques para nascer: 0/5</p></div>
+  <div class="first-day-tasks">
+   <article><div class="first-day-task-icon">🌙</div><div><strong>Manter o ovo aquecido</strong><p>Use o recurso dormir/colocar para dormir.</p><small>+10 XP</small></div><button type="button" data-first-task="heated">Aquecer</button></article>
+   <article><div class="first-day-task-icon">🪶</div><div><strong>Limpar o ovo e o local</strong><p>Use o espanador para retirar poeira e sujeiras.</p><small>+10 XP</small></div><button type="button" data-first-task="cleaned">Limpar</button></article>
+   <article><div class="first-day-task-icon">↻</div><div><strong>Girar o ovo</strong><p>Ajude o Boem a nascer saudável.</p><small>+20 XP</small></div><button type="button" data-first-task="rotated">Girar</button></article>
+  </div>
+  <div class="first-day-family"><strong>Como o Boem vai chamar você?</strong><p>Escolha o parentesco que ele usará para falar com você no dia a dia.</p>
+   <div class="first-day-family-options">
+    <button type="button" data-relation="Tia">Tia</button><button type="button" data-relation="Tio">Tio</button><button type="button" data-relation="Avó">Avó</button><button type="button" data-relation="Avô">Avô</button><button type="button" data-relation="Irmã">Irmã</button><button type="button" data-relation="Irmão">Irmão</button><button type="button" data-relation="Madrinha">Madrinha</button><button type="button" data-relation="Padrinho">Padrinho</button>
+   </div><label class="first-day-nickname">Apelido carinhoso (opcional)<input id="first-day-nickname" maxlength="24" placeholder="Como você quer chamar o Boem?"></label><button type="button" id="first-day-confirm-family" class="first-day-confirm">Confirmar parentesco · +60 XP</button>
+  </div>
+  <div class="first-day-hatch" id="first-day-hatch" hidden><strong>O Boem está pronto para nascer!</strong><p>Clique no ovo cinco vezes para ajudá-lo a sair.</p><button type="button" id="first-day-hatch-button">🥚 Ajudar a nascer</button></div>
+  <div class="first-day-birth" id="first-day-birth" hidden><div class="first-day-born-character"><img src="assets/BoonBoem/Animacoes/parado/1.png" alt="BoonBoem"></div><h3>O BoonBoem nasceu! ❤️</h3><p id="first-day-family-greeting">Agora vocês têm uma história juntos.</p><button type="button" id="first-day-start">Conhecer meu BoonBoem</button></div>`;
+ root.style.display=firstDay.done?"none":"block";
+ const tabs=app.querySelector(".pet-tabs"),panels=app.querySelectorAll(".pet-panel");
+ if(tabs)tabs.hidden=!firstDay.done;panels.forEach(x=>x.hidden=!firstDay.done);
+ app.insertBefore(root,app.firstChild);
+ const $f=id=>root.querySelector("#"+id);
+ function update(){
+  const xp=(firstDay.heated?10:0)+(firstDay.cleaned?10:0)+(firstDay.rotated?20:0)+(firstDay.relation?60:0);
+  firstDay.xp=xp;$f("first-day-xp").textContent=xp+" / 100 XP";$f("first-day-progress-fill").style.width=xp+"%";
+  root.querySelectorAll("[data-first-task]").forEach(b=>{const done=!!firstDay[b.dataset.firstTask];b.disabled=done||!!firstDay.relation;b.textContent=done?"Concluído":"Fazer";b.closest("article").classList.toggle("completed",done);});
+  root.querySelectorAll("[data-relation]").forEach(b=>{b.classList.toggle("selected",b.dataset.relation===firstDay.relation);b.disabled=!!firstDay.relation;});
+  $f("first-day-confirm-family").disabled=!!firstDay.relation;
+  $f("first-day-nickname").disabled=!!firstDay.relation;
+  const ready=xp===100;$f("first-day-hatch").hidden=!ready;
+  $f("first-day-egg").disabled=ready;
+  $f("first-day-click-count").hidden=!ready;
+  $f("first-day-click-count").textContent="Cliques para nascer: "+firstDay.hatchClicks+"/5";
+  if(ready)$f("first-day-message").textContent="100% de cuidado! O Boem está pronto para nascer.";
+  saveFirstDay();
+ }
+ root.addEventListener("click",e=>{
+  const task=e.target.closest("[data-first-task]");
+  if(task&&!task.disabled){firstDay[task.dataset.firstTask]=true;update();$f("first-day-message").textContent=task.dataset.firstTask==="heated"?"O ovinho está quentinho e confortável!":task.dataset.firstTask==="cleaned"?"Tudo limpinho! O Boem está em um ambiente cuidado.":"O ovo foi girado com cuidado para ajudar o Boem a nascer saudável.";}
+  const rel=e.target.closest("[data-relation]");
+  if(rel&&!rel.disabled){firstDay.selectedRelation=rel.dataset.relation;root.querySelectorAll("[data-relation]").forEach(b=>b.classList.toggle("selected",b===rel));}
+ });
+ $f("first-day-confirm-family").addEventListener("click",()=>{
+  if(!firstDay.selectedRelation){$f("first-day-message").textContent="Escolha como o Boem vai chamar você.";return;}
+  firstDay.relation=firstDay.selectedRelation;firstDay.nickname=$f("first-day-nickname").value.trim();update();$f("first-day-message").textContent="Parentesco registrado! O Boem vai chamar você de "+firstDay.relation+" nas conversas. +60 XP";
+ });
+ $f("first-day-hatch-button").addEventListener("click",()=>{
+  if(firstDay.xp!==100)return;
+  firstDay.hatchClicks=Math.min(5,firstDay.hatchClicks+1);
+  $f("first-day-egg").classList.add("wiggle");setTimeout(()=>$f("first-day-egg").classList.remove("wiggle"),220);
+  $f("first-day-click-count").textContent="Cliques para nascer: "+firstDay.hatchClicks+"/5";
+  if(firstDay.hatchClicks>=5){
+   $f("first-day-egg").hidden=true;$f("first-day-hatch").hidden=true;$f("first-day-birth").hidden=false;
+   $f("first-day-family-greeting").textContent="Agora vocês têm uma história juntos, "+firstDay.relation+"! O BoonBoem vai chamar você assim sempre que conversar com você.";
+   firstDay.done=true;saveFirstDay();
+  }
+  update();
+ });
+ $f("first-day-start").addEventListener("click",()=>{
+  root.style.display="none";if(tabs)tabs.hidden=false;panels.forEach(x=>x.hidden=x.id!=="pet-care-panel");
+  speak("Oi, "+firstDay.relation+"! Estou feliz por finalmente conhecer você! ❤️");render();setCharacterAnimation("idle");
+ });
+ update();
+}
+if(!firstDay.done){mountFirstDay();}else{setCharacterAnimation(state.sleeping?"sleep":"idle");}
+
 })();
