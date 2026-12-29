@@ -50,7 +50,8 @@
   const rat = layer.querySelector(".bb-cursor-rat");
   const boem = layer.querySelector(".bb-cursor-boem");
 
-  let active = false, x = innerWidth / 2, y = innerHeight / 2;
+  let active = false, x = innerWidth / 2, y = innerHeight / 2, walkFrame = 0, walkTimer = null;
+  const walkFrames = Array.from({length:6}, (_,i) => `assets/BoonBoem/Animacoes/andando/${i+1}.png`);
   let bx = x + 50, by = y + 10, angle = 0, last = 0, raf = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -74,8 +75,8 @@
     layer.classList.toggle("is-active", active);
     toggle.setAttribute("aria-pressed", String(active));
     toggle.textContent = active ? "🐭 BoonBoem Cursor: ligado" : "🐭 BoonBoem Cursor: desligado";
-    if (active) { last = 0; raf = requestAnimationFrame(animate); }
-    else { cancelAnimationFrame(raf); }
+    if (active) { last = 0; walkFrame = 0; boem.src = walkFrames[0]; walkTimer = setInterval(() => { walkFrame = (walkFrame + 1) % walkFrames.length; boem.src = walkFrames[walkFrame]; }, 130); raf = requestAnimationFrame(animate); }
+    else { cancelAnimationFrame(raf); if (walkTimer) clearInterval(walkTimer); walkTimer = null; boem.src = "assets/BoonBoem/1.png"; }
   }
   toggle.addEventListener("click", () => setActive(!active));
   window.addEventListener("pointermove", e => {
