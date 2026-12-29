@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(100,n));
 const save=()=>{state.lastUpdate=Date.now();try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};
 try{const stored=JSON.parse(localStorage.getItem(key)||"{}");state={...initial,...stored};}catch(e){}
 function applyElapsed(){const mins=Math.max(0,Math.min(720,(Date.now()-(state.lastUpdate||Date.now()))/60000));state.hunger=clamp(state.hunger-mins*.65);state.hygiene=clamp(state.hygiene-mins*.22);state.happiness=clamp(state.happiness-mins*.18);if(!state.sleeping)state.energy=clamp(state.energy-mins*.35);else state.energy=clamp(state.energy+mins*.8);state.lastUpdate=Date.now();}
-function speak(text){$("pet-speech").textContent=text;$("boem-note").textContent=text;}
+function speak(text){const prefix=firstDay.done&&firstDay.relation?firstDay.relation+", ":"";const line=prefix+text;$("pet-speech").textContent=line;$("boem-note").textContent=line;}
 function mood(){if(state.sleeping)return ["BoonBoem está dormindo 😴","Shhh... ele está descansando."];if(state.hunger<25)return ["BoonBoem está com fome 🍚","A barriguinha dele está vazia."];if(state.energy<22)return ["BoonBoem está sonolento 💤","Está na hora de descansar um pouquinho."];if(state.hygiene<25)return ["BoonBoem precisa de um banho 🫧","Vamos deixar esse neném limpinho?"];if(state.happiness<30)return ["BoonBoem está tristinho 🥺","Um carinho ou uma brincadeira pode ajudar."];if(state.happiness>75)return ["BoonBoem está muito feliz! ♡","Ele adora passar o tempo com você!"];return ["BoonBoem está bem!","O que vamos fazer agora?"];}
 /* BoonBoem animation frames */
 const animationFrames={
