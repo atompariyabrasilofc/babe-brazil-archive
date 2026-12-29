@@ -14,7 +14,7 @@
   // Slideshow da Aoom: pausa fora da tela e reinicia na primeira foto ao retornar.
   const aoomHomePhoto=document.querySelector("#aoom-home-photo");
   if(aoomHomePhoto){
-    const aoomHomePhotos=["IMG_0225.jpeg","IMG_1537.jpeg","IMG_3559.jpeg","IMG_3685.jpeg","IMG_4527.jpeg","IMG_4639.png","IMG_9997.jpeg"].map(name=>"https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/"+name);
+    const aoomHomePhotos=["IMG_0225.jpeg","IMG_1537.jpeg","IMG_3559.jpeg","IMG_3685.jpeg","IMG_4527.jpeg","IMG_4639.png","IMG_9997.jpeg"].map(name=>name);
     let index=0,timer=null;
     const stop=()=>{if(timer)clearInterval(timer);timer=null;index=0;aoomHomePhoto.src=aoomHomePhotos[0];aoomHomePhoto.classList.remove("photo-changing");};
     const start=()=>{stop();timer=setInterval(()=>{aoomHomePhoto.classList.add("photo-changing");setTimeout(()=>{index=(index+1)%aoomHomePhotos.length;aoomHomePhoto.src=aoomHomePhotos[index];aoomHomePhoto.classList.remove("photo-changing");},250);},6000);};
