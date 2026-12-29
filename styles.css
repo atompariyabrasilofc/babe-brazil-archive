@@ -1836,3 +1836,7 @@ body.page-mode main>section.page-active{display:block!important}
 .boem-egg-card-note p{font-family:Georgia,serif;font-size:12px;line-height:1.5;color:#624b38;white-space:pre-wrap;overflow-wrap:anywhere}
 .boem-egg-card-note small{font-size:9px;color:#94775e}
 .boem-egg-card-accessories{font-size:10px!important}
+
+.first-day-egg-print-colors{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0 15px}
+.first-day-egg-print-colors button{width:30px;height:30px;border-radius:50%;background:var(--swatch);border:2px solid #eee;box-shadow:0 0 0 1px #72546a;cursor:pointer}
+.first-day-egg-print-colors button.selected{outline:3px solid #f0a9c6;outline-offset:3px}
