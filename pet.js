@@ -15,7 +15,7 @@ function speak(text){const prefix=firstDay.done&&firstDay.relation?firstDay.rela
 function mood(){if(state.sleeping)return ["BoonBoem está dormindo 😴","Shhh... ele está descansando."];if(state.hunger<25)return ["BoonBoem está com fome 🍚","A barriguinha dele está vazia."];if(state.energy<22)return ["BoonBoem está sonolento 💤","Está na hora de descansar um pouquinho."];if(state.hygiene<25)return ["BoonBoem precisa de um banho 🫧","Vamos deixar esse neném limpinho?"];if(state.happiness<30)return ["BoonBoem está tristinho 🥺","Um carinho ou uma brincadeira pode ajudar."];if(state.happiness>75)return ["BoonBoem está muito feliz! ♡","Ele adora passar o tempo com você!"];return ["BoonBoem está bem!","O que vamos fazer agora?"];}
 /* BoonBoem animation frames */
 const animationFrames={
- idle:Array.from({length:8},(_,i)=>"assets/BoonBoem/Animacoes/parado/"+(i+1)+".png"),
+ idle:new Date().getMonth()===11?[14,15,16,17,18,19,20,21,22,23,24,25,26,27].map(n=>"assets/BoonBoem/Natal/"+n+".png"):Array.from({length:8},(_,i)=>"assets/BoonBoem/Animacoes/parado/"+(i+1)+".png"),
  sleep:Array.from({length:6},(_,i)=>"assets/BoonBoem/Animacoes/dormindo/"+(i+1)+".png"),
  walk:Array.from({length:6},(_,i)=>"assets/BoonBoem/Animacoes/andando/"+(i+1)+".png"),
  dance:Array.from({length:7},(_,i)=>"assets/BoonBoem/Animacoes/brincando/musica_danca_girando/"+(i+1)+".png")
@@ -28,9 +28,9 @@ function setCharacterAnimation(mode){
  if(animationTimer){clearInterval(animationTimer);animationTimer=null;}
  const img=$("boem-character");if(!img)return;
  const frames=animationFrames[mode];
- img.src=frames[0];
- // O mascote não anima em segundo plano: só inicia os quadros quando o jogo está aberto.
+ // Nenhum quadro é solicitado nem temporizador é iniciado enquanto o jogo estiver fechado.
  if(!dialog.open)return;
+ img.src=frames[0];
  const show=()=>{animationIndex=(animationIndex+1)%frames.length;img.src=frames[animationIndex];};
  animationTimer=setInterval(show,mode==="sleep"?360:180);
 }
