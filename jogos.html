@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babe Playroom — Jogos | Babe Brazil Archive</title>
+  <meta name="description" content="Entre na Babe Playroom e jogue Memória de Fã, Quebra-cabeça Babe, Cuide do BoonBoem e Babe Maze.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261229-games-split-1">
+  <link rel="stylesheet" href="babe-maze.css?v=20261229-games-split-1">
+  <link rel="stylesheet" href="puzzle.css?v=20261229-games-split-1">
+  <style>
+    .game-page-top{max-width:1240px;margin:18px auto 0;padding:12px 20px}
+    .game-page-top a{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:9px 14px;display:inline-flex;gap:8px;align-items:center}
+    .game-page-top a:focus-visible{outline:3px solid #d7a8b6;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header class="game-page-top"><a href="index.html#jogos">← Voltar ao Babe Brazil Archive</a></header>
+  <main>
+<section class="section-shell games-section" id="jogos">
+    <div class="section-heading"><div><p class="eyebrow">UM CANTINHO PARA BRINCAR</p><h2>Babe Playroom</h2><p class="section-lead">Entre no quarto da diversão e escolha um jogo na prateleira.</p></div></div>
+    <div class="playroom-scene" aria-label="Quarto 3D da Babe Playroom">
+      <div class="playroom-ceiling-light"></div>
+      <div class="playroom-back-wall">
+        <div class="playroom-window"><span></span><i></i></div>
+        <div class="playroom-wall-art"><span>♡</span><small>HAVE FUN</small></div>
+        <div class="playroom-shelf">
+          <div class="shelf-games">
+            <button class="shelf-game" type="button" data-game="memory"><strong>Memória de Fã</strong><span class="game-object memory-object"><img src="assets/Jogos/Capas-dos-Jogos/Memoria-de-Fa/Boonboem%202.png" alt="Capa do jogo Memória de Fã" draggable="false"></span><small>Encontre os pares</small></button>
+            <button class="shelf-game" type="button" data-game="puzzle"><strong>Quebra-cabeça Babe</strong><span class="game-object puzzle-object"><img src="assets/Jogos/Capas-dos-Jogos/Quebra-cabeca-Babe/Boonboem%203.png" alt="Capa do Quebra-cabeça Babe" draggable="false"></span><small>Monte a imagem</small></button>
+            <button class="shelf-game" type="button" data-game="pet"><strong>Cuide do BoonBoem</strong><span class="game-object pet-object"><img src="assets/BoonBoem/1.png" alt="" draggable="false"></span><small>Seu mascote virtual</small></button>
+
+          </div>
+          <div class="playroom-shelf-board"></div>
+        </div>
+        <div class="playroom-shelf playroom-shelf-secondary" aria-label="Prateleira inferior do Babe Maze">
+          <div class="shelf-games">
+            <button class="shelf-game babe-maze-shelf" type="button" data-game="babe-maze"><strong>Babe Maze</strong><span class="game-object maze-object">♡</span><small>Ajude Aoom no labirinto</small></button>
+          </div>
+          <div class="playroom-shelf-board"></div>
+        </div>
+        <div class="playroom-low-cabinet"><span>✿</span><span>♡</span><span>✿</span></div>
+      </div>
+      <div class="playroom-side-wall"></div>
+      <div class="playroom-floor"><div class="playroom-rug"><span>BABE</span><small>♡</small></div><div class="playroom-plush babe-playroom-logo"><img src="assets/Canal%20MeenBabe.png" alt="Logo Babe Brasil" draggable="false"></div></div>
+      <div class="playroom-mascot"><img src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false"><span>Vamos brincar?</span></div>
+    </div>
+    <p class="playroom-hint">Toque em um jogo na prateleira para abrir. O quarto tem movimento suave e se adapta à tela do celular.</p>
+    <dialog class="puzzle-dialog" id="puzzle-dialog" aria-labelledby="puzzle-title"><button class="game-dialog-close" type="button" aria-label="Fechar">×</button><div id="puzzle-app">
+<section id="puzzle-setup"><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3 id="puzzle-title">Quebra-cabeça Babe</h3><p class="puzzle-lead">Escolha uma foto e a dificuldade. Monte a imagem peça por peça e entre no ranking.</p>
+<div class="puzzle-levels" id="puzzle-levels"></div><div id="puzzle-categories" class="puzzle-categories"></div><div class="puzzle-gallery" id="puzzle-gallery"></div><button class="puzzle-start" id="puzzle-start" type="button" disabled>Escolha uma foto</button>
+<div class="puzzle-player"><h4>Ranking de jogadores</h4><p id="puzzle-player-status"></p><div class="puzzle-register-row"><input id="puzzle-nickname" maxlength="20" minlength="3" placeholder="Seu apelido (3 a 20 caracteres)" autocomplete="nickname"><button id="puzzle-register" type="button">Participar do ranking</button></div><p id="puzzle-nickname-message" aria-live="polite"></p><div class="puzzle-ranking-head"><strong id="puzzle-ranking-title">Melhores resultados</strong><span id="puzzle-ranking-level"></span></div><ol id="puzzle-ranking-list" class="puzzle-ranking-list"></ol></div></section>
+<section id="puzzle-board-wrap" hidden><p class="eyebrow">BABE PLAYROOM · QUEBRA-CABEÇA</p><h3>Monte a imagem</h3><div class="puzzle-stats"><span class="puzzle-stat">Dificuldade <b id="puzzle-current-level">Fácil · 3×3</b></span><span class="puzzle-stat">Movimentos <b id="puzzle-moves">0</b></span><span class="puzzle-stat">Tempo <b id="puzzle-timer">0:00</b></span></div><div class="puzzle-toolbar"><button class="puzzle-action" id="puzzle-new" type="button">Escolher outra foto</button></div><p class="puzzle-message" id="puzzle-message" aria-live="polite"></p><div class="puzzle-board" id="puzzle-board"></div><div class="puzzle-win" id="puzzle-win" hidden><strong>Quebra-cabeça concluído!</strong><img id="puzzle-win-image" alt="Imagem montada"><p id="puzzle-win-summary"></p><p id="puzzle-save-status" aria-live="polite"></p></div></section></div></dialog>
+    <dialog class="pet-dialog" id="pet-dialog" aria-labelledby="pet-title">
+      <button class="game-dialog-close" id="pet-close" type="button" aria-label="Fechar">×</button>
+      <div id="pet-app"><p class="eyebrow">BABE PLAYROOM · MASCOTE VIRTUAL</p><h3 id="pet-title">Cuide do BoonBoem</h3>
+      <div class="pet-tabs"><button type="button" class="pet-tab active" data-pet-tab="care">Meu BoonBoem</button><button type="button" class="pet-tab" data-pet-tab="adventure">Aventura do BoonBoem</button><button type="button" class="pet-tab" data-pet-tab="album">📚 Álbum & livros</button></div>
+      <section id="pet-care-panel" class="pet-panel">
+        <div class="boem-topbar"><span>♡ Meu BoonBoem</span><span>🪙 <b id="pet-coins">30</b></span></div>
+        <div class="boem-needs">
+          <label>🍚 Fome <meter id="pet-hunger" min="0" max="100" value="80"></meter></label>
+          <label>⚡ Energia <meter id="pet-energy" min="0" max="100" value="80"></meter></label>
+          <label>🫧 Higiene <meter id="pet-hygiene" min="0" max="100" value="80"></meter></label>
+          <label>💗 Felicidade <meter id="pet-happiness" min="0" max="100" value="80"></meter></label>
+        </div>
+        <div class="boem-room-nav" aria-label="Cômodos do BoonBoem">
+          <button type="button" class="active" data-boem-room="playroom">🧸 Sala</button>
+          <button type="button" data-boem-room="kitchen">🍓 Cozinha</button>
+          <button type="button" data-boem-room="bathroom">🛁 Banheiro</button>
+          <button type="button" data-boem-room="bedroom">🛏️ Quarto</button>
+        </div>
+        <div class="boem-room" id="boem-room">
+          <div class="boem-room-label" id="boem-room-label">SALA DE BRINCAR</div>
+          <div class="boem-speech" id="pet-speech">Oi! Vamos brincar? ♡</div>
+          <div class="boem-character-wrap" id="boem-character-wrap"><span class="boem-heart">♡</span><img id="boem-character" src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false"></div>
+          <p class="boem-mood" id="pet-mood">BoonBoem está feliz!</p>
+          <p class="boem-status" id="pet-status">Cuide dele e acompanhe sua rotina.</p>
+          <div class="boem-room-actions" id="boem-room-actions">
+            <button type="button" data-boem-action="play">🎾 Brincar</button>
+            <button type="button" data-boem-action="pet">♡ Fazer carinho</button>
+          </div>
+        </div>
+        <p class="boem-note" id="boem-note" aria-live="polite">BoonBoem está esperando por você!</p>
+      </section>
+      <section id="pet-adventure-panel" class="pet-panel" hidden><p class="pet-instructions">Explore o jardim com BoonBoem! Encontre os 12 itens escondidos — tulipas, girassóis e estrelas. Use as setas na tela ou as teclas direcionais do teclado.</p><div class="pet-adventure-stats"><span>🌷 <b id="pet-tulips">0</b></span><span>🌻 <b id="pet-sunflowers">0</b></span><span>⭐ <b id="pet-stars">0</b></span><span>Passos <b id="pet-moves">0</b></span><span>Itens <b id="pet-progress">0/12</b></span></div><div class="pet-adventure-board" id="pet-adventure-board" role="grid" aria-label="Jardim da aventura"></div><div class="pet-controls"><button type="button" data-move="up" aria-label="Cima">↑</button><div><button type="button" data-move="left" aria-label="Esquerda">←</button><button type="button" data-move="down" aria-label="Baixo">↓</button><button type="button" data-move="right" aria-label="Direita">→</button></div></div><p id="pet-adventure-message" aria-live="polite">Colete os itens do jardim!</p><button type="button" id="pet-adventure-reset" class="pet-reset">Começar nova aventura</button></section>
+      <section id="pet-album-panel" class="pet-panel" hidden>
+       <p class="eyebrow">RECORDAÇÕES · HISTÓRIAS · CARINHO</p><h4>Vitrine do BoonBoem</h4>
+       <div class="boem-egg-album-card"><div class="boem-egg-display"><div class="boem-egg-album-art" id="boem-egg-album-art">🥚</div><div class="boem-egg-card-note"><strong>Cartão de boas-vindas</strong><p id="boem-egg-album-note">O primeiro capítulo da nossa história.</p><small>Com carinho, de quem já esperava por você.</small></div></div><small id="boem-egg-album-accessories" class="boem-egg-card-accessories">Decoração guardada no álbum.</small></div>
+       <div class="boem-bookshelf"><h4>Livros do BoonBoem</h4><p>Escolha uma história para ler junto com ele.</p>
+        <article class="boem-story-card"><div class="boem-book-cover">🌙</div><div><strong>A Estrelinha que Tinha Medo do Escuro</strong><p>Uma história sobre coragem e aconchego.</p><button type="button" data-boem-story="star">Ler história</button></div></article>
+        <article class="boem-story-card"><div class="boem-book-cover">🌱</div><div><strong>O Jardim dos Pequenos Desejos</strong><p>Uma história sobre cuidar e ver florescer.</p><button type="button" data-boem-story="garden">Ler história</button></div></article>
+        <article class="boem-story-card"><div class="boem-book-cover">🧸</div><div><strong>O Amigo que Morava no Abraço</strong><p>Uma história sobre amizade e carinho.</p><button type="button" data-boem-story="friend">Ler história</button></div></article>
+       </div>
+       <div class="boem-story-reader" id="boem-story-reader" hidden><h4 id="boem-story-title"></h4><p id="boem-story-text"></p><button type="button" id="boem-story-bedtime">🌙 Contar para o BoonBoem antes de dormir</button></div>
+      </section>
+      </div></dialog>
+    <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-title">
+      <button class="game-dialog-close" id="memory-close" type="button" aria-label="Fechar">×</button>
+      <div id="memory-app">
+        <p class="eyebrow">BABE PLAYROOM · JOGO DA MEMÓRIA</p><h3 id="memory-title">Memória de Fã</h3>
+        <p class="memory-intro">Encontre todos os pares com as imagens que você adicionou ao arquivo.</p>
+        <section id="memory-setup">
+          <div class="memory-levels" id="memory-levels"></div>
+          <div class="memory-player"><strong>Entre no ranking</strong><p id="memory-player-status">Você pode jogar sem cadastro. Para participar do ranking, escolha um apelido.</p><div class="memory-register-row"><input id="memory-nickname" maxlength="20" minlength="3" placeholder="Seu apelido (3 a 20 caracteres)" autocomplete="nickname"><button id="memory-register" type="button">Registrar apelido</button></div><small id="memory-register-message" aria-live="polite"></small></div>
+          <div class="memory-ranking"><h4>Ranking · <span id="memory-ranking-level">6 pares</span></h4><ol id="memory-ranking-list"><li>Carregando ranking…</li></ol></div>
+        </section>
+        <section id="memory-play" hidden><div class="memory-stats"><span>Pares <b id="memory-pairs">0/6</b></span><span>Jogadas <b id="memory-moves">0</b></span><span>Tempo <b id="memory-time">0:00</b></span></div><div class="memory-board" id="memory-board"></div><p id="memory-feedback" aria-live="polite"></p><div id="memory-win" class="memory-win" hidden><strong>Você encontrou todos os pares!</strong><p id="memory-win-summary"></p><p id="memory-save-status" aria-live="polite"></p></div><button id="memory-again" type="button" class="memory-action">Jogar novamente</button></section>
+      </div>
+    </dialog>
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+      <button class="game-dialog-close" type="button" aria-label="Fechar">×</button>
+      <p class="eyebrow">BABE PLAYROOM</p><h3 id="game-dialog-title">Escolha seu jogo</h3><p id="game-dialog-copy">Prepare-se para se divertir!</p>
+      <div class="game-dialog-art" id="game-dialog-art">♡</div>
+      <p class="game-dialog-note">Este jogo está na prateleira e será desenvolvido como uma experiência interativa.</p>
+    </dialog>
+  </section>
+<dialog class="game-dialog babe-maze-dialog" id="babe-maze-dialog" aria-labelledby="babe-maze-title">
+      <button class="game-dialog-close" id="babe-maze-close" type="button" aria-label="Fechar">×</button>
+      <div id="babe-maze-app">
+        <p class="eyebrow">BABE PLAYROOM · JOGO 07</p><h3 id="babe-maze-title">Babe Maze</h3>
+        <div id="maze-game-area">
+          <div class="maze-playerbar"><span id="maze-player-name">Modo visitante</span></div>
+          <form id="maze-nickname-form" class="maze-nickname-form"><label for="maze-nickname">Nome de usuário <small>opcional · para aparecer no ranking</small></label><div class="maze-nickname-row"><input id="maze-nickname" maxlength="20" minlength="3" autocomplete="nickname" placeholder="Escolha um nome (3 a 20 caracteres)"><button class="maze-primary" type="submit">Participar do ranking</button></div><p id="maze-nickname-message" role="status" aria-live="polite">Você pode jogar sem informar um nome.</p></form>
+          <div class="maze-stats"><span>Pontos <b id="maze-score">0</b></span><span>Nível <b id="maze-level">1</b></span><span>Vidas <b id="maze-lives">♥♥♥</b></span></div>
+          <div class="maze-canvas-wrap"><canvas id="maze-canvas" width="680" height="520" aria-label="Labirinto do Babe Maze"></canvas></div>
+          <div class="maze-game-actions"><button id="maze-start" class="maze-primary" type="button">Começar partida</button><button id="maze-pause" type="button">Pausar</button><button id="maze-restart" type="button">Recomeçar</button></div>
+          <p class="maze-touch-hint">Deslize o dedo pelo labirinto para mover a Aoom.</p>
+          <div class="maze-skins"><strong>Skins da Aoom</strong><div id="maze-skin-list"></div><small>Uma nova skin é desbloqueada a cada 2 níveis concluídos.</small></div>
+          <div class="maze-powers"><strong>Poderes</strong><span>♡ Babe Heart</span><span>⚡ Supervelocidade</span><span>🍵 Poção Machat</span><span>✦ Stop</span><span>★ Booster</span><span>◎ Portal Mágico</span><span>◷ Slow</span></div>
+          <div class="maze-ranking"><h4>Ranking global</h4><ol id="maze-ranking-list"><li>Carregando ranking…</li></ol></div>
+          <p id="maze-game-message" role="status" aria-live="polite">Escolha sua skin e comece a jogar.</p>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <script src="games.js?v=20261229-games-split-1"></script>
+  <script src="pet.js?v=20261229-games-split-1"></script>
+  <script type="module" src="puzzle.js?v=20261229-games-split-1"></script>
+  <script type="module" src="babe-maze.js?v=20261229-games-split-1"></script>
+  <script type="module">
+    const requestedGame = new URLSearchParams(window.location.search).get("game");
+    if (requestedGame) {
+      const launchButton = Array.from(document.querySelectorAll(".shelf-game"))
+        .find(button => button.dataset.game === requestedGame);
+      if (launchButton) launchButton.click();
+    }
+  </script>
+</body>
+</html>
