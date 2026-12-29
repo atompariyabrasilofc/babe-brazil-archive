@@ -1878,3 +1878,15 @@ body main>section{display:block!important;visibility:visible!important;opacity:1
  .site-header .mobile-navigation>.main-nav a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
  .site-header .mobile-navigation[open]>.main-nav{display:flex!important}
 }
+
+
+/* Separação real das páginas internas: Home, Trajetória e demais seções. */
+body.page-mode main>section:not(.page-active){display:none!important}
+body.page-mode main>section.page-active{display:block!important;visibility:visible!important;opacity:1!important}
+
+/* Menu móvel: botão e navegação atuais (sem dependência de .mobile-navigation). */
+@media(max-width:800px){
+  .site-header .main-nav{display:none!important;position:absolute;top:100%;left:0;right:0;z-index:12003;max-height:calc(100dvh - 72px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 20px;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
+  .site-header .main-nav.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+  .site-header .main-nav a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
+}
