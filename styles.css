@@ -1792,3 +1792,31 @@ body.page-mode main>section.page-active{display:block!important}
 .first-day-egg.cleaned:after{content:"✦";position:absolute;color:#fff1a9;transform:translate(30px,-42px);font-size:22px}
 .first-day-egg.rotated{transform:rotate(12deg)}
 .first-day-egg-hatch-hint{margin:8px 0 0;color:#f4dce6;font-size:12px}
+
+
+/* Ovinho personalizado e vitrine de recordações */
+.first-day-creative{margin:16px 0;padding:15px;border:1px solid #76566a;border-radius:13px;background:#302331;color:#f8e4eb}
+.first-day-creative>p,.first-day-creative>small{display:block;color:#d7bdca;font-size:12px;line-height:1.5}
+.first-day-note-label{display:grid;gap:6px;margin:12px 0;color:#f1dce5;font-size:12px}
+.first-day-note-label input{width:100%;padding:10px;border:1px solid #76566a;border-radius:8px;background:#1b151d;color:#fff}
+.first-day-drawing-wrap{display:grid;place-items:center;padding:12px;border-radius:12px;background:#211923}
+#first-day-egg-canvas{width:min(100%,240px);height:auto;aspect-ratio:240/250;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 35% 25%,#fffdf9,#e8d6ce 72%,#cbb8b0);touch-action:none;cursor:crosshair;box-shadow:inset -8px -8px 15px #8f7b7650}
+.first-day-drawing-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 14px;color:#cdb5c2;font-size:10px}
+.first-day-drawing-actions button{border:1px solid #876477;border-radius:8px;background:#211923;color:#f6e8ef;padding:7px 10px;font-size:11px}
+.first-day-accessory-title{display:block;margin:8px 0}
+.first-day-accessories{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.first-day-accessories button{padding:8px 10px;border:1px solid #8b6578;border-radius:9px;background:#211923;color:#f6e8ef;font-size:11px}
+.first-day-accessories button.selected{background:#e99bb9;color:#321d2a;border-color:#f5c6d8}
+.boem-egg-album-card,.boem-story-card{display:flex;align-items:center;gap:14px;padding:13px;margin:12px 0;border:1px solid #8c6579;border-radius:13px;background:linear-gradient(145deg,#38293a,#211923);color:#f8e4eb}
+.boem-egg-album-art{width:104px;min-width:104px;height:112px;display:grid;place-items:center;border-radius:12px;background:#493449;font-size:52px;overflow:hidden}
+.album-egg{position:relative;width:78px;height:90px;display:grid;place-items:center;border-radius:50% 50% 45% 45%;background:linear-gradient(145deg,#fffaf3,#d9c9c2);font-size:42px}
+.album-egg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.album-egg-accessories{position:absolute;inset:4px 0 auto;text-align:center;font-size:17px;white-space:nowrap}
+.boem-egg-album-card p,.boem-story-card p,.boem-bookshelf>p{margin:5px 0;color:#d2bbc8;font-size:12px;line-height:1.5}
+.boem-egg-album-card small{color:#e6a9c2;font-size:10px}
+.boem-bookshelf{margin-top:20px}.boem-bookshelf h4{color:#f6dce7}
+.boem-story-card{align-items:center}.boem-book-cover{width:68px;min-width:68px;height:88px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(145deg,#d79ab4,#76506d);font-size:30px;box-shadow:3px 4px 0 #120e16}
+.boem-story-card button,.boem-story-reader button{margin-top:7px;padding:8px 12px;border:0;border-radius:8px;background:#e99bb9;color:#321d2a;font-weight:700;font-size:11px}
+.boem-story-reader{margin-top:15px;padding:16px;border:1px solid #b77d9a;border-radius:13px;background:#38283a;color:#f9e9ef;line-height:1.7}
+.boem-story-reader h4{margin-top:0;color:#ffd9e8}.boem-story-reader p{font-size:13px;white-space:pre-line}
+@media(max-width:480px){.boem-egg-album-card,.boem-story-card{gap:9px;padding:10px}.boem-egg-album-art{width:78px;min-width:78px;height:92px}.boem-book-cover{width:55px;min-width:55px;height:75px}}
