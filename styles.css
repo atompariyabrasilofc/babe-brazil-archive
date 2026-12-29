@@ -1820,3 +1820,19 @@ body.page-mode main>section.page-active{display:block!important}
 .boem-story-reader{margin-top:15px;padding:16px;border:1px solid #b77d9a;border-radius:13px;background:#38283a;color:#f9e9ef;line-height:1.7}
 .boem-story-reader h4{margin-top:0;color:#ffd9e8}.boem-story-reader p{font-size:13px;white-space:pre-line}
 @media(max-width:480px){.boem-egg-album-card,.boem-story-card{gap:9px;padding:10px}.boem-egg-album-art{width:78px;min-width:78px;height:92px}.boem-book-cover{width:55px;min-width:55px;height:75px}}
+
+
+/* Cores e estampas personalizadas do ovo + cartão de nascimento */
+.first-day-egg-colors,.first-day-egg-patterns{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0 15px}
+.first-day-egg-colors button{width:32px;height:32px;border-radius:50%;background:var(--swatch);border:2px solid #eee;box-shadow:0 0 0 1px #72546a;cursor:pointer}
+.first-day-egg-colors button.selected{outline:3px solid #f0a9c6;outline-offset:3px}
+.first-day-egg-patterns button{padding:8px 11px;border:1px solid #8b6578;border-radius:9px;background:#211923;color:#f6e8ef;font-size:11px;cursor:pointer}
+.first-day-egg-patterns button.selected{background:#e99bb9;color:#321d2a;border-color:#f5c6d8}
+#first-day-egg-canvas{background-repeat:repeat;background-size:100% 100%}
+.first-day-egg{background-repeat:repeat;background-size:100% 100%}
+.boem-egg-display{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.boem-egg-card-note{flex:1;min-width:130px;padding:12px;border:1px solid #c99b68;border-radius:8px;background:linear-gradient(145deg,#fff8e9,#f3e4c9);color:#624b38;box-shadow:2px 3px 0 #17121b55}
+.boem-egg-card-note strong{display:block;font-family:Georgia,serif;font-size:12px;color:#79583e;margin-bottom:7px}
+.boem-egg-card-note p{font-family:Georgia,serif;font-size:12px;line-height:1.5;color:#624b38;white-space:pre-wrap;overflow-wrap:anywhere}
+.boem-egg-card-note small{font-size:9px;color:#94775e}
+.boem-egg-card-accessories{font-size:10px!important}
