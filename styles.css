@@ -1888,3 +1888,16 @@ body.page-mode:not(.navigation-ready) main>section {
 }
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 main>section{scroll-margin-top:90px}
+
+/* Recuperação de interface: navegação e seções independentes de scripts antigos. */
+body main>section{display:block!important;visibility:visible!important;opacity:1!important}
+.site-header{z-index:12000!important}
+.site-header .mobile-navigation{position:relative;z-index:12001}
+.site-header .mobile-navigation>.menu-toggle{pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+.site-header .mobile-navigation[open]>.main-nav{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.site-header .language-control,.site-header #language-select{position:relative;z-index:12002;pointer-events:auto!important}
+@media(max-width:800px){
+ .site-header .mobile-navigation{display:block!important}
+ .site-header .mobile-navigation>.main-nav{display:none;position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(88vw,360px);max-height:calc(100dvh - 110px);overflow-y:auto;z-index:12003;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
+ .site-header .mobile-navigation[open]>.main-nav{display:flex!important}
+}
