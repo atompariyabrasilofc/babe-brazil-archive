@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-home-repair-2">
-  <link rel="stylesheet" href="babe-maze.css?v=20261226-2">
-  <link rel="stylesheet" href="puzzle.css?v=20261226-3">
+  <link rel="stylesheet" href="styles.css?v=20261229-navigation-images-fix-3">
+  <link rel="stylesheet" href="babe-maze.css?v=20261229-navigation-images-fix-3">
+  <link rel="stylesheet" href="puzzle.css?v=20261229-navigation-images-fix-3">
 </head>
 <body>
 <header class="site-header">
@@ -636,34 +636,31 @@
     <img id="boon-image" src="assets/BoonBoem/1.png" alt="BoonBoem" draggable="false">
   </button>
 </aside>
-<script src="navigation.js?v=20261229-static-navigation-1"></script>
-<script src="script.js?v=20261229-home-repair-2"></script>
-<script src="games.js?v=20261226-5"></script>
-<script type="module" src="puzzle.js?v=20261229-module-fix"></script>
-<script type="module" src="babe-maze.js?v=20261227-2"></script>
-  <script src="pet.js?v=20261229-egg-album-3"></script>
-  <script type="module" src="memory.js?v=20261227-1"></script>
-  <script src="boonboem-cursor.js?v=20261229-1"></script>
+<script src="navigation.js?v=20261229-navigation-images-fix-3"></script>
+<script src="script.js?v=20261229-navigation-images-fix-3"></script>
+<script src="games.js?v=20261229-navigation-images-fix-3"></script>
+<script type="module" src="puzzle.js?v=20261229-navigation-images-fix-3"></script>
+<script type="module" src="babe-maze.js?v=20261229-navigation-images-fix-3"></script>
+  <script src="pet.js?v=20261229-navigation-images-fix-3"></script>
+  <script type="module" src="memory.js?v=20261229-navigation-images-fix-3"></script>
+  <script src="boonboem-cursor.js?v=20261229-navigation-images-fix-3"></script>
 
 <script>
 (() => {
-  const button = document.querySelector(".menu-toggle");
-  const menu = document.querySelector("#main-nav");
-  if (button && menu && !button.dataset.menuBound) {
-    button.dataset.menuBound = "true";
-    button.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    });
-    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      menu.classList.remove("open");
-      button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-label", "Abrir menu");
-    }));
+  const menu = document.querySelector(".mobile-navigation");
+  const button = menu?.querySelector(".menu-toggle");
+  const links = menu?.querySelectorAll("a[href^='#']") || [];
+  if (menu && button) {
+    const updateMenuState = () => {
+      button.setAttribute("aria-expanded", String(menu.open));
+      button.setAttribute("aria-label", menu.open ? "Fechar menu" : "Abrir menu");
+    };
+    menu.addEventListener("toggle", updateMenuState);
+    links.forEach(link => link.addEventListener("click", () => { menu.open = false; }));
+    updateMenuState();
   }
   const raw = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/";
-  [["#aoom-home-photo","IMG_0225.jpeg"],["#hero-boon-image","assets/BoonBoem/1.png"]].forEach(([selector,path]) => {
+  [["#aoom-home-photo","IMG_0225.jpeg"],["#hero-boon-image","assets/BoonBoem/1.png"],["#boon-image","assets/BoonBoem/1.png"]].forEach(([selector,path]) => {
     const img = document.querySelector(selector);
     if (!img) return;
     img.addEventListener("error", () => {
