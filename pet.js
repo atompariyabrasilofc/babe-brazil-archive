@@ -92,7 +92,7 @@ function mountFirstDay(){
     <button type="button" data-relation="Tia">Tia</button><button type="button" data-relation="Tio">Tio</button><button type="button" data-relation="Avó">Avó</button><button type="button" data-relation="Avô">Avô</button><button type="button" data-relation="Irmã">Irmã</button><button type="button" data-relation="Irmão">Irmão</button><button type="button" data-relation="Madrinha">Madrinha</button><button type="button" data-relation="Padrinho">Padrinho</button>
    </div><label class="first-day-nickname">Apelido carinhoso (opcional)<input id="first-day-nickname" maxlength="24" placeholder="Como você quer chamar o Boem?"></label><button type="button" id="first-day-confirm-family" class="first-day-confirm">Confirmar parentesco · +60 XP</button>
   </div>
-  <div class="first-day-hatch" id="first-day-hatch" hidden><strong>O Boem está pronto para nascer!</strong><p>Clique no ovo cinco vezes para ajudá-lo a sair.</p><button type="button" id="first-day-hatch-button">🥚 Ajudar a nascer</button></div>
+  <div class="first-day-hatch" id="first-day-hatch" hidden><strong>O Boem está pronto para nascer!</strong><p>Clique no ovo cinco vezes para ajudá-lo a sair.</p><button type="button" class="first-day-hatch-hint">Toque no ovo cinco vezes para ajudá-lo a nascer.</p></div>
   <div class="first-day-birth" id="first-day-birth" hidden><div class="first-day-born-character"><img src="assets/BoonBoem/Animacoes/parado/1.png" alt="BoonBoem"></div><h3>O BoonBoem nasceu! ❤️</h3><p id="first-day-family-greeting">Agora vocês têm uma história juntos.</p><button type="button" id="first-day-start">Conhecer meu BoonBoem</button></div>`;
  root.style.display=firstDay.done?"none":"block";
  const tabs=app.querySelector(".pet-tabs"),panels=app.querySelectorAll(".pet-panel");
@@ -102,12 +102,12 @@ function mountFirstDay(){
  function update(){
   const xp=(firstDay.heated?10:0)+(firstDay.cleaned?10:0)+(firstDay.rotated?20:0)+(firstDay.relation?60:0);
   firstDay.xp=xp;$f("first-day-xp").textContent=xp+" / 100 XP";$f("first-day-progress-fill").style.width=xp+"%";
-  root.querySelectorAll("[data-first-task]").forEach(b=>{const done=!!firstDay[b.dataset.firstTask];b.disabled=done||!!firstDay.relation;b.textContent=done?"Concluído":"Fazer";b.closest("article").classList.toggle("completed",done);});
+  root.querySelectorAll("[data-first-task]").forEach(b=>{const done=!!firstDay[b.dataset.firstTask];b.disabled=done||!!firstDay.relation;b.textContent=done?"Concluído":({heated:"Aquecer",cleaned:"Limpar",rotated:"Girar"})[b.dataset.firstTask];b.closest("article").classList.toggle("completed",done);});
   root.querySelectorAll("[data-relation]").forEach(b=>{b.classList.toggle("selected",b.dataset.relation===firstDay.relation);b.disabled=!!firstDay.relation;});
   $f("first-day-confirm-family").disabled=!!firstDay.relation;
   $f("first-day-nickname").disabled=!!firstDay.relation;
   const ready=xp===100;$f("first-day-hatch").hidden=!ready;
-  $f("first-day-egg").disabled=ready;
+  $f("first-day-egg").disabled=!ready;
   $f("first-day-click-count").hidden=!ready;
   $f("first-day-click-count").textContent="Cliques para nascer: "+firstDay.hatchClicks+"/5";
   if(ready)$f("first-day-message").textContent="100% de cuidado! O Boem está pronto para nascer.";
@@ -115,7 +115,7 @@ function mountFirstDay(){
  }
  root.addEventListener("click",e=>{
   const task=e.target.closest("[data-first-task]");
-  if(task&&!task.disabled){firstDay[task.dataset.firstTask]=true;update();$f("first-day-message").textContent=task.dataset.firstTask==="heated"?"O ovinho está quentinho e confortável!":task.dataset.firstTask==="cleaned"?"Tudo limpinho! O Boem está em um ambiente cuidado.":"O ovo foi girado com cuidado para ajudar o Boem a nascer saudável.";}
+  if(task&&!task.disabled){firstDay[task.dataset.firstTask]=true;if(task.dataset.firstTask==="heated")$f("first-day-egg").classList.add("heated");if(task.dataset.firstTask==="cleaned")$f("first-day-egg").classList.add("cleaned");if(task.dataset.firstTask==="rotated")$f("first-day-egg").classList.add("rotated");update();$f("first-day-message").textContent=task.dataset.firstTask==="heated"?"O ovinho está quentinho e confortável!":task.dataset.firstTask==="cleaned"?"Tudo limpinho! O Boem está em um ambiente cuidado.":"O ovo foi girado com cuidado para ajudar o Boem a nascer saudável.";}
   const rel=e.target.closest("[data-relation]");
   if(rel&&!rel.disabled){firstDay.selectedRelation=rel.dataset.relation;root.querySelectorAll("[data-relation]").forEach(b=>b.classList.toggle("selected",b===rel));}
  });
@@ -123,7 +123,7 @@ function mountFirstDay(){
   if(!firstDay.selectedRelation){$f("first-day-message").textContent="Escolha como o Boem vai chamar você.";return;}
   firstDay.relation=firstDay.selectedRelation;firstDay.nickname=$f("first-day-nickname").value.trim();update();$f("first-day-message").textContent="Parentesco registrado! O Boem vai chamar você de "+firstDay.relation+" nas conversas. +60 XP";
  });
- $f("first-day-hatch-button").addEventListener("click",()=>{
+ $f("first-day-egg").addEventListener("click",()=>{
   if(firstDay.xp!==100)return;
   firstDay.hatchClicks=Math.min(5,firstDay.hatchClicks+1);
   $f("first-day-egg").classList.add("wiggle");setTimeout(()=>$f("first-day-egg").classList.remove("wiggle"),220);
