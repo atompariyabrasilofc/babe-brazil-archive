@@ -124,7 +124,7 @@
     document.querySelectorAll(".work-card:not([data-folder])").forEach(card => {
       const link = [...card.querySelectorAll('.work-links a[href]')].find(a => /(?:youtube\.com|youtu\.be)/i.test(a.href));
       if (!link) return;
-      const videoId = link.href.match(/[?&]v=([^&]+)/)?.[1] || link.href.match(/youtu\.be\\/([^?&/]+)/)?.[1];
+      const videoId = link.href.match(/[?&]v=([^&]+)/)?.[1] || link.href.match(/youtu\.be\/([^?&/]+)/)?.[1];
       if (!videoId) return;
       const gallery = document.createElement("div");
       gallery.className = "work-gallery youtube-cover";
