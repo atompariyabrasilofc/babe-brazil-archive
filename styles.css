@@ -1847,8 +1847,7 @@ body.page-mode:not(.navigation-ready) main>section{display:none!important}
 body.page-mode:not(.navigation-ready) main>section#inicio,body.page-mode:not(.navigation-ready) main>section#perfil-aoom{display:block!important}
 
 
-/* Home inicial: manter somente as duas seções da Home visíveis até a navegação assumir o controle. */
-body:not(.page-mode) main>section:not(#inicio):not(#perfil-aoom){display:none!important}
+/* Todas as seções permanecem disponíveis; a navegação usa âncoras nativas. */
 
 
 /* Recuperação da navegação móvel e imagens da Home — 29/12/2026 */
