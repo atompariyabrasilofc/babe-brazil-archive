@@ -16,7 +16,7 @@
     @keyframes bb-cursor-hop{0%,100%{margin-top:0}45%{margin-top:-18px}}
     @keyframes bb-rat-pop{50%{scale:1.18}}
     html.bb-cursor-on,html.bb-cursor-on body,html.bb-cursor-on body *{cursor:none!important}
-    @media (pointer:coarse),(max-width:700px){.bb-cursor-toggle{bottom:12px;right:12px}.bb-cursor-layer{display:none!important}}
+    @media (pointer:coarse),(max-width:700px){.bb-cursor-toggle{bottom:12px;right:12px}.bb-cursor-boem{width:62px;height:70px}.bb-cursor-rat{width:28px;height:35px}}
     @media(prefers-reduced-motion:reduce){.bb-cursor-boem.is-happy,.bb-cursor-rat.is-clicked{animation:none}}
   `;
   document.head.appendChild(style);
@@ -80,11 +80,13 @@
   }
   toggle.addEventListener("click", () => setActive(!active));
   window.addEventListener("pointermove", e => {
-    if (!active || e.pointerType === "touch") return;
-    x = e.clientX; y = e.clientY;
+    if (!active) return;
+    if (e.pointerType === "touch") { x = e.clientX + 30; y = e.clientY - 48; }
+    else { x = e.clientX; y = e.clientY; }
   }, {passive:true});
   window.addEventListener("pointerdown", e => {
-    if (!active || e.pointerType === "touch") return;
+    if (!active) return;
+    if (e.pointerType === "touch") { x = e.clientX + 30; y = e.clientY - 48; }
     rat.classList.remove("is-clicked");
     boem.classList.remove("is-happy");
     void rat.offsetWidth;
@@ -95,5 +97,5 @@
     if (e.key === "Escape" && active) setActive(false);
   });
   boem.addEventListener("error", () => { boem.style.display = "none"; });
-  if (matchMedia("(pointer:coarse)").matches) toggle.title = "Disponível em computadores com mouse ou trackpad";
+  if (matchMedia("(pointer:coarse)").matches) toggle.title = "Toque para ativar; o BoonBoem acompanha seus movimentos na tela.";
 })();
