@@ -364,7 +364,7 @@
     <dialog class="pet-dialog" id="pet-dialog" aria-labelledby="pet-title">
       <button class="game-dialog-close" id="pet-close" type="button" aria-label="Fechar">×</button>
       <div id="pet-app"><p class="eyebrow">BABE PLAYROOM · MASCOTE VIRTUAL</p><h3 id="pet-title">Cuide do BoonBoem</h3>
-      <div class="pet-tabs"><button type="button" class="pet-tab active" data-pet-tab="care">Meu BoonBoem</button><button type="button" class="pet-tab" data-pet-tab="adventure">Aventura do BoonBoem</button></div>
+      <div class="pet-tabs"><button type="button" class="pet-tab active" data-pet-tab="care">Meu BoonBoem</button><button type="button" class="pet-tab" data-pet-tab="adventure">Aventura do BoonBoem</button><button type="button" class="pet-tab" data-pet-tab="album">📚 Álbum & livros</button></div>
       <section id="pet-care-panel" class="pet-panel">
         <div class="boem-topbar"><span>♡ Meu BoonBoem</span><span>🪙 <b id="pet-coins">30</b></span></div>
         <div class="boem-needs">
@@ -393,6 +393,16 @@
         <p class="boem-note" id="boem-note" aria-live="polite">BoonBoem está esperando por você!</p>
       </section>
       <section id="pet-adventure-panel" class="pet-panel" hidden><p class="pet-instructions">Explore o jardim com BoonBoem! Encontre os 12 itens escondidos — tulipas, girassóis e estrelas. Use as setas na tela ou as teclas direcionais do teclado.</p><div class="pet-adventure-stats"><span>🌷 <b id="pet-tulips">0</b></span><span>🌻 <b id="pet-sunflowers">0</b></span><span>⭐ <b id="pet-stars">0</b></span><span>Passos <b id="pet-moves">0</b></span><span>Itens <b id="pet-progress">0/12</b></span></div><div class="pet-adventure-board" id="pet-adventure-board" role="grid" aria-label="Jardim da aventura"></div><div class="pet-controls"><button type="button" data-move="up" aria-label="Cima">↑</button><div><button type="button" data-move="left" aria-label="Esquerda">←</button><button type="button" data-move="down" aria-label="Baixo">↓</button><button type="button" data-move="right" aria-label="Direita">→</button></div></div><p id="pet-adventure-message" aria-live="polite">Colete os itens do jardim!</p><button type="button" id="pet-adventure-reset" class="pet-reset">Começar nova aventura</button></section>
+      <section id="pet-album-panel" class="pet-panel" hidden>
+       <p class="eyebrow">RECORDAÇÕES · HISTÓRIAS · CARINHO</p><h4>Vitrine do BoonBoem</h4>
+       <div class="boem-egg-album-card"><div class="boem-egg-album-art" id="boem-egg-album-art">🥚</div><div><strong>Meu primeiro ovinho</strong><p id="boem-egg-album-note">O primeiro capítulo da nossa história.</p><small id="boem-egg-album-accessories">Decoração guardada no álbum.</small></div></div>
+       <div class="boem-bookshelf"><h4>Livros do BoonBoem</h4><p>Escolha uma história para ler junto com ele.</p>
+        <article class="boem-story-card"><div class="boem-book-cover">🌙</div><div><strong>A Estrelinha que Tinha Medo do Escuro</strong><p>Uma história sobre coragem e aconchego.</p><button type="button" data-boem-story="star">Ler história</button></div></article>
+        <article class="boem-story-card"><div class="boem-book-cover">🌱</div><div><strong>O Jardim dos Pequenos Desejos</strong><p>Uma história sobre cuidar e ver florescer.</p><button type="button" data-boem-story="garden">Ler história</button></div></article>
+        <article class="boem-story-card"><div class="boem-book-cover">🧸</div><div><strong>O Amigo que Morava no Abraço</strong><p>Uma história sobre amizade e carinho.</p><button type="button" data-boem-story="friend">Ler história</button></div></article>
+       </div>
+       <div class="boem-story-reader" id="boem-story-reader" hidden><h4 id="boem-story-title"></h4><p id="boem-story-text"></p><button type="button" id="boem-story-bedtime">🌙 Contar para o BoonBoem antes de dormir</button></div>
+      </section>
       </div></dialog>
     <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-title">
       <button class="game-dialog-close" id="memory-close" type="button" aria-label="Fechar">×</button>
