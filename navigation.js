@@ -61,7 +61,8 @@
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#main-nav");
-  if (menuButton && nav) {
+  if (menuButton && nav && !menuButton.dataset.menuBound) {
+    menuButton.dataset.menuBound = "true";
     menuButton.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(open));
