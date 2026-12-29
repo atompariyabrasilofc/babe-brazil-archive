@@ -23,16 +23,23 @@ const animationFrames={
 let animationMode="idle",animationIndex=0,animationTimer=null;
 function setCharacterAnimation(mode){
  if(!animationFrames[mode])mode="idle";
- if(animationMode===mode&&animationTimer)return;
  animationMode=mode;animationIndex=0;
- if(animationTimer)clearInterval(animationTimer);
+ if(animationTimer){clearInterval(animationTimer);animationTimer=null;}
  const img=$("boem-character");if(!img)return;
  const frames=animationFrames[mode];
- const show=()=>{img.src=frames[animationIndex%frames.length];animationIndex++;};
- show();animationTimer=setInterval(show,mode==="sleep"?360:150);
+ img.src=frames[0];
+ // O mascote não anima em segundo plano: só inicia os quadros quando o jogo está aberto.
+ if(!dialog.open)return;
+ const show=()=>{animationIndex=(animationIndex+1)%frames.length;img.src=frames[animationIndex];};
+ animationTimer=setInterval(show,mode==="sleep"?360:180);
 }
-function preloadCharacterFrames(){Object.values(animationFrames).flat().forEach(src=>{const im=new Image();im.src=src;});}
-preloadCharacterFrames();
+window.addEventListener("babe-pet:open",()=>{
+ setCharacterAnimation(state.sleeping?"sleep":"idle");
+});
+dialog.addEventListener("close",()=>{
+ if(animationTimer){clearInterval(animationTimer);animationTimer=null;}
+});
+
 
 
 function render(){
