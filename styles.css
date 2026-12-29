@@ -1843,4 +1843,4 @@ body.page-mode main>section.page-active{display:block!important}
 
 
 /* Fallback de segurança: se navigation.js não iniciar, não deixar o site em branco. */
-body.page-mode:not(.navigation-ready) main>section{display:block}
+body.page-mode:not(.navigation-ready) main>section{display:block!important}
