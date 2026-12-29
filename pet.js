@@ -80,7 +80,7 @@ function renderEggAlbum(){
  const egg=document.createElement("div");egg.className="album-egg";egg.textContent="🥚";
  egg.style.backgroundColor=firstDay.eggColor||"#f4e6cf";egg.style.backgroundImage=eggPatternBackground(firstDay.eggPattern||"none");
  if(firstDay.eggDrawing){const img=document.createElement("img");img.src=firstDay.eggDrawing;img.alt="Desenho feito no ovo";egg.append(img);}
- if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣",chupeta:"🍼🦈",chocalho:"🔔🦭"}[x]||"")).join(" ");egg.append(acc);}
+ if(firstDay.eggAccessories?.length){const acc=document.createElement("span");acc.className="album-egg-accessories";acc.textContent=firstDay.eggAccessories.map(x=>({tenis:"👟",bigode:"🥸",chapeu:"🎩",oculos:"👓",cachecol:"🧣",chupeta:"🩵🍼🦈",chocalho:"🔔🦭"}[x]||"")).join(" ");egg.append(acc);}
  art.append(egg);
  $("boem-egg-album-note").textContent=firstDay.eggNote||"O primeiro capítulo da nossa história.";
  $("boem-egg-album-accessories").textContent=firstDay.eggAccessories?.length?"Acessórios: "+firstDay.eggAccessories.map(x=>({tenis:"tênis",bigode:"bigode",chapeu:"chapéu",oculos:"óculos",cachecol:"cachecol"}[x])).join(", "):"Um ovinho decorado com carinho.";
