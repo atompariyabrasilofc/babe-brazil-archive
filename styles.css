@@ -54,9 +54,6 @@
 .home-project-card strong{font:500 20px var(--serif);color:var(--text)}
 .home-project-card small{font-size:11px;color:var(--muted)}
 .home-project-card>b{position:absolute;right:20px;bottom:17px;color:var(--gold-light);font-weight:400}
-body.page-mode main>section{display:none}
-body.page-mode main>section.page-active{display:block}
-body.page-mode main>section#home-projetos.page-active{display:block}
 @media(max-width:700px){.home-project-grid{grid-template-columns:1fr}.home-project-card{min-height:140px}}
 
 
@@ -624,10 +621,6 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 .era-copy li .event-photo-gallery img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid rgba(228,196,180,.55);box-shadow:0 5px 18px rgba(0,0,0,.22)}
 @media(max-width:700px){.era-copy li .event-photo-gallery{gap:5px}.era-copy li .event-photo-gallery img{width:58px;height:58px}}
 
-
-/* Correção definitiva da navegação: somente a página ativa fica visível. */
-body.page-mode main>section:not(.page-active){display:none!important}
-body.page-mode main>section.page-active{display:block!important}
 
 
 /* Visualizador ampliado para fotos de Trabalhos e Projetos */
@@ -1871,20 +1864,6 @@ body.page-mode:not(.navigation-ready) main>section#inicio,body.page-mode:not(.na
   .site-header .mobile-navigation>.main-nav{display:none;position:absolute;top:calc(100% + 12px);right:-95px;left:auto;width:min(88vw,360px);max-height:calc(100vh - 100px);overflow-y:auto;z-index:1100;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px;background:#151115;border:1px solid var(--line);box-shadow:0 18px 40px #000b}
   .site-header .mobile-navigation[open]>.main-nav{display:flex!important}
   .site-header .mobile-navigation>.main-nav a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
-}
-/* Hash navigation fallback: a seção apontada pelo link permanece visível sem JS */
-body.page-mode main>section:target{display:block!important}
-body.page-mode main>section#inicio{display:block}
-
-
-/* Recuperação: nenhuma seção pode ser ocultada por falha de JavaScript.
-   A navegação usa âncoras nativas do navegador. */
-body.page-mode main>section,
-body main>section,
-body.page-mode main>section.page-active,
-body.page-mode main>section:not(.page-active),
-body.page-mode:not(.navigation-ready) main>section {
-  display:block!important; visibility:visible!important; opacity:1!important;
 }
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 main>section{scroll-margin-top:90px}
