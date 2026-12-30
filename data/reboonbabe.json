@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "id": "aoom-live-2022-06-07",
+    "date": "2022-06-07",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=HHHYu_U3SXg",
+    "thumbnail": "",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "Live de Aoom Thaweeporn em 7 de junho de 2022. Aoom conversa sobre planos no MGT representando a região norte, conselho de uma vidente de Chachoengsao, viagens à Coreia, criação de canal no YouTube, maquiagem com produtos acessíveis, roupas da Shein, procedimentos estéticos, skincare, perfume, cabelo e dieta. No encerramento, comenta que sairia para fotografar.",
+    "summary": "A live aborda planos no MGT e viagens, criação de canal no YouTube, rotina de maquiagem e produtos Maybelline, roupas da Shein, procedimentos estéticos, skincare, perfume, cabelo e dieta. Entre os momentos descontraídos, Aoom brinca com comentários sobre paquera, troca carinho com os fãs, faz piadas sobre o calor, cílios postiços e encerra a transmissão de forma animada.",
+    "tags": [
+      "MGT",
+      "viagem",
+      "Coreia",
+      "YouTube",
+      "maquiagem",
+      "Maybelline",
+      "Shein",
+      "skincare",
+      "procedimentos estéticos",
+      "perfume",
+      "cabelo",
+      "dieta",
+      "paquera",
+      "fãs",
+      "momentos engraçados"
+    ],
+    "highlights": [
+      {
+        "title": "Planos no MGT e viagens",
+        "timestamps": [
+          "00:32",
+          "03:44",
+          "04:23-04:36",
+          "06:10-06:13",
+          "21:24-22:25"
+        ],
+        "description": "Planos de participar do MGT representando a região norte, conselho de uma vidente de Chachoengsao, viagem à Coreia e criação de um canal no YouTube."
+      },
+      {
+        "title": "Maquiagem e produtos",
+        "timestamps": [
+          "05:06-05:52",
+          "17:17-17:24",
+          "26:19",
+          "27:23"
+        ],
+        "description": "Rotina de maquiagem com produtos acessíveis, incluindo Maybelline SuperStay cor 20 Enjoy the View, base Maybelline Fit Me e roupas da Shein."
+      },
+      {
+        "title": "Procedimentos estéticos e skincare",
+        "timestamps": [
+          "18:18-19:43",
+          "29:44-30:56",
+          "33:12-33:36",
+          "34:25-36:18"
+        ],
+        "description": "Experiências e alertas sobre correções no queixo, possibilidade de refazer o nariz, produtos de skincare e perfume."
+      },
+      {
+        "title": "Encerramento",
+        "timestamps": [
+          "39:31-40:32"
+        ],
+        "description": "Aoom comenta sobre a luz do dia diminuindo para sair para fotografar, dá dicas de cabelo e dieta e se despede."
+      }
+    ],
+    "moments": [
+      {
+        "title": "Brincadeiras sobre paquera",
+        "timestamps": [
+          "14:55",
+          "16:02"
+        ],
+        "description": "Aoom entra na brincadeira ao reagir a comentários sobre paquera durante a transmissão."
+      },
+      {
+        "title": "Carinho com os fãs",
+        "timestamps": [
+          "02:44",
+          "22:28"
+        ],
+        "description": "Responde às mensagens de afeto e saudade, dizendo que também sente falta e retribuindo o carinho."
+      },
+      {
+        "title": "Piadas e imprevistos",
+        "timestamps": [
+          "15:39",
+          "16:52",
+          "28:30"
+        ],
+        "description": "Brinca sobre o sol forte, o calor na hora de se maquiar, contornar a gengiva e usar penas de avestruz no lugar de cílios postiços."
+      },
+      {
+        "title": "Despedida animada",
+        "timestamps": [
+          "39:31",
+          "40:18"
+        ],
+        "description": "Faz comentários bem-humorados sobre dieta e secar o cabelo no ventilador antes de se despedir."
+      }
+    ],
+    "cover_source": "Twitter/X — imagem original ainda aguardando o link da publicação"
+  }
+]
