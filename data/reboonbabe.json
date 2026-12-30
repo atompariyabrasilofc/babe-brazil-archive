@@ -7,7 +7,7 @@
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=HHHYu_U3SXg",
-    "thumbnail": "",
+    "thumbnail": "https://i.ytimg.com/vi/HHHYu_U3SXg/hqdefault.jpg",
     "participants": [
       "Aoom Thaweeporn"
     ],
@@ -105,7 +105,7 @@
         "description": "Faz comentários bem-humorados sobre dieta e secar o cabelo no ventilador antes de se despedir."
       }
     ],
-    "cover_source": "Twitter/X — imagem original ainda aguardando o link da publicação"
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
   },
   {
     "id": "aoom-live-2023-04-07",
@@ -115,7 +115,7 @@
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=EuUWLHTDE34",
-    "thumbnail": "",
+    "thumbnail": "https://i.ytimg.com/vi/EuUWLHTDE34/hqdefault.jpg",
     "participants": [
       "Aoom Thaweeporn",
       "Lux Sulax"
@@ -193,7 +193,108 @@
       }
     ],
     "moments": [],
-    "cover_source": "Capa original do Twitter/X — link da publicação ainda aguardando envio",
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
+  },
+  {
+    "id": "aoom-live-2023-04-15",
+    "date": "2023-04-15",
+    "title": "Live de Aoom Thaweeporn com Meena Rina",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=dwD_oZTFOxE",
+    "thumbnail": "https://i.ytimg.com/vi/dwD_oZTFOxE/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Meena Rina"
+    ],
+    "description": "Resumo elaborado a partir das anotações fornecidas: Aoom Thaweeporn e Meena Rina conversam sobre filtros de câmera, maquiagem e cabelo; cuidados para evitar restrições em lives de vendas no TikTok feitas dentro do carro; refeições, doces tailandeses, compromissos com patrocinadores e ensaio de moda praia; além de interações nas redes sociais, críticas e grupos de fãs.",
+    "summary": "A live reúne comentários descontraídos sobre beleza e bastidores, cuidados com transmissões de vendas no TikTok, planos e compromissos do dia, comida tailandesa e conversas sobre fãs e redes sociais. Entre os momentos divertidos, as duas testam filtros, brincam com a aparência e relembram situações engraçadas dos bastidores.",
+    "tags": [
+      "filtros de câmera",
+      "maquiagem",
+      "cabelo",
+      "TikTok",
+      "lives de vendas",
+      "restrições do TikTok",
+      "comida tailandesa",
+      "doces tailandeses",
+      "patrocinadores",
+      "ensaio de moda praia",
+      "fãs",
+      "críticas",
+      "grupos de fãs",
+      "bastidores",
+      "momentos engraçados"
+    ],
+    "highlights": [
+      {
+        "title": "Filtros, maquiagem e cabelo",
+        "timestamps": [
+          "00:08",
+          "02:28"
+        ],
+        "description": "Elas comentam sobre filtros de câmera, maquiagem e cabelo."
+      },
+      {
+        "title": "Cuidados com lives de vendas no TikTok",
+        "timestamps": [
+          "01:18",
+          "03:35"
+        ],
+        "description": "Explicam por que evitam fazer lives de vendas dentro do carro para não correr o risco de sofrer restrições ou penalidades na plataforma."
+      },
+      {
+        "title": "Agenda, refeições e ensaio",
+        "timestamps": [
+          "01:55",
+          "04:34",
+          "08:40"
+        ],
+        "description": "Conversam sobre refeições, doces tailandeses, planos do dia, compromissos com patrocinadores e ensaio de moda praia."
+      },
+      {
+        "title": "Fãs, críticas e chegada ao destino",
+        "timestamps": [
+          "10:33",
+          "18:05",
+          "20:04",
+          "21:24",
+          "22:22"
+        ],
+        "description": "Falam sobre interações nas redes sociais, críticas e grupos de fãs enquanto se aproximam do destino para comer."
+      }
+    ],
+    "moments": [
+      {
+        "title": "Brincadeiras com filtros e aparência",
+        "timestamps": [
+          "00:08",
+          "13:31"
+        ],
+        "description": "Testam filtros, comentam sobre maquiagem e riem de detalhes engraçados do visual, incluindo os cílios."
+      },
+      {
+        "title": "Provocações sobre comida e rotina",
+        "timestamps": [
+          "02:02",
+          "06:03",
+          "08:40"
+        ],
+        "description": "Brincam sobre não comprar certos itens, os planos para o ensaio de moda praia e os doces tailandeses."
+      },
+      {
+        "title": "Histórias engraçadas de bastidores",
+        "timestamps": [
+          "10:33",
+          "16:37",
+          "20:04"
+        ],
+        "description": "Relembram uma situação de vendas envolvendo alguém chamado Daniel, os perrengues carregando bolsas e a conversa sobre nomes de grupos de fãs."
+      }
+    ],
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
   }
 ]
