@@ -1,5 +1,26 @@
 [
   {
+    "id": "aoom-live-2026-12-30-2r3nmyb2ay",
+    "date": "2026-12-30",
+    "title": "Live de Aoom Thaweeporn e MoohTong — 30/12/2026",
+    "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=2r3nM-YB2AY",
+    "thumbnail": "https://i.ytimg.com/vi/2r3nM-YB2AY/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "MoohTong"
+    ],
+    "description": "Live feita pelo perfil Machat Matcha",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
     "id": "aoom-live-2023-10-27",
     "date": "2023-10-27",
     "title": "Live de Aoom Thaweeporn — 27/10/2023",
