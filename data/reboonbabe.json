@@ -140,7 +140,7 @@
     "date": "2026-12-22",
     "title": "Live de Aoom Thaweeporn e Meena (MeenBabe) — 22/12/2026",
     "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=aM9H9x-HDgQ",
@@ -151,10 +151,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2026-12-30-2r3nmyb2ay",
@@ -882,7 +888,7 @@
     "id": "aoom-live-2023-08-15-0uz1edxqqri",
     "date": "2023-08-15",
     "title": "Live de Aoom Thaweeporn",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://youtu.be/0UZ1edxqQrI",
@@ -892,10 +898,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-07-28-pjnfzigwmvq",
@@ -920,7 +932,7 @@
     "id": "aoom-live-2023-07-20-segeev7ibr8",
     "date": "2023-07-20",
     "title": "Live de Aoom Thaweeporn",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://youtu.be/segeev7iBr8",
@@ -930,10 +942,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-07-20-hlikyelyimy",
@@ -1000,7 +1018,7 @@
     "date": "2023-05-23",
     "title": "Live de Aoom Thaweeporn — 23/05/2023",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=ySb64-oje8w",
@@ -1010,10 +1028,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-05-22",
@@ -1060,7 +1084,7 @@
     "date": "2023-04-22",
     "title": "Live de Aoom Thaweeporn — 22/04/2023",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=P1rygZD03Jw",
@@ -1068,17 +1092,23 @@
     "participants": [],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-04-21",
     "date": "2023-04-21",
     "title": "Live de Aoom Thaweeporn — 21/04/2023",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=Yb4v-6i0328",
@@ -1086,16 +1116,22 @@
     "participants": [],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-04-15",
     "date": "2023-04-15",
     "title": "Live de Aoom Thaweeporn com Meena Rina",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=dwD_oZTFOxE",
@@ -1121,7 +1157,8 @@
       "críticas",
       "grupos de fãs",
       "bastidores",
-      "momentos engraçados"
+      "momentos engraçados",
+      "MeenBabe"
     ],
     "highlights": [
       {
@@ -1184,14 +1221,18 @@
       }
     ],
     "cover_source": "Miniatura oficial do vídeo no YouTube",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-04-15-2",
     "date": "2023-04-15",
     "title": "Live de Aoom Thaweeporn — 15/04/2023 (outra transmissão)",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://www.youtube.com/watch?v=WOdkrY8daAc",
@@ -1199,10 +1240,16 @@
     "participants": [],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-04-07",
@@ -1574,7 +1621,7 @@
     "date": "2023-07-06",
     "title": "Live de Aoom Thaweeporn — 06/07/2023",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://youtu.be/buY3nZg9Y7I",
@@ -1584,10 +1631,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-07-05-arjjedt4",
@@ -1854,7 +1907,7 @@
     "date": "2023-06-10",
     "title": "Live de Aoom Thaweeporn — 10/06/2023",
     "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom couple",
     "type": "live",
     "platform": "YouTube",
     "url": "https://youtu.be/X_SyVtqdX4o",
@@ -1864,10 +1917,16 @@
     ],
     "description": "",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "MeenBabe"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "couple"
+    ]
   },
   {
     "id": "aoom-live-2023-06-01-n3bvk7er",
