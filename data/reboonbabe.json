@@ -59,15 +59,21 @@
     "url": "https://www.youtube.com/watch?v=4znsOPyQrHw",
     "description": "Aoom x Atipa - Business",
     "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
+    "category": "aoom business",
     "type": "live",
     "platform": "YouTube",
     "thumbnail": "https://i.ytimg.com/vi/4znsOPyQrHw/hqdefault.jpg",
     "summary": "",
-    "tags": [],
+    "tags": [
+      "Negócios"
+    ],
     "highlights": [],
     "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom",
+      "business"
+    ]
   },
   {
     "id": "aoom-live-2026-12-12-jhxpgf7xqmo",
