@@ -835,11 +835,22 @@ document.addEventListener("DOMContentLoaded", () => {
     brands: { eyebrow: "BRAND DIRECTORY", title: "Brand Directory", detail: "Um índice das marcas identificadas nas produções da Aoom será organizado aqui." }
   };
   const casualLooks = [
-    "IMG_5376.jpeg", "IMG_5373.jpeg", "IMG_5370.jpeg", "IMG_5367.jpeg",
-    "IMG_5364.jpeg", "IMG_5361.jpeg", "IMG_5359.jpeg", "IMG_5355.jpeg",
-    "IMG_5354.jpeg", "IMG_5351.jpeg", "IMG_5350.jpeg", "IMG_5347.jpeg",
-    "IMG_5344.jpeg"
-  ];
+    { filename: "IMG_5376.jpeg", date: "2026-06-04", url: "https://www.instagram.com/share/IdSn0rRTl" },
+    { filename: "IMG_5373.jpeg", date: "2026-06-10", url: "https://www.instagram.com/share/IqfbLAHq_" },
+    { filename: "IMG_5370.jpeg", date: "2023-06-22", url: "https://www.instagram.com/share/FzKhncNc2" },
+    { filename: "IMG_5367.jpeg", date: "2026-07-14", url: "https://www.instagram.com/share/FJL3VX1he" },
+    { filename: "IMG_5364.jpeg", date: "2026-07-23", url: "https://www.instagram.com/share/ESJjftzdB" },
+    { filename: "IMG_5361.jpeg", date: "2026-08-01", url: "https://www.instagram.com/share/Iq9OUNtKI" },
+    { filename: "IMG_5359.jpeg", date: "2026-08-14", url: "https://www.instagram.com/share/FingmuK8s" },
+    { filename: "IMG_5355.jpeg", date: "2026-08-21", url: "https://www.instagram.com/share/IIefUOTzb" },
+    { filename: "IMG_5354.jpeg", date: "2026-12-16", url: "https://www.instagram.com/share/HL5HJwmQj" },
+    { filename: "IMG_5351.jpeg", date: "2026-12-08", url: "https://www.instagram.com/share/EUvt6Nq6Y" },
+    { filename: "IMG_5350.jpeg", date: "2026-11-14", url: "https://www.instagram.com/share/Ggj7D_rKI" },
+    { filename: "IMG_5347.jpeg", date: "2026-10-06", url: "https://www.instagram.com/share/BrSv8z68H9" },
+    { filename: "IMG_5344.jpeg", date: "2026-10-19", url: "https://www.instagram.com/share/EGhJ-swgL" }
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  let fashionDateFrom = "";
+  let fashionDateTo = "";
   function renderFashionCategory(key, info) {
     fashionContent.innerHTML = '<div class="fashion-category-heading"><p class="eyebrow"></p><h3></h3></div><div class="fashion-empty-state"><span>✧</span><p></p><small></small></div>';
     fashionContent.querySelector(".eyebrow").textContent = info.eyebrow;
@@ -849,53 +860,69 @@ document.addEventListener("DOMContentLoaded", () => {
     if (key !== "all" && key !== "casual") return;
     const folder = "assets/Armario-da-Moda/Casual/";
     fashionContent.querySelector(".fashion-empty-state")?.remove();
+
+    const filters = document.createElement("div");
+    filters.className = "fashion-date-filters";
+    filters.innerHTML = '<label>Data inicial<input type="date" class="fashion-date-from" aria-label="Filtrar looks a partir desta data"></label><label>Data final<input type="date" class="fashion-date-to" aria-label="Filtrar looks até esta data"></label><button type="button" class="fashion-date-clear">Limpar datas</button><p class="fashion-date-count" role="status"></p>';
+    const fromInput = filters.querySelector(".fashion-date-from");
+    const toInput = filters.querySelector(".fashion-date-to");
+    const count = filters.querySelector(".fashion-date-count");
+    fromInput.value = fashionDateFrom;
+    toInput.value = fashionDateTo;
+
     const grid = document.createElement("div");
     grid.className = "fashion-look-grid";
-    casualLooks.forEach((filename, index) => {
-      const card = document.createElement("article");
-      card.className = "fashion-look-card";
-      const image = document.createElement("img");
-      image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + folder + filename;
-      image.alt = "Look casual " + String(index + 1).padStart(2, "0") + " de Aoom Thaweeporn";
-      image.loading = "lazy";
-      image.draggable = false;
-      const caption = document.createElement("div");
-      caption.className = "fashion-look-caption";
-      const title = document.createElement("strong");
-      title.textContent = "LOOK " + String(index + 1).padStart(2, "0");
-      const note = document.createElement("small");
-      note.textContent = "AOOM THAWEEPORN";
-      caption.append(title, note);
-      if (index === 0 || index === 1 || index === 2 || index === 3 || index === 4 || index === 5 || index === 6 || index === 7 || index === 8 || index === 9 || index === 10 || index === 11 || index === 12) {
-        const lookDetails = {
-          0: { date: "04/06/2026", url: "https://www.instagram.com/share/IdSn0rRTl" },
-          1: { date: "10/06/2026", url: "https://www.instagram.com/share/IqfbLAHq_" },
-          2: { date: "22/06/2023", url: "https://www.instagram.com/share/FzKhncNc2" },
-          3: { date: "14/07/2026", url: "https://www.instagram.com/share/FJL3VX1he" },
-          4: { date: "23/07/2026", url: "https://www.instagram.com/share/ESJjftzdB" },
-          5: { date: "01/08/2026", url: "https://www.instagram.com/share/Iq9OUNtKI" },
-          6: { date: "14/08/2026", url: "https://www.instagram.com/share/FingmuK8s" },
-          7: { date: "21/08/2026", url: "https://www.instagram.com/share/IIefUOTzb" },
-          11: { date: "06/10/2026", url: "https://www.instagram.com/share/BrSv8z68H9" },
-          8: { date: "16/12/2026", url: "https://www.instagram.com/share/HL5HJwmQj" },
-          9: { date: "08/12/2026", url: "https://www.instagram.com/share/EUvt6Nq6Y" },
-          10: { date: "14/11/2026", url: "https://www.instagram.com/share/Ggj7D_rKI" },
-          12: { date: "19/10/2026", url: "https://www.instagram.com/share/EGhJ-swgL" }
-        };
-        const details = lookDetails[index];
+    const renderLooks = () => {
+      fashionDateFrom = fromInput.value;
+      fashionDateTo = toInput.value;
+      const filtered = casualLooks.filter(look =>
+        (!fashionDateFrom || look.date >= fashionDateFrom) &&
+        (!fashionDateTo || look.date <= fashionDateTo)
+      );
+      grid.replaceChildren();
+      filtered.forEach((look) => {
+        const chronologicalNumber = casualLooks.indexOf(look) + 1;
+        const card = document.createElement("article");
+        card.className = "fashion-look-card";
+        const image = document.createElement("img");
+        image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + folder + look.filename;
+        image.alt = "Look " + String(chronologicalNumber).padStart(2, "0") + " de Aoom Thaweeporn";
+        image.loading = "lazy";
+        image.draggable = false;
+        const caption = document.createElement("div");
+        caption.className = "fashion-look-caption";
+        const title = document.createElement("strong");
+        title.textContent = "LOOK " + String(chronologicalNumber).padStart(2, "0");
+        const note = document.createElement("small");
+        note.textContent = "AOOM THAWEEPORN";
         const date = document.createElement("small");
-        date.textContent = details.date;
+        date.textContent = look.date.split("-").reverse().join("/");
         const source = document.createElement("a");
-        source.href = details.url;
+        source.href = look.url;
         source.textContent = "Instagram";
         source.target = "_blank";
         source.rel = "noopener noreferrer";
-        caption.append(date, source);
+        caption.append(title, note, date, source);
+        card.append(image, caption);
+        grid.append(card);
+      });
+      count.textContent = filtered.length + (filtered.length === 1 ? " look encontrado" : " looks encontrados");
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "fashion-date-empty";
+        empty.textContent = "Nenhum look encontrado nesse período.";
+        grid.append(empty);
       }
-      card.append(image, caption);
-      grid.append(card);
+    };
+    fromInput.addEventListener("change", renderLooks);
+    toInput.addEventListener("change", renderLooks);
+    filters.querySelector(".fashion-date-clear").addEventListener("click", () => {
+      fromInput.value = "";
+      toInput.value = "";
+      renderLooks();
     });
-    fashionContent.append(grid);
+    fashionContent.append(filters, grid);
+    renderLooks();
   }
   fashionNav.addEventListener("click", event => {
     const button = event.target.closest("[data-fashion-category]");
