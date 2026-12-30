@@ -1896,3 +1896,7 @@ body.page-mode main>section.page-active{display:block!important;visibility:visib
 .reboon-filter-controls{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .reboon-control input[type="date"],.reboon-control select{min-width:0;width:100%}
 #reboon-date,#reboon-year{color:var(--text);color-scheme:dark}
+
+
+/* Aviso de construção do arquivo ReBoonBabe */
+.reboon-construction-notice{margin:18px 0 14px;padding:13px 18px;text-align:center;border:1px solid var(--gold);background:linear-gradient(135deg,#211a1d,#2b2025);color:var(--gold-light);font-size:12px;font-weight:700;letter-spacing:.14em}
