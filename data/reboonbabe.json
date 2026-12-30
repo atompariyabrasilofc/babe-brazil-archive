@@ -1,575 +1,5 @@
 [
   {
-    "id": "aoom-live-2022-06-07",
-    "date": "2022-06-07",
-    "title": "Live de Aoom Thaweeporn",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=HHHYu_U3SXg",
-    "thumbnail": "https://i.ytimg.com/vi/HHHYu_U3SXg/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "Pequeno resumo dos assuntos abordados na live\n\n- **Planos no MGT e viagens:** Ela conta que pretende participar do MGT representando a região norte (0:32, 3:44), após conselho de uma vidente de Chachoengsao (4:23-4:36, 6:10-6:13), e menciona planos de viajar para a Coreia e criar um canal no YouTube (1:23, 21:24-22:25).\n- **Maquiagem e produtos:** Ela mostra sua rotina de maquiagem do dia a dia usando itens acessíveis como batom da Maybelline SuperStay na cor 20 Enjoy the View (5:06-5:52), base Maybelline Fit Me (17:17-17:24) e roupas da Shein (26:19, 27:23).\n- **Procedimentos estéticos e skincare:** Ela compartilha experiências e alertas sobre correções no queixo e o custo envolvido (18:18-19:43), além de falar sobre a ideia de refazer o nariz após anos (29:44-30:56) e mostrar produtos de skincare e perfume (33:12-33:36, 34:25-36:18).\n- **Encerramento:** Perto do fim, ela comenta sobre a luz do dia diminuindo para sair para fotografar, dá dicas de cabelo e dieta, e se despede do público (39:31-40:32).",
-    "summary": "Alguns momentos fofos e/ou engraçados\n\n- **Brincadeiras sobre 'paquera' na live:** Ela entra na zoeira ao reagir a comentários sobre 'paquera' durante a transmissão e brinca com o clima descontraído com os amigos e seguidores (14:55, 16:02).\n- **Troca de carinho com os fãs:** Ela responde de forma carinhosa às mensagens de afeto e saudade do público, dizendo que também sente falta e retribuindo o carinho (2:44, 22:28).\n- **Piadas e leveza com imprevistos:** Ela mantém o bom humor ao comentar o sol forte, o calor na hora de se maquiar e até brinca sobre 'contornar a gengiva' e 'passar penas de avestruz' em vez de cílios postiços (15:39, 16:52, 28:30).\n- **Despedida animada:** No encerramento, ela brinca sobre dieta, secagem de cabelo no ventilador e se despede de forma leve e simpática (39:31, 40:18).",
-    "tags": [
-      "MGT",
-      "viagem",
-      "Coreia",
-      "YouTube",
-      "maquiagem",
-      "Maybelline",
-      "Shein",
-      "skincare",
-      "procedimentos estéticos",
-      "perfume",
-      "cabelo",
-      "dieta",
-      "paquera",
-      "fãs",
-      "momentos engraçados"
-    ],
-    "highlights": [
-      {
-        "title": "Planos no MGT e viagens",
-        "timestamps": [
-          "00:32",
-          "03:44",
-          "04:23-04:36",
-          "06:10-06:13",
-          "21:24-22:25"
-        ],
-        "description": "Planos de participar do MGT representando a região norte, conselho de uma vidente de Chachoengsao, viagem à Coreia e criação de um canal no YouTube."
-      },
-      {
-        "title": "Maquiagem e produtos",
-        "timestamps": [
-          "05:06-05:52",
-          "17:17-17:24",
-          "26:19",
-          "27:23"
-        ],
-        "description": "Rotina de maquiagem com produtos acessíveis, incluindo Maybelline SuperStay cor 20 Enjoy the View, base Maybelline Fit Me e roupas da Shein."
-      },
-      {
-        "title": "Procedimentos estéticos e skincare",
-        "timestamps": [
-          "18:18-19:43",
-          "29:44-30:56",
-          "33:12-33:36",
-          "34:25-36:18"
-        ],
-        "description": "Experiências e alertas sobre correções no queixo, possibilidade de refazer o nariz, produtos de skincare e perfume."
-      },
-      {
-        "title": "Encerramento",
-        "timestamps": [
-          "39:31-40:32"
-        ],
-        "description": "Aoom comenta sobre a luz do dia diminuindo para sair para fotografar, dá dicas de cabelo e dieta e se despede."
-      }
-    ],
-    "moments": [
-      {
-        "title": "Brincadeiras sobre paquera",
-        "timestamps": [
-          "14:55",
-          "16:02"
-        ],
-        "description": "Aoom entra na brincadeira ao reagir a comentários sobre paquera durante a transmissão."
-      },
-      {
-        "title": "Carinho com os fãs",
-        "timestamps": [
-          "02:44",
-          "22:28"
-        ],
-        "description": "Responde às mensagens de afeto e saudade, dizendo que também sente falta e retribuindo o carinho."
-      },
-      {
-        "title": "Piadas e imprevistos",
-        "timestamps": [
-          "15:39",
-          "16:52",
-          "28:30"
-        ],
-        "description": "Brinca sobre o sol forte, o calor na hora de se maquiar, contornar a gengiva e usar penas de avestruz no lugar de cílios postiços."
-      },
-      {
-        "title": "Despedida animada",
-        "timestamps": [
-          "39:31",
-          "40:18"
-        ],
-        "description": "Faz comentários bem-humorados sobre dieta e secar o cabelo no ventilador antes de se despedir."
-      }
-    ],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-04-07",
-    "date": "2023-04-07",
-    "title": "Live de Aoom Thaweeporn com Lux Sulax",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=EuUWLHTDE34",
-    "thumbnail": "https://i.ytimg.com/vi/EuUWLHTDE34/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn",
-      "Lux Sulax"
-    ],
-    "description": "Live de Aoom Thaweeporn em 7 de abril de 2023. Lux Sulax participa entre 40min e 1h22min. O resumo fornecido registra comentários sobre rotina da manhã, compromissos com patrocinadores e ensaios, recuperação de mal-estar, voz e olhos, restrições musicais e bloqueios em redes sociais, lanches e bebidas, maquiagem, cabelo, figurinos e interação com os fãs.",
-    "summary": "Aoom comenta sobre sua rotina e os compromissos do dia, fala sobre saúde e imprevistos, faz pausas para comer e conversar sobre bebidas e café da manhã, compartilha detalhes de maquiagem, cabelo e figurinos de concursos anteriores e interage com os fãs, relembrando as transmissões matinais.",
-    "tags": [
-      "rotina da manhã",
-      "patrocinadores",
-      "ensaios",
-      "saúde",
-      "voz",
-      "olhos",
-      "Instagram",
-      "TikTok",
-      "macarrão instantâneo",
-      "bebidas",
-      "fibras",
-      "café da manhã",
-      "maquiagem",
-      "cabelo",
-      "figurinos",
-      "concursos",
-      "fãs",
-      "Lux Sulax"
-    ],
-    "highlights": [
-      {
-        "title": "Rotina da manhã e prazos",
-        "timestamps": [
-          "00:59-01:56"
-        ],
-        "description": "Aoom comenta o horário, a meta de se arrumar mais rápido para dormir mais e as atividades do dia, incluindo compromissos com patrocinadores e ensaios."
-      },
-      {
-        "title": "Saúde, voz e imprevistos",
-        "timestamps": [
-          "02:18-02:41",
-          "12:42-13:53"
-        ],
-        "description": "Fala sobre recuperação de mal-estar, problemas na voz e nos olhos, restrições musicais e bloqueios em redes sociais como Instagram e TikTok."
-      },
-      {
-        "title": "Lanches e comidas",
-        "timestamps": [
-          "11:56",
-          "23:25",
-          "30:55-31:06"
-        ],
-        "description": "Come macarrão instantâneo e comenta sobre bebidas, fibras e café da manhã."
-      },
-      {
-        "title": "Maquiagem, cabelo e figurinos",
-        "timestamps": [
-          "12:15-12:29",
-          "18:42-19:42",
-          "01:16:44-01:17:47"
-        ],
-        "description": "Mostra produtos e etapas da maquiagem, comenta sobre o comprimento dos fios e o uso de presilhas, além de relembrar figurinos e concursos anteriores."
-      },
-      {
-        "title": "Bate-papo e fãs",
-        "timestamps": [
-          "24:10-25:47",
-          "01:12:55-01:15:55"
-        ],
-        "description": "Interage com os comentários, brinca com quem acompanha a transmissão e fala sobre apelidos e memórias das lives matinais."
-      },
-      {
-        "title": "Participação de Lux Sulax",
-        "timestamps": [
-          "00:40:00-01:22:00"
-        ],
-        "description": "Participação de Lux Sulax na transmissão, conforme indicado no registro."
-      }
-    ],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
-  },
-  {
-    "id": "aoom-live-2023-04-15",
-    "date": "2023-04-15",
-    "title": "Live de Aoom Thaweeporn com Meena Rina",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=dwD_oZTFOxE",
-    "thumbnail": "https://i.ytimg.com/vi/dwD_oZTFOxE/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn",
-      "Meena Rina"
-    ],
-    "description": "Pequeno resumo dos assuntos da live\nCuidados e bastidores: Elas comentam sobre filtros de câmera, maquiagem e cabelo (00:08, 02:28), além de explicarem por que evitam fazer lives de vendas no TikTok dentro do carro para não sofrerem restrições ou penalidades (01:18, 03:35).\nAgenda e comida: Elas falam sobre refeições, doces tailandeses e planos do dia, como compromissos com patrocinadores e ensaio de moda praia (01:55, 04:34, 08:40).\nFãs, críticas e chegada: Elas comentam sobre interações nas redes, críticas e grupos de fãs (10:33, 18:05, 20:04) até se aproximarem do destino para comer (21:24, 22:22).",
-    "summary": "Alguns momentos fofos e engraçados\nBrincadeiras com filtros e aparência: Elas testam filtros, comentam sobre maquiagem e riem de detalhes engraçados do visual, como os cílios (00:08, 13:31).\nProvocações sobre comida e rotina: Há brincadeiras sobre não comprar certos itens, planos de ensaio de moda praia e doces tailandeses (02:02, 06:03, 08:40).\nHistórias engraçadas de bastidores: Elas relembram situações divertidas, como uma treta de vendas com um tal de Daniel, os perrengues carregando bolsas e o papo sobre nomes de grupos de fãs (10:33, 16:37, 20:04).",
-    "tags": [
-      "filtros de câmera",
-      "maquiagem",
-      "cabelo",
-      "TikTok",
-      "lives de vendas",
-      "restrições do TikTok",
-      "comida tailandesa",
-      "doces tailandeses",
-      "patrocinadores",
-      "ensaio de moda praia",
-      "fãs",
-      "críticas",
-      "grupos de fãs",
-      "bastidores",
-      "momentos engraçados"
-    ],
-    "highlights": [
-      {
-        "title": "Cuidados e bastidores",
-        "timestamps": [
-          "00:08",
-          "02:28",
-          "01:18",
-          "03:35"
-        ],
-        "description": "Elas comentam sobre filtros de câmera, maquiagem e cabelo, além de explicarem por que evitam fazer lives de vendas no TikTok dentro do carro para não sofrerem restrições ou penalidades."
-      },
-      {
-        "title": "Agenda e comida",
-        "timestamps": [
-          "01:55",
-          "04:34",
-          "08:40"
-        ],
-        "description": "Elas falam sobre refeições, doces tailandeses e planos do dia, como compromissos com patrocinadores e ensaio de moda praia."
-      },
-      {
-        "title": "Fãs, críticas e chegada",
-        "timestamps": [
-          "10:33",
-          "18:05",
-          "20:04",
-          "21:24",
-          "22:22"
-        ],
-        "description": "Elas comentam sobre interações nas redes, críticas e grupos de fãs até se aproximarem do destino para comer."
-      }
-    ],
-    "moments": [
-      {
-        "title": "Brincadeiras com filtros e aparência",
-        "timestamps": [
-          "00:08",
-          "13:31"
-        ],
-        "description": "Elas testam filtros, comentam sobre maquiagem e riem de detalhes engraçados do visual, como os cílios."
-      },
-      {
-        "title": "Provocações sobre comida e rotina",
-        "timestamps": [
-          "02:02",
-          "06:03",
-          "08:40"
-        ],
-        "description": "Há brincadeiras sobre não comprar certos itens, planos de ensaio de moda praia e doces tailandeses."
-      },
-      {
-        "title": "Histórias engraçadas de bastidores",
-        "timestamps": [
-          "10:33",
-          "16:37",
-          "20:04"
-        ],
-        "description": "Elas relembram situações divertidas, como uma treta de vendas com um tal de Daniel, os perrengues carregando bolsas e o papo sobre nomes de grupos de fãs."
-      }
-    ],
-    "cover_source": "Miniatura oficial do vídeo no YouTube",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
-  },
-  {
-    "id": "aoom-live-2023-04-15-2",
-    "date": "2023-04-15",
-    "title": "Live de Aoom Thaweeporn — 15/04/2023 (outra transmissão)",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=WOdkrY8daAc",
-    "thumbnail": "https://i.ytimg.com/vi/WOdkrY8daAc/hqdefault.jpg",
-    "participants": [],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-04-21",
-    "date": "2023-04-21",
-    "title": "Live de Aoom Thaweeporn — 21/04/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=Yb4v-6i0328",
-    "thumbnail": "https://i.ytimg.com/vi/Yb4v-6i0328/hqdefault.jpg",
-    "participants": [],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-04-22",
-    "date": "2023-04-22",
-    "title": "Live de Aoom Thaweeporn — 22/04/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=P1rygZD03Jw",
-    "thumbnail": "https://i.ytimg.com/vi/P1rygZD03Jw/hqdefault.jpg",
-    "participants": [],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-03-06-part-1",
-    "date": "2023-03-06",
-    "title": "Live de Aoom Thaweeporn — 06/03/2023 (parte 1)",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=24Dw6YBa82s",
-    "thumbnail": "https://i.ytimg.com/vi/24Dw6YBa82s/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn",
-      "Yoshi Rinrada"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-03-06-part-2",
-    "date": "2023-03-06",
-    "title": "Live de Aoom Thaweeporn — 06/03/2023 (parte 2)",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=qxtWScHU61Q",
-    "thumbnail": "https://i.ytimg.com/vi/qxtWScHU61Q/hqdefault.jpg",
-    "participants": [],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-03-06-oil-juthamas",
-    "date": "2023-03-06",
-    "title": "Live de Aoom Thaweeporn com Oil Juthamas — 06/03/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=G5Lb-nJzJKw",
-    "thumbnail": "https://i.ytimg.com/vi/G5Lb-nJzJKw/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn",
-      "Oil Juthamas"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-03-07",
-    "date": "2023-03-07",
-    "title": "Live de Aoom Thaweeporn — 07/03/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=uJUOF-VtKNA",
-    "thumbnail": "https://i.ytimg.com/vi/uJUOF-VtKNA/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "meenbabe-live-2023-03-14",
-    "date": "2023-03-14",
-    "title": "Primeira Live de MeenBabe (Com outras pessoas juntas)",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=qWsU4l5UhVA",
-    "thumbnail": "https://i.ytimg.com/vi/qWsU4l5UhVA/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn",
-      "Meena Rina",
-      "Faye Peraya",
-      "Pimjira"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [
-      "MeenBabe"
-    ],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-05-19",
-    "date": "2023-05-19",
-    "title": "Live de Aoom Thaweeporn — 19/05/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=xKe_OQ5Lmc8",
-    "thumbnail": "https://i.ytimg.com/vi/xKe_OQ5Lmc8/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-05-22",
-    "date": "2023-05-22",
-    "title": "Live de Aoom Thaweeporn — 22/05/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=5zPWpzCCvzI",
-    "thumbnail": "https://i.ytimg.com/vi/5zPWpzCCvzI/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-05-23",
-    "date": "2023-05-23",
-    "title": "Live de Aoom Thaweeporn — 23/05/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=ySb64-oje8w",
-    "thumbnail": "https://i.ytimg.com/vi/ySb64-oje8w/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-05-24",
-    "date": "2023-05-24",
-    "title": "Live de Aoom Thaweeporn — 24/05/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=0oHxRizNUaM",
-    "thumbnail": "https://i.ytimg.com/vi/0oHxRizNUaM/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-03-10",
-    "date": "2023-03-10",
-    "title": "Live de Aoom Thaweeporn — 10/03/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=NdkW4QdhMSY",
-    "thumbnail": "https://i.ytimg.com/vi/NdkW4QdhMSY/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
-    "id": "aoom-live-2023-05-26",
-    "date": "2023-05-26",
-    "title": "Live de Aoom Thaweeporn — 26/05/2023",
-    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
-    "category": "aoom",
-    "type": "live",
-    "platform": "YouTube",
-    "url": "https://www.youtube.com/watch?v=umy2hHcItK8",
-    "thumbnail": "https://i.ytimg.com/vi/umy2hHcItK8/hqdefault.jpg",
-    "participants": [
-      "Aoom Thaweeporn"
-    ],
-    "description": "",
-    "summary": "",
-    "tags": [],
-    "highlights": [],
-    "moments": [],
-    "cover_source": "Miniatura oficial do vídeo no YouTube"
-  },
-  {
     "id": "aoom-live-2023-10-27",
     "date": "2023-10-27",
     "title": "Live de Aoom Thaweeporn — 27/10/2023",
@@ -1043,6 +473,877 @@
     "tags": [],
     "highlights": [],
     "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-12-nwwowfdygqy",
+    "date": "2023-10-12",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/nWwowFdygqY",
+    "thumbnail": "https://i.ytimg.com/vi/nWwowFdygqY/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-10-6irswmmw5yg",
+    "date": "2023-10-10",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/6iRswMmW5Yg",
+    "thumbnail": "https://i.ytimg.com/vi/6iRswMmW5Yg/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-08-js6obxrvyby",
+    "date": "2023-10-08",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/JS6oBXrvybY",
+    "thumbnail": "https://i.ytimg.com/vi/JS6oBXrvybY/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-07-iwpopjunsng",
+    "date": "2023-10-07",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/iwPoPJuNSNg",
+    "thumbnail": "https://i.ytimg.com/vi/iwPoPJuNSNg/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-06-cdy4czpyyie",
+    "date": "2023-10-06",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/cdy4CzpYYIE",
+    "thumbnail": "https://i.ytimg.com/vi/cdy4CzpYYIE/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-10-04-00ydsuoyzvo",
+    "date": "2023-10-04",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/00YDSuOYZVo",
+    "thumbnail": "https://i.ytimg.com/vi/00YDSuOYZVo/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-10-03-eytfyg-vzc4",
+    "date": "2023-10-03",
+    "title": "Live Aoomtwp.official (fancam fanbase TH)",
+    "category": "aoom",
+    "type": "fancam",
+    "platform": "YouTube",
+    "url": "https://youtu.be/EYTFYG-vZc4",
+    "thumbnail": "https://i.ytimg.com/vi/EYTFYG-vZc4/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "Aoomtwp.official fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-09-30-2bucpdqv7ls",
+    "date": "2023-09-30",
+    "title": "Live Aoomtwp.official (fancam fanbase TH)",
+    "category": "aoom",
+    "type": "fancam",
+    "platform": "YouTube",
+    "url": "https://youtu.be/2bUcPdqV7ls",
+    "thumbnail": "https://i.ytimg.com/vi/2bUcPdqV7ls/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "Aoomtwp.official fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-09-30-3at0l4ox5za",
+    "date": "2023-09-30",
+    "title": "Live Aoomtwp.official (fancam fanbase TH) (outra transmissão)",
+    "category": "aoom",
+    "type": "fancam",
+    "platform": "YouTube",
+    "url": "https://youtu.be/3AT0l4Ox5zA",
+    "thumbnail": "https://i.ytimg.com/vi/3AT0l4Ox5zA/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "Aoomtwp.official fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-09-27-uz2mkkj8cu4",
+    "date": "2023-09-27",
+    "title": "Live Aoomtwp.official (fancam fanbase TH)",
+    "category": "aoom",
+    "type": "fancam",
+    "platform": "YouTube",
+    "url": "https://youtu.be/UZ2mKKj8cU4",
+    "thumbnail": "https://i.ytimg.com/vi/UZ2mKKj8cU4/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "Aoomtwp.official fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-09-01-o5uqnmn26z4",
+    "date": "2023-09-01",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/O5uqnMn26z4",
+    "thumbnail": "https://i.ytimg.com/vi/O5uqnMn26z4/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-08-15-0uz1edxqqri",
+    "date": "2023-08-15",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/0UZ1edxqQrI",
+    "thumbnail": "https://i.ytimg.com/vi/0UZ1edxqQrI/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-07-28-pjnfzigwmvq",
+    "date": "2023-07-28",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/pJNfZIgwMvQ",
+    "thumbnail": "https://i.ytimg.com/vi/pJNfZIgwMvQ/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-07-20-segeev7ibr8",
+    "date": "2023-07-20",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/segeev7iBr8",
+    "thumbnail": "https://i.ytimg.com/vi/segeev7iBr8/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-07-20-hlikyelyimy",
+    "date": "2023-07-20",
+    "title": "Live de Aoom Thaweeporn (outra transmissão)",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/hliKYELyIMY",
+    "thumbnail": "https://i.ytimg.com/vi/hliKYELyIMY/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-05-26",
+    "date": "2023-05-26",
+    "title": "Live de Aoom Thaweeporn — 26/05/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=umy2hHcItK8",
+    "thumbnail": "https://i.ytimg.com/vi/umy2hHcItK8/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-05-24",
+    "date": "2023-05-24",
+    "title": "Live de Aoom Thaweeporn — 24/05/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=0oHxRizNUaM",
+    "thumbnail": "https://i.ytimg.com/vi/0oHxRizNUaM/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-05-23",
+    "date": "2023-05-23",
+    "title": "Live de Aoom Thaweeporn — 23/05/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=ySb64-oje8w",
+    "thumbnail": "https://i.ytimg.com/vi/ySb64-oje8w/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-05-22",
+    "date": "2023-05-22",
+    "title": "Live de Aoom Thaweeporn — 22/05/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=5zPWpzCCvzI",
+    "thumbnail": "https://i.ytimg.com/vi/5zPWpzCCvzI/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-05-19",
+    "date": "2023-05-19",
+    "title": "Live de Aoom Thaweeporn — 19/05/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=xKe_OQ5Lmc8",
+    "thumbnail": "https://i.ytimg.com/vi/xKe_OQ5Lmc8/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-04-22",
+    "date": "2023-04-22",
+    "title": "Live de Aoom Thaweeporn — 22/04/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=P1rygZD03Jw",
+    "thumbnail": "https://i.ytimg.com/vi/P1rygZD03Jw/hqdefault.jpg",
+    "participants": [],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-04-21",
+    "date": "2023-04-21",
+    "title": "Live de Aoom Thaweeporn — 21/04/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Yb4v-6i0328",
+    "thumbnail": "https://i.ytimg.com/vi/Yb4v-6i0328/hqdefault.jpg",
+    "participants": [],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-04-15",
+    "date": "2023-04-15",
+    "title": "Live de Aoom Thaweeporn com Meena Rina",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=dwD_oZTFOxE",
+    "thumbnail": "https://i.ytimg.com/vi/dwD_oZTFOxE/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Meena Rina"
+    ],
+    "description": "Pequeno resumo dos assuntos da live\nCuidados e bastidores: Elas comentam sobre filtros de câmera, maquiagem e cabelo (00:08, 02:28), além de explicarem por que evitam fazer lives de vendas no TikTok dentro do carro para não sofrerem restrições ou penalidades (01:18, 03:35).\nAgenda e comida: Elas falam sobre refeições, doces tailandeses e planos do dia, como compromissos com patrocinadores e ensaio de moda praia (01:55, 04:34, 08:40).\nFãs, críticas e chegada: Elas comentam sobre interações nas redes, críticas e grupos de fãs (10:33, 18:05, 20:04) até se aproximarem do destino para comer (21:24, 22:22).",
+    "summary": "Alguns momentos fofos e engraçados\nBrincadeiras com filtros e aparência: Elas testam filtros, comentam sobre maquiagem e riem de detalhes engraçados do visual, como os cílios (00:08, 13:31).\nProvocações sobre comida e rotina: Há brincadeiras sobre não comprar certos itens, planos de ensaio de moda praia e doces tailandeses (02:02, 06:03, 08:40).\nHistórias engraçadas de bastidores: Elas relembram situações divertidas, como uma treta de vendas com um tal de Daniel, os perrengues carregando bolsas e o papo sobre nomes de grupos de fãs (10:33, 16:37, 20:04).",
+    "tags": [
+      "filtros de câmera",
+      "maquiagem",
+      "cabelo",
+      "TikTok",
+      "lives de vendas",
+      "restrições do TikTok",
+      "comida tailandesa",
+      "doces tailandeses",
+      "patrocinadores",
+      "ensaio de moda praia",
+      "fãs",
+      "críticas",
+      "grupos de fãs",
+      "bastidores",
+      "momentos engraçados"
+    ],
+    "highlights": [
+      {
+        "title": "Cuidados e bastidores",
+        "timestamps": [
+          "00:08",
+          "02:28",
+          "01:18",
+          "03:35"
+        ],
+        "description": "Elas comentam sobre filtros de câmera, maquiagem e cabelo, além de explicarem por que evitam fazer lives de vendas no TikTok dentro do carro para não sofrerem restrições ou penalidades."
+      },
+      {
+        "title": "Agenda e comida",
+        "timestamps": [
+          "01:55",
+          "04:34",
+          "08:40"
+        ],
+        "description": "Elas falam sobre refeições, doces tailandeses e planos do dia, como compromissos com patrocinadores e ensaio de moda praia."
+      },
+      {
+        "title": "Fãs, críticas e chegada",
+        "timestamps": [
+          "10:33",
+          "18:05",
+          "20:04",
+          "21:24",
+          "22:22"
+        ],
+        "description": "Elas comentam sobre interações nas redes, críticas e grupos de fãs até se aproximarem do destino para comer."
+      }
+    ],
+    "moments": [
+      {
+        "title": "Brincadeiras com filtros e aparência",
+        "timestamps": [
+          "00:08",
+          "13:31"
+        ],
+        "description": "Elas testam filtros, comentam sobre maquiagem e riem de detalhes engraçados do visual, como os cílios."
+      },
+      {
+        "title": "Provocações sobre comida e rotina",
+        "timestamps": [
+          "02:02",
+          "06:03",
+          "08:40"
+        ],
+        "description": "Há brincadeiras sobre não comprar certos itens, planos de ensaio de moda praia e doces tailandeses."
+      },
+      {
+        "title": "Histórias engraçadas de bastidores",
+        "timestamps": [
+          "10:33",
+          "16:37",
+          "20:04"
+        ],
+        "description": "Elas relembram situações divertidas, como uma treta de vendas com um tal de Daniel, os perrengues carregando bolsas e o papo sobre nomes de grupos de fãs."
+      }
+    ],
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
+  },
+  {
+    "id": "aoom-live-2023-04-15-2",
+    "date": "2023-04-15",
+    "title": "Live de Aoom Thaweeporn — 15/04/2023 (outra transmissão)",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=WOdkrY8daAc",
+    "thumbnail": "https://i.ytimg.com/vi/WOdkrY8daAc/hqdefault.jpg",
+    "participants": [],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-04-07",
+    "date": "2023-04-07",
+    "title": "Live de Aoom Thaweeporn com Lux Sulax",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=EuUWLHTDE34",
+    "thumbnail": "https://i.ytimg.com/vi/EuUWLHTDE34/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Lux Sulax"
+    ],
+    "description": "Live de Aoom Thaweeporn em 7 de abril de 2023. Lux Sulax participa entre 40min e 1h22min. O resumo fornecido registra comentários sobre rotina da manhã, compromissos com patrocinadores e ensaios, recuperação de mal-estar, voz e olhos, restrições musicais e bloqueios em redes sociais, lanches e bebidas, maquiagem, cabelo, figurinos e interação com os fãs.",
+    "summary": "Aoom comenta sobre sua rotina e os compromissos do dia, fala sobre saúde e imprevistos, faz pausas para comer e conversar sobre bebidas e café da manhã, compartilha detalhes de maquiagem, cabelo e figurinos de concursos anteriores e interage com os fãs, relembrando as transmissões matinais.",
+    "tags": [
+      "rotina da manhã",
+      "patrocinadores",
+      "ensaios",
+      "saúde",
+      "voz",
+      "olhos",
+      "Instagram",
+      "TikTok",
+      "macarrão instantâneo",
+      "bebidas",
+      "fibras",
+      "café da manhã",
+      "maquiagem",
+      "cabelo",
+      "figurinos",
+      "concursos",
+      "fãs",
+      "Lux Sulax"
+    ],
+    "highlights": [
+      {
+        "title": "Rotina da manhã e prazos",
+        "timestamps": [
+          "00:59-01:56"
+        ],
+        "description": "Aoom comenta o horário, a meta de se arrumar mais rápido para dormir mais e as atividades do dia, incluindo compromissos com patrocinadores e ensaios."
+      },
+      {
+        "title": "Saúde, voz e imprevistos",
+        "timestamps": [
+          "02:18-02:41",
+          "12:42-13:53"
+        ],
+        "description": "Fala sobre recuperação de mal-estar, problemas na voz e nos olhos, restrições musicais e bloqueios em redes sociais como Instagram e TikTok."
+      },
+      {
+        "title": "Lanches e comidas",
+        "timestamps": [
+          "11:56",
+          "23:25",
+          "30:55-31:06"
+        ],
+        "description": "Come macarrão instantâneo e comenta sobre bebidas, fibras e café da manhã."
+      },
+      {
+        "title": "Maquiagem, cabelo e figurinos",
+        "timestamps": [
+          "12:15-12:29",
+          "18:42-19:42",
+          "01:16:44-01:17:47"
+        ],
+        "description": "Mostra produtos e etapas da maquiagem, comenta sobre o comprimento dos fios e o uso de presilhas, além de relembrar figurinos e concursos anteriores."
+      },
+      {
+        "title": "Bate-papo e fãs",
+        "timestamps": [
+          "24:10-25:47",
+          "01:12:55-01:15:55"
+        ],
+        "description": "Interage com os comentários, brinca com quem acompanha a transmissão e fala sobre apelidos e memórias das lives matinais."
+      },
+      {
+        "title": "Participação de Lux Sulax",
+        "timestamps": [
+          "00:40:00-01:22:00"
+        ],
+        "description": "Participação de Lux Sulax na transmissão, conforme indicado no registro."
+      }
+    ],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
+  },
+  {
+    "id": "meenbabe-live-2023-03-14",
+    "date": "2023-03-14",
+    "title": "Primeira Live de MeenBabe (Com outras pessoas juntas)",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=qWsU4l5UhVA",
+    "thumbnail": "https://i.ytimg.com/vi/qWsU4l5UhVA/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Meena Rina",
+      "Faye Peraya",
+      "Pimjira"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [
+      "MeenBabe"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-10",
+    "date": "2023-03-10",
+    "title": "Live de Aoom Thaweeporn — 10/03/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=NdkW4QdhMSY",
+    "thumbnail": "https://i.ytimg.com/vi/NdkW4QdhMSY/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-07",
+    "date": "2023-03-07",
+    "title": "Live de Aoom Thaweeporn — 07/03/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=uJUOF-VtKNA",
+    "thumbnail": "https://i.ytimg.com/vi/uJUOF-VtKNA/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-06-part-1",
+    "date": "2023-03-06",
+    "title": "Live de Aoom Thaweeporn — 06/03/2023 (parte 1)",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=24Dw6YBa82s",
+    "thumbnail": "https://i.ytimg.com/vi/24Dw6YBa82s/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Yoshi Rinrada"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-06-part-2",
+    "date": "2023-03-06",
+    "title": "Live de Aoom Thaweeporn — 06/03/2023 (parte 2)",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=qxtWScHU61Q",
+    "thumbnail": "https://i.ytimg.com/vi/qxtWScHU61Q/hqdefault.jpg",
+    "participants": [],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-06-oil-juthamas",
+    "date": "2023-03-06",
+    "title": "Live de Aoom Thaweeporn com Oil Juthamas — 06/03/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=G5Lb-nJzJKw",
+    "thumbnail": "https://i.ytimg.com/vi/G5Lb-nJzJKw/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Oil Juthamas"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2022-06-07",
+    "date": "2022-06-07",
+    "title": "Live de Aoom Thaweeporn",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=HHHYu_U3SXg",
+    "thumbnail": "https://i.ytimg.com/vi/HHHYu_U3SXg/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "Pequeno resumo dos assuntos abordados na live\n\n- **Planos no MGT e viagens:** Ela conta que pretende participar do MGT representando a região norte (0:32, 3:44), após conselho de uma vidente de Chachoengsao (4:23-4:36, 6:10-6:13), e menciona planos de viajar para a Coreia e criar um canal no YouTube (1:23, 21:24-22:25).\n- **Maquiagem e produtos:** Ela mostra sua rotina de maquiagem do dia a dia usando itens acessíveis como batom da Maybelline SuperStay na cor 20 Enjoy the View (5:06-5:52), base Maybelline Fit Me (17:17-17:24) e roupas da Shein (26:19, 27:23).\n- **Procedimentos estéticos e skincare:** Ela compartilha experiências e alertas sobre correções no queixo e o custo envolvido (18:18-19:43), além de falar sobre a ideia de refazer o nariz após anos (29:44-30:56) e mostrar produtos de skincare e perfume (33:12-33:36, 34:25-36:18).\n- **Encerramento:** Perto do fim, ela comenta sobre a luz do dia diminuindo para sair para fotografar, dá dicas de cabelo e dieta, e se despede do público (39:31-40:32).",
+    "summary": "Alguns momentos fofos e/ou engraçados\n\n- **Brincadeiras sobre 'paquera' na live:** Ela entra na zoeira ao reagir a comentários sobre 'paquera' durante a transmissão e brinca com o clima descontraído com os amigos e seguidores (14:55, 16:02).\n- **Troca de carinho com os fãs:** Ela responde de forma carinhosa às mensagens de afeto e saudade do público, dizendo que também sente falta e retribuindo o carinho (2:44, 22:28).\n- **Piadas e leveza com imprevistos:** Ela mantém o bom humor ao comentar o sol forte, o calor na hora de se maquiar e até brinca sobre 'contornar a gengiva' e 'passar penas de avestruz' em vez de cílios postiços (15:39, 16:52, 28:30).\n- **Despedida animada:** No encerramento, ela brinca sobre dieta, secagem de cabelo no ventilador e se despede de forma leve e simpática (39:31, 40:18).",
+    "tags": [
+      "MGT",
+      "viagem",
+      "Coreia",
+      "YouTube",
+      "maquiagem",
+      "Maybelline",
+      "Shein",
+      "skincare",
+      "procedimentos estéticos",
+      "perfume",
+      "cabelo",
+      "dieta",
+      "paquera",
+      "fãs",
+      "momentos engraçados"
+    ],
+    "highlights": [
+      {
+        "title": "Planos no MGT e viagens",
+        "timestamps": [
+          "00:32",
+          "03:44",
+          "04:23-04:36",
+          "06:10-06:13",
+          "21:24-22:25"
+        ],
+        "description": "Planos de participar do MGT representando a região norte, conselho de uma vidente de Chachoengsao, viagem à Coreia e criação de um canal no YouTube."
+      },
+      {
+        "title": "Maquiagem e produtos",
+        "timestamps": [
+          "05:06-05:52",
+          "17:17-17:24",
+          "26:19",
+          "27:23"
+        ],
+        "description": "Rotina de maquiagem com produtos acessíveis, incluindo Maybelline SuperStay cor 20 Enjoy the View, base Maybelline Fit Me e roupas da Shein."
+      },
+      {
+        "title": "Procedimentos estéticos e skincare",
+        "timestamps": [
+          "18:18-19:43",
+          "29:44-30:56",
+          "33:12-33:36",
+          "34:25-36:18"
+        ],
+        "description": "Experiências e alertas sobre correções no queixo, possibilidade de refazer o nariz, produtos de skincare e perfume."
+      },
+      {
+        "title": "Encerramento",
+        "timestamps": [
+          "39:31-40:32"
+        ],
+        "description": "Aoom comenta sobre a luz do dia diminuindo para sair para fotografar, dá dicas de cabelo e dieta e se despede."
+      }
+    ],
+    "moments": [
+      {
+        "title": "Brincadeiras sobre paquera",
+        "timestamps": [
+          "14:55",
+          "16:02"
+        ],
+        "description": "Aoom entra na brincadeira ao reagir a comentários sobre paquera durante a transmissão."
+      },
+      {
+        "title": "Carinho com os fãs",
+        "timestamps": [
+          "02:44",
+          "22:28"
+        ],
+        "description": "Responde às mensagens de afeto e saudade, dizendo que também sente falta e retribuindo o carinho."
+      },
+      {
+        "title": "Piadas e imprevistos",
+        "timestamps": [
+          "15:39",
+          "16:52",
+          "28:30"
+        ],
+        "description": "Brinca sobre o sol forte, o calor na hora de se maquiar, contornar a gengiva e usar penas de avestruz no lugar de cílios postiços."
+      },
+      {
+        "title": "Despedida animada",
+        "timestamps": [
+          "39:31",
+          "40:18"
+        ],
+        "description": "Faz comentários bem-humorados sobre dieta e secar o cabelo no ventilador antes de se despedir."
+      }
+    ],
     "cover_source": "Miniatura oficial do vídeo no YouTube"
   },
   {
