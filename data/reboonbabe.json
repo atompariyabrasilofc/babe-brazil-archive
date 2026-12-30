@@ -404,5 +404,25 @@
     "highlights": [],
     "moments": [],
     "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2023-03-07",
+    "date": "2023-03-07",
+    "title": "Live de Aoom Thaweeporn — 07/03/2023",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=uJUOF-VtKNA",
+    "thumbnail": "https://i.ytimg.com/vi/uJUOF-VtKNA/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
   }
 ]
