@@ -868,7 +868,7 @@ document.addEventListener("DOMContentLoaded", () => {
           5: { date: "01/08/2026", url: "https://www.instagram.com/share/Iq9OUNtKI" },
           6: { date: "14/08/2026", url: "https://www.instagram.com/share/FingmuK8s" },
           7: { date: "21/08/2026", url: "https://www.instagram.com/share/IIefUOTzb" },
-          11: { date: "06/10/2026", url: "https://www.instagram.com/share/K25TB3-9g" },
+          11: { date: "06/10/2026", url: "https://www.instagram.com/share/BrSv8z68H9" },
           8: { date: "16/12/2026", url: "https://www.instagram.com/share/HL5HJwmQj" },
           9: { date: "08/12/2026", url: "https://www.instagram.com/share/EUvt6Nq6Y" },
           10: { date: "14/11/2026", url: "https://www.instagram.com/share/Ggj7D_rKI" },
