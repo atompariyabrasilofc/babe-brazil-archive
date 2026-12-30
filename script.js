@@ -989,7 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const all=[...new Set(entries.map(e=>e.platform).filter(Boolean))].sort();
   platform.innerHTML='<option value="all">'+esc(t("platform"))+'</option>'+all.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
   platform.value=all.includes(selected)?selected:"all";
-  if(year){const chosen=year.value||"all";const years=[...new Set(entries.map(e=>dateOf(e).slice(0,4)).filter(v=>/^\\d{4}$/.test(v)))].sort((a,b)=>b.localeCompare(a));year.innerHTML='<option value="all">Todos os anos</option>'+years.map(v=>'<option value="'+v+'">'+v+'</option>').join("");year.value=years.includes(chosen)?chosen:"all"}
+  if(year){const chosen=year.value||"all";const years=[...new Set(entries.map(e=>dateOf(e).slice(0,4)).filter(v=>/^\d{4}$/.test(v)))].sort((a,b)=>b.localeCompare(a));year.innerHTML='<option value="all">Todos os anos</option>'+years.map(v=>'<option value="'+v+'">'+v+'</option>').join("");year.value=years.includes(chosen)?chosen:"all"}
  }
  function render(){
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
