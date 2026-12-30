@@ -1904,3 +1904,16 @@ body.page-mode main>section.page-active{display:block!important;visibility:visib
 
 /* Estante da Moda: indicar que as fotos podem ser ampliadas. */
 .fashion-look-card img { cursor: zoom-in; }
+
+
+/* Estante da Moda — filtro de intervalo de datas e contagem de resultados. */
+.fashion-date-filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:22px 0 4px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.fashion-date-filters label{display:grid;gap:6px;min-width:150px;color:var(--muted);font-size:11px;font-weight:700}
+.fashion-date-filters input{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#171519;color:var(--cream);color-scheme:dark;font:500 12px var(--sans)}
+.fashion-date-filters input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.fashion-date-clear{min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--gold-light);font:700 11px var(--sans);cursor:pointer}
+.fashion-date-clear:hover{border-color:var(--gold);background:rgba(201,155,136,.1)}
+.fashion-date-count{flex-basis:100%;margin:0;color:var(--muted);font-size:11px}
+.fashion-date-empty{grid-column:1/-1;padding:28px 12px;text-align:center;color:var(--muted)}
+.fashion-look-caption a{width:max-content;color:var(--gold-light);font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.fashion-date-filters{align-items:stretch;flex-direction:column}.fashion-date-filters label{min-width:0}.fashion-date-clear{align-self:flex-start}}
