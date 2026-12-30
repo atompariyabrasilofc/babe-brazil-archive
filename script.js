@@ -861,6 +861,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const note = document.createElement("small");
       note.textContent = "AOOM THAWEEPORN";
       caption.append(title, note);
+      if (index === 9) {
+        const date = document.createElement("small");
+        date.textContent = "08/12/2026";
+        const source = document.createElement("a");
+        source.href = "https://www.instagram.com/share/EUvt6Nq6Y";
+        source.textContent = "Instagram";
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        caption.append(date, source);
+      }
       card.append(image, caption);
       grid.append(card);
     });
