@@ -861,11 +861,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const note = document.createElement("small");
       note.textContent = "AOOM THAWEEPORN";
       caption.append(title, note);
-      if (index === 9) {
+      if (index === 8 || index === 9) {
+        const lookDetails = {
+          8: { date: "16/12/2026", url: "https://www.instagram.com/share/HL5HJwmQj" },
+          9: { date: "08/12/2026", url: "https://www.instagram.com/share/EUvt6Nq6Y" }
+        };
+        const details = lookDetails[index];
         const date = document.createElement("small");
-        date.textContent = "08/12/2026";
+        date.textContent = details.date;
         const source = document.createElement("a");
-        source.href = "https://www.instagram.com/share/EUvt6Nq6Y";
+        source.href = details.url;
         source.textContent = "Instagram";
         source.target = "_blank";
         source.rel = "noopener noreferrer";
