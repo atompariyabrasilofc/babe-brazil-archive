@@ -588,5 +588,73 @@
     "highlights": [],
     "moments": [],
     "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-10-26-xjloo",
+    "date": "2023-10-26",
+    "title": "Fancam de Aoom Thaweeporn — 26/10/2023",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/xJLooQpOYXM",
+    "thumbnail": "https://i.ytimg.com/vi/xJLooQpOYXM/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-10-25-dgyz",
+    "date": "2023-10-25",
+    "title": "Fancam de Aoom Thaweeporn — 25/10/2023",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/DgyzQqsV6HU",
+    "thumbnail": "https://i.ytimg.com/vi/DgyzQqsV6HU/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "fancam from aoomtwp.official — fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-fancam-2023-10-25-9ktg",
+    "date": "2023-10-25",
+    "title": "Fancam de Aoom Thaweeporn — 25/10/2023 (outra transmissão)",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://youtu.be/9KTGjAy05hM",
+    "thumbnail": "https://i.ytimg.com/vi/9KTGjAy05hM/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "credit": "fancam from aoomtwp.official — fanbase TH",
+    "description": "",
+    "summary": "",
+    "tags": [
+      "fancam",
+      "fanbase TH"
+    ],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "title_note": "Registro separado de outro vídeo de 25/10/2023."
   }
 ]
