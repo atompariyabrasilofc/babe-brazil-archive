@@ -861,9 +861,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const note = document.createElement("small");
       note.textContent = "AOOM THAWEEPORN";
       caption.append(title, note);
-      if (index === 7 || index === 8 || index === 9 || index === 10 || index === 12) {
+      if (index === 7 || index === 8 || index === 9 || index === 10 || index === 11 || index === 12) {
         const lookDetails = {
           7: { date: "21/08/2026", url: "https://www.instagram.com/share/IIefUOTzb" },
+          11: { date: "06/10/2026", url: "https://www.instagram.com/share/K25TB3-9g" },
           8: { date: "16/12/2026", url: "https://www.instagram.com/share/HL5HJwmQj" },
           9: { date: "08/12/2026", url: "https://www.instagram.com/share/EUvt6Nq6Y" },
           10: { date: "14/11/2026", url: "https://www.instagram.com/share/Ggj7D_rKI" },
