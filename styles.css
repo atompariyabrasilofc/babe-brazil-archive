@@ -1891,3 +1891,8 @@ body.page-mode main>section.page-active{display:block!important;visibility:visib
   .site-header .main-nav.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
   .site-header .main-nav a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
 }
+
+/* ReBoonBabe — filtros cronológicos e busca por assunto */
+.reboon-filter-controls{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.reboon-control input[type="date"],.reboon-control select{min-width:0;width:100%}
+#reboon-date,#reboon-year{color:var(--text);color-scheme:dark}
