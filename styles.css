@@ -1900,3 +1900,7 @@ body.page-mode main>section.page-active{display:block!important;visibility:visib
 
 /* Aviso de construção do arquivo ReBoonBabe */
 .reboon-construction-notice{margin:18px 0 14px;padding:13px 18px;text-align:center;border:1px solid var(--gold);background:linear-gradient(135deg,#211a1d,#2b2025);color:var(--gold-light);font-size:12px;font-weight:700;letter-spacing:.14em}
+
+
+/* Estante da Moda: indicar que as fotos podem ser ampliadas. */
+.fashion-look-card img { cursor: zoom-in; }
