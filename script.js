@@ -952,6 +952,8 @@ document.addEventListener("DOMContentLoaded", () => {
  const platform=document.getElementById("reboon-platform");
  const search=document.getElementById("reboon-search");
  const period=document.getElementById("reboon-period");
+ const year=document.getElementById("reboon-year");
+ const exactDate=document.getElementById("reboon-date");
  const sort=document.getElementById("reboon-sort");
  const from=document.getElementById("reboon-from");
  const to=document.getElementById("reboon-to");
@@ -987,6 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const all=[...new Set(entries.map(e=>e.platform).filter(Boolean))].sort();
   platform.innerHTML='<option value="all">'+esc(t("platform"))+'</option>'+all.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
   platform.value=all.includes(selected)?selected:"all";
+  if(year){const chosen=year.value||"all";const years=[...new Set(entries.map(e=>dateOf(e).slice(0,4)).filter(v=>/^\\d{4}$/.test(v)))].sort((a,b)=>b.localeCompare(a));year.innerHTML='<option value="all">Todos os anos</option>'+years.map(v=>'<option value="'+v+'">'+v+'</option>').join("");year.value=years.includes(chosen)?chosen:"all"}
  }
  function render(){
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1001,7 +1004,7 @@ document.addEventListener("DOMContentLoaded", () => {
    if(platform?.value&&platform.value!=="all"&&e.platform!==platform.value)return false;
    const hay=[e.title,e.description,e.translation,e.summary,e.platform,e.type,e.category,...(e.tags||[])].join(" ").toLocaleLowerCase();
    if(q&&!hay.includes(q))return false;
-   const d=dateOf(e);if(start&&(!d||d<start))return false;if(end&&(!d||d>end))return false;
+   const d=dateOf(e);if(year?.value&&year.value!=="all"&&d.slice(0,4)!==year.value)return false;if(exactDate?.value&&d!==exactDate.value)return false;if(start&&(!d||d<start))return false;if(end&&(!d||d>end))return false;
    return true;
   });
   list.sort((a,b)=>sort?.value==="oldest"?dateOf(a).localeCompare(dateOf(b)):dateOf(b).localeCompare(dateOf(a)));
@@ -1020,7 +1023,7 @@ document.addEventListener("DOMContentLoaded", () => {
  }
  buttons.forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.reboonCategory;buttons.forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});render()}));
  viewButtons.forEach(b=>b.addEventListener("click",()=>{activeView=b.dataset.reboonView;viewButtons.forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});render()}));
- [search,platform,period,sort,from,to].forEach(el=>{el?.addEventListener("input",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()});el?.addEventListener("change",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()})});
+ [search,platform,year,exactDate,period,sort,from,to].forEach(el=>{el?.addEventListener("input",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()});el?.addEventListener("change",()=>{if(custom)custom.classList.toggle("visible",period?.value==="custom");render()})});
  const section=document.getElementById("reboonbabe");
  const observer=new MutationObserver(()=>refreshLabels());
  observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
