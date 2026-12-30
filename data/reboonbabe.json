@@ -106,5 +106,94 @@
       }
     ],
     "cover_source": "Twitter/X — imagem original ainda aguardando o link da publicação"
+  },
+  {
+    "id": "aoom-live-2023-04-07",
+    "date": "2023-04-07",
+    "title": "Live de Aoom Thaweeporn com Lux Sulax",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=EuUWLHTDE34",
+    "thumbnail": "",
+    "participants": [
+      "Aoom Thaweeporn",
+      "Lux Sulax"
+    ],
+    "description": "Live de Aoom Thaweeporn em 7 de abril de 2023. Lux Sulax participa entre 40min e 1h22min. O resumo fornecido registra comentários sobre rotina da manhã, compromissos com patrocinadores e ensaios, recuperação de mal-estar, voz e olhos, restrições musicais e bloqueios em redes sociais, lanches e bebidas, maquiagem, cabelo, figurinos e interação com os fãs.",
+    "summary": "Aoom comenta sobre sua rotina e os compromissos do dia, fala sobre saúde e imprevistos, faz pausas para comer e conversar sobre bebidas e café da manhã, compartilha detalhes de maquiagem, cabelo e figurinos de concursos anteriores e interage com os fãs, relembrando as transmissões matinais.",
+    "tags": [
+      "rotina da manhã",
+      "patrocinadores",
+      "ensaios",
+      "saúde",
+      "voz",
+      "olhos",
+      "Instagram",
+      "TikTok",
+      "macarrão instantâneo",
+      "bebidas",
+      "fibras",
+      "café da manhã",
+      "maquiagem",
+      "cabelo",
+      "figurinos",
+      "concursos",
+      "fãs",
+      "Lux Sulax"
+    ],
+    "highlights": [
+      {
+        "title": "Rotina da manhã e prazos",
+        "timestamps": [
+          "00:59-01:56"
+        ],
+        "description": "Aoom comenta o horário, a meta de se arrumar mais rápido para dormir mais e as atividades do dia, incluindo compromissos com patrocinadores e ensaios."
+      },
+      {
+        "title": "Saúde, voz e imprevistos",
+        "timestamps": [
+          "02:18-02:41",
+          "12:42-13:53"
+        ],
+        "description": "Fala sobre recuperação de mal-estar, problemas na voz e nos olhos, restrições musicais e bloqueios em redes sociais como Instagram e TikTok."
+      },
+      {
+        "title": "Lanches e comidas",
+        "timestamps": [
+          "11:56",
+          "23:25",
+          "30:55-31:06"
+        ],
+        "description": "Come macarrão instantâneo e comenta sobre bebidas, fibras e café da manhã."
+      },
+      {
+        "title": "Maquiagem, cabelo e figurinos",
+        "timestamps": [
+          "12:15-12:29",
+          "18:42-19:42",
+          "01:16:44-01:17:47"
+        ],
+        "description": "Mostra produtos e etapas da maquiagem, comenta sobre o comprimento dos fios e o uso de presilhas, além de relembrar figurinos e concursos anteriores."
+      },
+      {
+        "title": "Bate-papo e fãs",
+        "timestamps": [
+          "24:10-25:47",
+          "01:12:55-01:15:55"
+        ],
+        "description": "Interage com os comentários, brinca com quem acompanha a transmissão e fala sobre apelidos e memórias das lives matinais."
+      },
+      {
+        "title": "Participação de Lux Sulax",
+        "timestamps": [
+          "00:40:00-01:22:00"
+        ],
+        "description": "Participação de Lux Sulax na transmissão, conforme indicado no registro."
+      }
+    ],
+    "moments": [],
+    "cover_source": "Capa original do Twitter/X — link da publicação ainda aguardando envio",
+    "title_note": "Título provisório; substituir pelo título exato exibido no YouTube quando confirmado."
   }
 ]
