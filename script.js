@@ -197,12 +197,17 @@
       render();
     };
     document.addEventListener("click", event => {
-      const target = event.target.closest(".work-gallery img, .project-unlimited-gallery img, .project-photo-stack img, .project-record img, .fame-award-card img");
+      const target = event.target.closest(".work-gallery img, .project-unlimited-gallery img, .project-photo-stack img, .project-record img, .fame-award-card img, .fashion-look-card img");
       if (!target) return;
       const workCard = target.closest(".work-card");
       const workGallery = target.closest(".work-gallery");
       const fameGallery = target.closest(".fame-gallery");
-      if (fameGallery) {
+      const fashionGallery = target.closest(".fashion-look-grid");
+      if (fashionGallery) {
+        const fashionImages = [...fashionGallery.querySelectorAll(".fashion-look-card img")];
+        images = fashionImages.map(img => ({src:img.currentSrc || img.src,alt:img.alt}));
+        index = Math.max(0, fashionImages.indexOf(target));
+      } else if (fameGallery) {
         const fameImages = [...fameGallery.querySelectorAll(".fame-award-card img")];
         images = fameImages.map(img => ({src:img.currentSrc || img.src,alt:img.alt}));
         index = Math.max(0, fameImages.indexOf(target));
