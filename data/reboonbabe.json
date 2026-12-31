@@ -165,7 +165,7 @@
   {
     "id": "aoom-live-2026-12-30-2r3nmyb2ay",
     "date": "2026-12-30",
-    "title": "Live de Aoom Thaweeporn e MoohTong — 30/12/2026",
+    "title": "Machat Matcha - Aoom & Moohtong 30/12/2026",
     "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
     "category": "aoom",
     "type": "live",
@@ -1991,7 +1991,7 @@
   {
     "id": "aoom-live-2026-12-30-kj7abn07auy",
     "date": "2026-12-30",
-    "title": "Live de Aoom Thaweeporn — 30/12/2026",
+    "title": "Machat Matcha - Aoom & Moohtong 30/12/2026",
     "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
     "category": "aoom",
     "type": "live",
@@ -2002,6 +2002,26 @@
       "Aoom Thaweeporn"
     ],
     "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube"
+  },
+  {
+    "id": "aoom-live-2026-12-30-tyqpygafj-e",
+    "date": "2026-12-30",
+    "title": "Machat Matcha - Aoom & Moohtong 30/12/2026",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=tyqPYGafJ-E",
+    "thumbnail": "https://i.ytimg.com/vi/tyqPYGafJ-E/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn",
+      "MoohTong"
+    ],
+    "description": "Live do perfil Machat Matcha",
     "summary": "",
     "tags": [],
     "highlights": [],
