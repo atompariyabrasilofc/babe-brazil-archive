@@ -1051,7 +1051,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if(period?.value==="custom"){start=from?.value||"";end=to?.value||""}
   const q=(search?.value||"").trim().toLocaleLowerCase();
   let list=entries.filter(e=>{
-   const entryCategories=Array.isArray(e.categories)?e.categories:String(e.category||"").split(/\s+/);\n   if(activeCategory!=="all"&&!entryCategories.includes(activeCategory))return false;
+   const entryCategories=Array.isArray(e.categories)?e.categories:String(e.category||"").split(/\s+/);
+   if(activeCategory!=="all"&&!entryCategories.includes(activeCategory))return false;
    if(platform?.value&&platform.value!=="all"&&e.platform!==platform.value)return false;
    const hay=[e.title,e.description,e.translation,e.summary,e.platform,e.type,e.category,...(e.categories||[]),...(e.tags||[]),...(e.participants||[])].join(" ").toLocaleLowerCase();
    if(q&&!hay.includes(q))return false;
