@@ -1058,9 +1058,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if(period?.value==="custom"){start=from?.value||"";end=to?.value||""}
   const q=(search?.value||"").trim().toLocaleLowerCase();
   let list=entries.filter(e=>{
-   if(activeCategory!=="all"&&e.category!==activeCategory)return false;
+   const entryCategories=Array.isArray(e.categories)?e.categories:String(e.category||"").split(/\s+/);\n   if(activeCategory!=="all"&&!entryCategories.includes(activeCategory))return false;
    if(platform?.value&&platform.value!=="all"&&e.platform!==platform.value)return false;
-   const hay=[e.title,e.description,e.translation,e.summary,e.platform,e.type,e.category,...(e.tags||[])].join(" ").toLocaleLowerCase();
+   const hay=[e.title,e.description,e.translation,e.summary,e.platform,e.type,e.category,...(e.categories||[]),...(e.tags||[]),...(e.participants||[])].join(" ").toLocaleLowerCase();
    if(q&&!hay.includes(q))return false;
    const d=dateOf(e);if(year?.value&&year.value!=="all"&&d.slice(0,4)!==year.value)return false;if(exactDate?.value&&d!==exactDate.value)return false;if(start&&(!d||d<start))return false;if(end&&(!d||d>end))return false;
    return true;
