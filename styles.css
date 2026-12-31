@@ -1264,7 +1264,7 @@ body.page-mode:not(.home-active) .boon-widget{display:flex}
 /* Armário da Moda — catálogo de looks */
 .fashion-look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .fashion-look-card{overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.fashion-look-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#211b20;cursor:zoom-in}
+.fashion-look-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#211b20}
 .fashion-look-caption{display:flex;flex-direction:column;gap:3px;padding:12px 14px}
 .fashion-look-caption strong{font:500 15px var(--serif);color:#f3e9e4}
 .fashion-look-caption small{font-size:10px;color:var(--muted)}
@@ -1901,9 +1901,6 @@ body.page-mode main>section.page-active{display:block!important;visibility:visib
 /* Aviso de construção do arquivo ReBoonBabe */
 .reboon-construction-notice{margin:18px 0 14px;padding:13px 18px;text-align:center;border:1px solid var(--gold);background:linear-gradient(135deg,#211a1d,#2b2025);color:var(--gold-light);font-size:12px;font-weight:700;letter-spacing:.14em}
 
-
-/* Estante da Moda: indicar que as fotos podem ser ampliadas. */
-.fashion-look-card img { cursor: zoom-in; }
 
 
 /* Estante da Moda — filtro de intervalo de datas e contagem de resultados. */
