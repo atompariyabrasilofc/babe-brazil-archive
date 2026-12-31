@@ -859,36 +859,63 @@ document.addEventListener("DOMContentLoaded", () => {
     const folder = "assets/Armario-da-Moda/Casual/";
     fashionContent.querySelector(".fashion-empty-state")?.remove();
 
+    const filters = document.createElement("div");
+    filters.className = "fashion-date-filters";
+    filters.innerHTML = '<label>Data inicial<input type="date" class="fashion-date-from" aria-label="Filtrar looks a partir desta data"></label><label>Data final<input type="date" class="fashion-date-to" aria-label="Filtrar looks até esta data"></label><button type="button" class="fashion-date-clear">Limpar datas</button><p class="fashion-date-count" role="status"></p>';
+    const fromInput = filters.querySelector(".fashion-date-from");
+    const toInput = filters.querySelector(".fashion-date-to");
+    const count = filters.querySelector(".fashion-date-count");
     const grid = document.createElement("div");
     grid.className = "fashion-look-grid";
-    casualLooks.forEach((look, index) => {
-      const chronologicalNumber = index + 1;
-      const card = document.createElement("article");
-      card.className = "fashion-look-card";
-      const image = document.createElement("img");
-      image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + folder + look.filename;
-      image.alt = "Look " + String(chronologicalNumber).padStart(2, "0") + " de Aoom Thaweeporn";
-      image.loading = "lazy";
-      image.draggable = false;
-      const caption = document.createElement("div");
-      caption.className = "fashion-look-caption";
-      const title = document.createElement("strong");
-      title.textContent = "LOOK " + String(chronologicalNumber).padStart(2, "0");
-      const note = document.createElement("small");
-      note.textContent = "AOOM THAWEEPORN";
-      const date = document.createElement("small");
-      date.textContent = look.date.split("-").reverse().join("/");
-      const source = document.createElement("a");
-      source.href = look.url;
-      source.textContent = "Instagram";
-      source.target = "_blank";
-      source.rel = "noopener noreferrer";
-      caption.append(title, note, date, source);
-      card.append(image, caption);
-      grid.append(card);
+    const renderLooks = () => {
+      const filtered = casualLooks.filter(look =>
+        (!fromInput.value || look.date >= fromInput.value) &&
+        (!toInput.value || look.date <= toInput.value)
+      );
+      grid.replaceChildren();
+      filtered.forEach((look) => {
+        const chronologicalNumber = casualLooks.indexOf(look) + 1;
+        const card = document.createElement("article");
+        card.className = "fashion-look-card";
+        const image = document.createElement("img");
+        image.src = "https://raw.githubusercontent.com/atompariyabrasilofc/babe-brazil-archive/main/" + folder + look.filename;
+        image.alt = "Look " + String(chronologicalNumber).padStart(2, "0") + " de Aoom Thaweeporn";
+        image.loading = "lazy";
+        image.draggable = false;
+        const caption = document.createElement("div");
+        caption.className = "fashion-look-caption";
+        const title = document.createElement("strong");
+        title.textContent = "LOOK " + String(chronologicalNumber).padStart(2, "0");
+        const note = document.createElement("small");
+        note.textContent = "AOOM THAWEEPORN";
+        const date = document.createElement("small");
+        date.textContent = look.date.split("-").reverse().join("/");
+        const source = document.createElement("a");
+        source.href = look.url;
+        source.textContent = "Instagram";
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        caption.append(title, note, date, source);
+        card.append(image, caption);
+        grid.append(card);
+      });
+      count.textContent = filtered.length + (filtered.length === 1 ? " look encontrado" : " looks encontrados");
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "fashion-date-empty";
+        empty.textContent = "Nenhum look encontrado nesse período.";
+        grid.append(empty);
+      }
+    };
+    fromInput.addEventListener("change", renderLooks);
+    toInput.addEventListener("change", renderLooks);
+    filters.querySelector(".fashion-date-clear").addEventListener("click", () => {
+      fromInput.value = "";
+      toInput.value = "";
+      renderLooks();
     });
-    fashionContent.append(grid);
-    
+    fashionContent.append(filters, grid);
+    renderLooks();
   }
   fashionNav.addEventListener("click", event => {
     const button = event.target.closest("[data-fashion-category]");
