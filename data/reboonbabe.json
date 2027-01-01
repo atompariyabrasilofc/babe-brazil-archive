@@ -2247,5 +2247,28 @@
       "aoom",
       "business"
     ]
+  },
+  {
+    "id": "aoom-live-2026-12-31-frwj_vmj3ua",
+    "date": "2026-12-31",
+    "title": "Live de Aoom Thaweeporn — 31/12/2026",
+    "title_note": "Título descritivo provisório; substituir pelo título exato exibido no YouTube quando confirmado.",
+    "category": "aoom",
+    "type": "live",
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/watch?v=FrWj_VMj3UA",
+    "thumbnail": "https://i.ytimg.com/vi/FrWj_VMj3UA/hqdefault.jpg",
+    "participants": [
+      "Aoom Thaweeporn"
+    ],
+    "description": "",
+    "summary": "",
+    "tags": [],
+    "highlights": [],
+    "moments": [],
+    "cover_source": "Miniatura oficial do vídeo no YouTube",
+    "categories": [
+      "aoom"
+    ]
   }
 ]
